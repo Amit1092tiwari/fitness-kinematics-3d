@@ -1,10 +1,8 @@
 <div align="center">
 
-<img src="docs/images/logo.png" alt="TalktoFit" width="260" />
+# Fitness Kinematics 3D
 
-# TalktoFit 3D Exercises
-
-680 exercises in 3D, on a male and a female body, with players for the web, iPhone and Android.
+680 exercises in 3D, on a male and a female body, with a live web player.
 
 **[Try it in your browser](https://amit1092tiwari.github.io/fitness-kinematics-3d/)**
 
@@ -18,9 +16,9 @@
 
 Turn the body, slow it down, look at one muscle, or switch between the correct form and two or three common mistakes while it moves. There are no videos: every exercise is a small motion file, about 160 KB, drawn live.
 
-Every movement is [written as code](motions), without videos or motion capture. [PROVENANCE.md](PROVENANCE.md) says where each part comes from. Made for [TalktoFit](https://talktofit.app), a workout app for iPhone.
+Every movement is [written as code](motions), without videos or motion capture. [PROVENANCE.md](PROVENANCE.md) says where each part comes from. Originally created by Cihat ([@cihataykas on X](https://x.com/cihataykas)).
 
-**Türkçe:** Erkek ve kadın modelde 680 egzersiz, web, iPhone ve Android oynatıcılarıyla. Modeli döndürebilir, yavaşlatabilir, tek bir kası gösterebilir, doğru form ile sık yapılan hata arasında geçebilirsin. Video yoktur, her hareket canlı çizilir.
+**Türkçe:** Erkek ve kadın modelde 680 egzersiz, canlı web oynatıcısıyla. Modeli döndürebilir, yavaşlatabilir, tek bir kası gösterebilir, doğru form ile sık yapılan hata arasında geçebilirsin. Video yoktur, her hareket canlı çizilir.
 
 ## Run it
 
@@ -53,50 +51,65 @@ player.seek(0)                                         // jump to a frame
 
 The numbers in `load` are the `share` of each muscle in [`catalog.json`](data/catalog.json). Pass `onFrame` and `onMuscle` in the options to sync UI controls, and call `player.dispose()` when unmounting. The player checks `rigHash` at runtime, reframes wide stations as you orbit, pulses mistake highlights, and fades occluding bars or straps.
 
-## Use it in an iPhone app
+You do not have to ship everything. A clip needs its own file, its rig, its skin and its equipment, plus [`data/equipment/gym3d-LICENSE.txt`](data/equipment/gym3d-LICENSE.txt) if you include any `gym-*` files. [docs/FORMAT.md](docs/FORMAT.md) explains the files.
 
-Add `https://github.com/Amit1092tiwari/fitness-kinematics-3d` as a Swift package, from version 2.0.0. It needs iOS 18. Then add the `data` folder to your app as a folder, so that its structure is kept.
+## System Architecture
 
-```swift
-import ExercisePlayer
+The system splits offline **procedural motion compilation** (Python + Node/gym3d) from a lightweight **live WebGL runtime** (TypeScript + Three.js), connected by a compact binary format (`TTF1`) and shared rigs/equipment:
 
-let library = ExerciseLibrary(folder: Bundle.main.resourceURL!.appending(path: "data"))
-let exercises = try library.exercises()
+```mermaid
+flowchart LR
+  subgraph Compile["Offline Pipeline (Python & gym3d)"]
+    Sets["motions/sets/*.py\n(680 exercise specs)"] --> Flow["flow.py + body.py + fast.py\n(IK, CoM balance, Numba)"]
+    Mistakes["mistakes.py + inside.py\n(form errors & self-collision backoff)"] --> Flow
+    Gym3D["tools/gym3d/export.mjs\n(gym3d machine meshes)"] --> Gear["gear.py + shapes.py + gym.py\n(cables, bands, benches, rigs)"]
+    Flow --> Build["motions/build.py\n(TTF1 packer + SHA-256 dedupe)"]
+    Muscles["muscles.py\n(surface triangle masks)"] --> Build
+    Gear --> Build
+  end
 
-ExercisePlayer(
-  exercises[0],
-  sex: .female,
-  library: library,
-  speed: 1,
-  mistake: nil,
-  wrong: true,
-  theme: .dark
-)
+  subgraph Data["Shared Asset Layer (data/)"]
+    Build --> Catalog["data/catalog.json\n(680 exercises metadata)"]
+    Build --> Clips["data/clips/*.bin\n(1,360 TTF1 clips, ~160 KB avg)"]
+    Build --> Equip["data/equipment/\n(shared props & set-* meshes)"]
+    Rigs["data/rigs/ & data/skins/\n(male/female skeletons & textures)"]
+  end
+
+  subgraph Web["Web Runtime (web/src/)"]
+    Catalog --> App["main.ts\n(search, filter, controls)"]
+    Clips --> Asset["player/asset.ts\n(Library + SHA-256 rigHash check)"]
+    Equip --> Asset
+    Rigs --> Asset
+    Asset --> Skin["player/skin.ts\n(15 Hz -> 30 fps DQS/LBS skinning)"]
+    Skin --> Paint["player/paint.ts\n(muscle & mistake weights)"]
+    Paint --> Player["player/index.ts\n(Three.js 6° FOV, Orbit, raycast)"]
+    App --> Player
+  end
 ```
 
-Pass `mistake: exercise.mistakes[0]` to show a mistake, and `wrong: false` for the good form at the same place. SwiftUI `ExercisePlayer` also supports `frame`, `muscle`, `accent`, `onMuscle`, `onFrame`, `onReady`, and `onError`, matching `ExercisePlayerView` for UIKit. [`swift/Example`](swift/Example) is a small app with all exercises: open `Example.xcodeproj` and press Run.
+### Key Subsystems
 
-You do not have to ship everything on web, iPhone, or Android. A clip needs its own file, its rig, its skin and its equipment, plus [`data/equipment/gym3d-LICENSE.txt`](data/equipment/gym3d-LICENSE.txt) if you include any `gym-*` files. [docs/FORMAT.md](docs/FORMAT.md) explains the files.
+1. **Offline Motion & Asset Compiler (`motions/`, `tools/gym3d/`)**
+   - **Exercise DSL (`motions/sets/*.py`, `motions/lib.py`)**: 17 movement-family modules define 680 exercises via key poses, timings, muscle shares (`share = 1` for primary), props, and equipment hooks.
+   - **Kinematics & Balance Solver (`motions/flow.py`, `motions/body.py`, `motions/fast.py`)**: Converts key poses into smooth cyclic motions using two-bone IK, Winter segment-mass center-of-mass (CoM) balancing, forearm-twist dynamic programming, and optional Numba `@njit` kernels.
+   - **Coaching Mistakes & Collision Backoff (`motions/mistakes.py`, `motions/inside.py`)**: Perturbs good key poses into common coaching errors and iteratively scales back penetration (`SHARES`) to avoid self-intersections.
+   - **Equipment & Muscle Mapping (`motions/gear.py`, `motions/shapes.py`, `motions/gym.py`, `motions/muscles.py`, `tools/gym3d/`)**: Simplifies `gym3d` machines (`export.mjs`), builds procedural weights/cables/benches, content-addresses static station meshes (`set-*`), and assigns muscle triangle groups.
+   - **Packager & Validators (`motions/build.py`, `motions/check.py`, `motions/hold.py`, `motions/files.py`)**: Emits `data/catalog.json` and 1,360 `TTF1` clips, records `rigHash` SHA-256 digests, picks unoccluded mistake camera angles, and validates collisions and asset completeness.
 
-## Use it in an Android app
+2. **Shared Binary Data Layer (`data/`, `docs/FORMAT.md`)**
+   - **`TTF1` Clips (`data/clips/<id>-{male,female}.bin`)**: 16-byte-aligned JSON header followed by packed little-endian `Float32`/`Uint16` buffers (`depth`, `15 Hz` joint matrices, `Bar`/`Parts`/`Rigid` tracks, muscle `faces`, and mistake region vertices).
+   - **Shared Rigs & Equipment (`data/rigs/`, `data/skins/`, `data/equipment/`)**: 8 shared male/female rig variants (`grip`, `overhead`, `palm`, `palm-flat`), body textures, and deduplicated equipment meshes.
 
-It needs Android 12 and OpenGL ES 3, and no 3D library. Download `exercise-player.aar` from the [latest release](https://github.com/Amit1092tiwari/fitness-kinematics-3d/releases/latest) into `libs` and add it to your app, which has to use Jetpack Compose. Then copy the `data` folder into `src/main/assets`.
+3. **Web Player & Demo App (`web/src/`)**
+   - **Asset Validation (`web/src/player/asset.ts`)**: `Library` and `Asset` fetch clips and shared assets, validate section alignment/bounds and asset names, and verify `rigHash` via Web Crypto SHA-256.
+   - **CPU Skinning (`web/src/player/skin.ts`)**: `Skin` interpolates `15 Hz` keyframes to `30 fps` (blending arm/hand joints around pivots and mixing dual-quaternion skinning for arms with linear blend skinning elsewhere) and drives prop/machine transforms.
+   - **Surface Tinting (`web/src/player/paint.ts`)**: Computes smoothed per-vertex muscle weights (`paintMuscles`) and geodesic mistake-region falloff (`paintSpot`).
+   - **Three.js Renderer (`web/src/player/index.ts`)**: `ExercisePlayer` renders with a `6°` vertical FOV to minimize foreshortening, `OrbitControls` with `bounds` re-framing, custom shader tinting/pulsing, occluding-part fading, raycast muscle picking, and cleanup on `dispose()`.
+   - **Demo UI (`web/src/main.ts`, `web/src/sheet.ts`)**: Provides exercise search, muscle filtering, sex/form/speed/scrub controls, `gym3d-LICENSE.txt` attribution, and contact-sheet inspection (`sheet.ts`).
 
-```kotlin
-// build.gradle.kts
-dependencies { implementation(files("libs/exercise-player.aar")) }
-```
-
-```kotlin
-val library = ExerciseLibrary(context.assets, "data")
-val exercises = library.exercises() // reads a file, so not on the main thread
-
-ExercisePlayer(exercises[0], library, Modifier.fillMaxSize(), sex = ExerciseSex.FEMALE, theme = ExerciseTheme.DARK)
-```
-
-`ExercisePlayerView` is the same player without Compose. [`android/example`](android/example) is a small app with all exercises: open the `android` folder in Android Studio and press Run.
-
-The graphics card moves the body, so the processor has little to do. The speed has only been measured in the emulator so far, not on a real phone.
+4. **CI & Publishing (`.github/workflows/`)**
+   - [`ci.yml`](.github/workflows/ci.yml) runs `npm run check` (`eslint`, `vitest` playback verification across all 1,360 clips, `tsc --noEmit`, `vite build web`), Python syntax checks, and `motions/files.py`.
+   - [`release.yml`](.github/workflows/release.yml) computes SemVer tags via [`tools/release/version.mjs`](tools/release/version.mjs) on merges to `main`, creates GitHub Releases, and deploys `web/dist` to GitHub Pages.
 
 ## How it works
 
@@ -106,10 +119,6 @@ motions/                     the code that makes the movements
 tools/gym3d/                 brings the gym machines into data/equipment
 web/src/player/              the web player, only needs three.js
 web/src/main.ts              the page with the list
-swift/Sources/ExercisePlayer the Swift player, only needs RealityKit
-swift/Example/               an example app for iPhone
-android/player/              the Android player, only needs OpenGL ES
-android/example/             an example app for Android
 ```
 
 `npm ci && npm run check` runs the linter, the tests (playing every exercise and mistake on both bodies), and a production build. When `motions/` changes, rebuild clips and `catalog.json` first and verify the Python pipeline:
@@ -121,25 +130,11 @@ python3 motions/files.py
 python3 motions/check.py
 ```
 
-The Swift tests play every exercise and mistake on a Mac, without a simulator:
-
-```bash
-xcodebuild test -scheme talktofit-3d-exercises -destination 'platform=macOS,variant=Mac Catalyst' -configuration Release ENABLE_TESTABILITY=YES
-```
-
-And the Android tests, also without a device (`connectedDebugAndroidTest` checks the graphics card of a phone or an emulator):
-
-```bash
-cd android && ./gradlew :player:testDebugUnitTest :example:compileDebugKotlin
-```
-
-On GitHub the Swift and Android tests only try every 20th exercise, so run the full suite on your computer before you open a pull request or tag a release.
-
 ## Versions
 
 Version 2 starts with a new history. All exercises were made again from scratch, and the versions before it were taken down.
 
-Every pull request that is merged into `main` becomes a version by itself: the **Release** workflow works out the number and makes a tag and a [GitHub release](https://github.com/Amit1092tiwari/fitness-kinematics-3d/releases). The Swift package and the Android player use the same number. The same workflow puts the web player on [GitHub Pages](https://amit1092tiwari.github.io/fitness-kinematics-3d/).
+Every pull request that is merged into `main` becomes a version by itself: the **Release** workflow works out the number and makes a tag and a [GitHub release](https://github.com/Amit1092tiwari/fitness-kinematics-3d/releases). The same workflow puts the web player on [GitHub Pages](https://amit1092tiwari.github.io/fitness-kinematics-3d/).
 
 The number comes from the title of the pull request: `feat: …` raises the middle number, `feat!: …` the first one, and everything else the last one.
 
@@ -161,7 +156,3 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 [MIT](LICENSE), for the players, the exercises and the body models. Use it for anything, also in a commercial product.
 
 The gym machines and benches (`data/equipment/gym-*`) come from [gym3d](https://github.com/devteamdrew/gym3d), also MIT, by devteamdrew. If you ship them, [their license text](data/equipment/gym3d-LICENSE.txt) has to come along, for example on the licenses page of your app.
-
-The TalktoFit name and logo are not part of the license.
-
-Made by Cihat, [@cihataykas on X](https://x.com/cihataykas).

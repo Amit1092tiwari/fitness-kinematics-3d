@@ -1,15 +1,7 @@
 node_modules
 dist
-.build
-.swiftpm
-DerivedData
-xcuserdata
 .DS_Store
 *.local
 .claude
-.gradle
-.kotlin
-local.properties
-android/**/build
 __pycache__
 out

@@ -11,7 +11,7 @@
 | Camera views | Chosen for each exercise in `motions/sets/*.py`. |
 | Body segment masses | Winter, Biomechanics and Motor Control of Human Movement (published table). |
 | Body models, skins and base skin weights (`data/rigs`, `data/skins`) | The owner's own models, generated with [Tripo](https://www.tripo3d.ai) on a paid plan, the same as in version 1. Hip weights and flat hands are redone here in `motions/bodies.py`. |
-| Players (`web`, `swift`, `android`) and clip format | The owner's own code, taken from version 1 and changed for the new equipment. |
+| Player (`web`) and clip format | The owner's own code, taken from version 1 and changed for the new equipment. |
 
 ## How this was kept apart from version 1
 
