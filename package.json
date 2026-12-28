@@ -1,8 +1,8 @@
 {
-  "name": "talktofit-3d-exercises",
+  "name": "fitness-kinematics-3d",
   "private": true,
   "license": "MIT",
-  "description": "680 exercises in 3D for the web.",
+  "description": "680 exercises in 3D, with players for the web, iPhone and Android.",
   "type": "module",
   "engines": {
     "node": ">=22"

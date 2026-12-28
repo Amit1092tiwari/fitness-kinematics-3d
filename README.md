@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="docs/images/logo.png" alt="TalktoFit" width="260" />
-
-# TalktoFit 3D Exercises
+# Fitness Kinematics 3D
 
 680 exercises in 3D, on a male and a female body, with a live web player.
 
@@ -18,7 +16,7 @@
 
 Turn the body, slow it down, look at one muscle, or switch between the correct form and two or three common mistakes while it moves. There are no videos: every exercise is a small motion file, about 160 KB, drawn live.
 
-Every movement is [written as code](motions), without videos or motion capture. [PROVENANCE.md](PROVENANCE.md) says where each part comes from. Made for [TalktoFit](https://talktofit.app), a workout app for iPhone.
+Every movement is [written as code](motions), without videos or motion capture. [PROVENANCE.md](PROVENANCE.md) says where each part comes from. Originally created by Cihat ([@cihataykas on X](https://x.com/cihataykas)).
 
 **Türkçe:** Erkek ve kadın modelde 680 egzersiz, canlı web oynatıcısıyla. Modeli döndürebilir, yavaşlatabilir, tek bir kası gösterebilir, doğru form ile sık yapılan hata arasında geçebilirsin. Video yoktur, her hareket canlı çizilir.
 
@@ -100,7 +98,3 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 [MIT](LICENSE), for the players, the exercises and the body models. Use it for anything, also in a commercial product.
 
 The gym machines and benches (`data/equipment/gym-*`) come from [gym3d](https://github.com/devteamdrew/gym3d), also MIT, by devteamdrew. If you ship them, [their license text](data/equipment/gym3d-LICENSE.txt) has to come along, for example on the licenses page of your app.
-
-The TalktoFit name and logo are not part of the license.
-
-Made by Cihat, [@cihataykas on X](https://x.com/cihataykas).
