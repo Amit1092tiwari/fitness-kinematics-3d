@@ -53,6 +53,64 @@ The numbers in `load` are the `share` of each muscle in [`catalog.json`](data/ca
 
 You do not have to ship everything. A clip needs its own file, its rig, its skin and its equipment, plus [`data/equipment/gym3d-LICENSE.txt`](data/equipment/gym3d-LICENSE.txt) if you include any `gym-*` files. [docs/FORMAT.md](docs/FORMAT.md) explains the files.
 
+## System Architecture
+
+The system splits offline **procedural motion compilation** (Python + Node/gym3d) from a lightweight **live WebGL runtime** (TypeScript + Three.js), connected by a compact binary format (`TTF1`) and shared rigs/equipment:
+
+```mermaid
+flowchart LR
+  subgraph Compile["Offline Pipeline (Python & gym3d)"]
+    Sets["motions/sets/*.py\n(680 exercise specs)"] --> Flow["flow.py + body.py + fast.py\n(IK, CoM balance, Numba)"]
+    Mistakes["mistakes.py + inside.py\n(form errors & self-collision backoff)"] --> Flow
+    Gym3D["tools/gym3d/export.mjs\n(gym3d machine meshes)"] --> Gear["gear.py + shapes.py + gym.py\n(cables, bands, benches, rigs)"]
+    Flow --> Build["motions/build.py\n(TTF1 packer + SHA-256 dedupe)"]
+    Muscles["muscles.py\n(surface triangle masks)"] --> Build
+    Gear --> Build
+  end
+
+  subgraph Data["Shared Asset Layer (data/)"]
+    Build --> Catalog["data/catalog.json\n(680 exercises metadata)"]
+    Build --> Clips["data/clips/*.bin\n(1,360 TTF1 clips, ~160 KB avg)"]
+    Build --> Equip["data/equipment/\n(shared props & set-* meshes)"]
+    Rigs["data/rigs/ & data/skins/\n(male/female skeletons & textures)"]
+  end
+
+  subgraph Web["Web Runtime (web/src/)"]
+    Catalog --> App["main.ts\n(search, filter, controls)"]
+    Clips --> Asset["player/asset.ts\n(Library + SHA-256 rigHash check)"]
+    Equip --> Asset
+    Rigs --> Asset
+    Asset --> Skin["player/skin.ts\n(15 Hz -> 30 fps DQS/LBS skinning)"]
+    Skin --> Paint["player/paint.ts\n(muscle & mistake weights)"]
+    Paint --> Player["player/index.ts\n(Three.js 6° FOV, Orbit, raycast)"]
+    App --> Player
+  end
+```
+
+### Key Subsystems
+
+1. **Offline Motion & Asset Compiler (`motions/`, `tools/gym3d/`)**
+   - **Exercise DSL (`motions/sets/*.py`, `motions/lib.py`)**: 17 movement-family modules define 680 exercises via key poses, timings, muscle shares (`share = 1` for primary), props, and equipment hooks.
+   - **Kinematics & Balance Solver (`motions/flow.py`, `motions/body.py`, `motions/fast.py`)**: Converts key poses into smooth cyclic motions using two-bone IK, Winter segment-mass center-of-mass (CoM) balancing, forearm-twist dynamic programming, and optional Numba `@njit` kernels.
+   - **Coaching Mistakes & Collision Backoff (`motions/mistakes.py`, `motions/inside.py`)**: Perturbs good key poses into common coaching errors and iteratively scales back penetration (`SHARES`) to avoid self-intersections.
+   - **Equipment & Muscle Mapping (`motions/gear.py`, `motions/shapes.py`, `motions/gym.py`, `motions/muscles.py`, `tools/gym3d/`)**: Simplifies `gym3d` machines (`export.mjs`), builds procedural weights/cables/benches, content-addresses static station meshes (`set-*`), and assigns muscle triangle groups.
+   - **Packager & Validators (`motions/build.py`, `motions/check.py`, `motions/hold.py`, `motions/files.py`)**: Emits `data/catalog.json` and 1,360 `TTF1` clips, records `rigHash` SHA-256 digests, picks unoccluded mistake camera angles, and validates collisions and asset completeness.
+
+2. **Shared Binary Data Layer (`data/`, `docs/FORMAT.md`)**
+   - **`TTF1` Clips (`data/clips/<id>-{male,female}.bin`)**: 16-byte-aligned JSON header followed by packed little-endian `Float32`/`Uint16` buffers (`depth`, `15 Hz` joint matrices, `Bar`/`Parts`/`Rigid` tracks, muscle `faces`, and mistake region vertices).
+   - **Shared Rigs & Equipment (`data/rigs/`, `data/skins/`, `data/equipment/`)**: 8 shared male/female rig variants (`grip`, `overhead`, `palm`, `palm-flat`), body textures, and deduplicated equipment meshes.
+
+3. **Web Player & Demo App (`web/src/`)**
+   - **Asset Validation (`web/src/player/asset.ts`)**: `Library` and `Asset` fetch clips and shared assets, validate section alignment/bounds and asset names, and verify `rigHash` via Web Crypto SHA-256.
+   - **CPU Skinning (`web/src/player/skin.ts`)**: `Skin` interpolates `15 Hz` keyframes to `30 fps` (blending arm/hand joints around pivots and mixing dual-quaternion skinning for arms with linear blend skinning elsewhere) and drives prop/machine transforms.
+   - **Surface Tinting (`web/src/player/paint.ts`)**: Computes smoothed per-vertex muscle weights (`paintMuscles`) and geodesic mistake-region falloff (`paintSpot`).
+   - **Three.js Renderer (`web/src/player/index.ts`)**: `ExercisePlayer` renders with a `6°` vertical FOV to minimize foreshortening, `OrbitControls` with `bounds` re-framing, custom shader tinting/pulsing, occluding-part fading, raycast muscle picking, and cleanup on `dispose()`.
+   - **Demo UI (`web/src/main.ts`, `web/src/sheet.ts`)**: Provides exercise search, muscle filtering, sex/form/speed/scrub controls, `gym3d-LICENSE.txt` attribution, and contact-sheet inspection (`sheet.ts`).
+
+4. **CI & Publishing (`.github/workflows/`)**
+   - [`ci.yml`](.github/workflows/ci.yml) runs `npm run check` (`eslint`, `vitest` playback verification across all 1,360 clips, `tsc --noEmit`, `vite build web`), Python syntax checks, and `motions/files.py`.
+   - [`release.yml`](.github/workflows/release.yml) computes SemVer tags via [`tools/release/version.mjs`](tools/release/version.mjs) on merges to `main`, creates GitHub Releases, and deploys `web/dist` to GitHub Pages.
+
 ## How it works
 
 ```
