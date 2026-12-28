@@ -44,6 +44,7 @@ internal class Body(private val skin: Skin, picture: Picture, private val kit: K
 
     /** True to move the vertices on the processor, see [Kit.floats]. */
     var slow = !kit.floats
+    private val slowTexels by lazy { direct(16 * Shaders.SKIN_WIDTH * height) }
 
     init {
         require(skin.jointCount <= Shaders.MAX_JOINTS) { "The rig has too many joints" }
@@ -127,10 +128,11 @@ internal class Body(private val skin: Skin, picture: Picture, private val kit: K
     private fun updateSlowly() {
         skin.bend()
         for ((texture, data) in listOf(points to skin.points, normals to skin.normals)) {
-            val texels = direct(16 * Shaders.SKIN_WIDTH * height)
-            for (i in data.indices) texels.putFloat(16 * (i / 3) + 4 * (i % 3), data[i])
+            slowTexels.clear()
+            for (i in data.indices) slowTexels.putFloat(16 * (i / 3) + 4 * (i % 3), data[i])
+            slowTexels.rewind()
             glBindTexture(GL_TEXTURE_2D, texture)
-            glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, Shaders.SKIN_WIDTH, height, GL_RGBA, GL_FLOAT, texels)
+            glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, Shaders.SKIN_WIDTH, height, GL_RGBA, GL_FLOAT, slowTexels)
         }
     }
 

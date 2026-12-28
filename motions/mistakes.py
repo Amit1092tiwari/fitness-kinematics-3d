@@ -141,19 +141,20 @@ def of(e):
     if set_ == 'a_squat':
         shallow = half('Squat is too shallow', 'hips', .52, 'side')
         if i == 'wall-sit': return [M('high', 'Sitting too high', 'hips', 'side', each(lambda k, x: k.update(hip=num(k['hip']) + V(0, .17, 0)))), tip(16, 'Back leaves the wall', 1.), knees(.27)]
+        if has('box'): return [knees(), tip(18), shallow]
         if has('barbell', 'front-squat', 'smith', 'pause', 'banded'): return [knees(), tip(18), shallow]
         if has('heel-elevated', 'thruster'): return [knees(), back(26, 0), shallow]
         return [knees(), heels(), back(26, 0)]
     if set_ == 'b_lunge':
         cave = knees(.36); tilt = tip(26, 'Torso tips over the front leg')
         if has('isometric'): return [cave, tilt, M('half', 'Back knee stays too high', 'knees', 'side', each(lambda k, x: k.update(drop=num(k['drop']) * .55)))]
+        if has('step-down'): return [M('knees', 'Knee caves in', 'knees', 'front', share(.82), add(1, .1, kn=(-.6, 0, 0))), tip(22, 'Torso tips forward'), half('Not deep enough', 'hips', .55, 'side')]
         if has('pistol', 'single-leg'): return [M('knees', 'Knee caves in', 'knees', 'front', share(.82), add(1, .1, kn=(-.6, 0, 0))), back(28, .1), half('Not deep enough', 'hips', .55, 'side')]
         if has('step-up'): return [cave, tip(24, 'Leaning over to push off'), slouch(20, .4)]
         if has('lateral', 'cossack'): return [cave, back(28, 0), half('Not deep enough', 'hips', .55, 'front', leave=('fw',))]
         if has('walking'): return [cave, tilt, slouch(20)]
         return [cave, tilt, half('Back knee stays too high', 'knees', .55, 'side', only=('drop',))]
-    if set_ == 'c_legs' or set_ == 'c_pull':
-        if i == 'dumbbell-curl': return curls(e, has)
+    if set_ == 'c_legs':
         if has('leg-press', 'horizontal'): return [knees(.55), half('Only half of the way down', 'knees', .5)]
         if i == 'calf-press': return [half('Only half of the way', 'feet', .45), TEMPO]
         if has('hack', 'pendulum', 'sissy'): return [knees(.34), half('Not deep enough', 'hips', .55, 'side'), TEMPO]
@@ -198,7 +199,7 @@ def of(e):
     if set_ == 'h_press':
         if has('fly', 'pec'): return [bent(46, 'Elbows bend into a press'), far('Arms go too far back', 'shoulders', 1.15) if has('reverse') else slouch(18, .4), TEMPO]
         if has('chest'): return [half('Only half of the way', 'elbows', .5), shrug(.045, .5), flare(el=(1, .2, 0))] if arm != 'on' else [half('Only half of the way', 'elbows', .5), M('off', 'Back leaves the pad', 'back', 'side', add(1, 0, lean=13, bend=14)), neck(28, .5)]
-        front = [] if arm in ('on', 'fk') or has('smith') else [M('front', 'Weight drifts forward', 'arms', 'side', add(1, 0, h=(0, -.03, .19), bar=(-.03, .19)))]
+        front = [] if arm in ('on', 'fk') or has('smith', 'behind-the-neck') else [M('front', 'Weight drifts forward', 'arms', 'side', add(1, 0, h=(0, -.03, .19), bar=(-.03, .19)))]
         return [arch(-20, .1, lean=6 if e['spec']['modes'].get('root') not in ('sit', 'fix') else 12), half('Arms stop short', 'elbows', .55), *front, *([TEMPO] if not front else [])][:3]
     if set_ == 'i_raise':
         if has('shrug'): return shrugs()
@@ -265,7 +266,7 @@ def curls(e, has):
     if has('kickback'): return [M('drop', 'Elbow drops', 'elbows', 'side', add(1, .2, u=(0, -1.5, 0))), M('swing', 'Body jerks up', 'back', 'side', add(1, 0, lean=-20)), half('Arm does not straighten', 'elbows', .5)]
     if has('isometric'): return [drift(start=1.), wrists(start=1.), slouch(20)]
     if has('overhead', 'single-arm-tricep-extension'): return [M('wide', 'Elbows flare out', 'elbows', 'front', add(1, .7, u=(.50, 0, 0), el=(.9, 0, 0))) if arm == 'fk' else M('wide', 'Elbows flare out', 'elbows', 'front', put(1, .8, el=(1, .2, .1))), arch(-20, .5, lean=6 if not seated else 13), half('Arms do not straighten', 'elbows', .5)]
-    if has('pushdown', 'push-down', 'tricep-ext') and arm == 'fk': return [drift((.05, .1, .75), 'Elbows drift forward', 0.) if False else M('drift', 'Elbows drift forward', 'elbows', 'side', add(0, 1, u=(.0, .1, .75))), M('lean', 'Leaning on the weight', 'torso', 'side', add(1, 0, lean=20, bend=10)), half('Arms do not straighten', 'elbows', .5)]
+    if has('pushdown', 'push-down', 'tricep-ext') and arm == 'fk': return [drift((.0, .1, .75)), M('lean', 'Leaning on the weight', 'torso', 'side', add(1, 0, lean=20, bend=10)), half('Arms do not straighten', 'elbows', .5)]
     if has('tricep-extension'): return [half('Arms do not straighten', 'elbows', .5), shrug(.04, .5), TEMPO]
     if has('preacher', 'spider', 'concentration', 'isometric'): return [half('Only half of the way', 'elbows', .5), wrists() if arm == 'fk' else shrug(.04, .5), TEMPO]
     if arm != 'fk': return [swing(), slouch(22), TEMPO]

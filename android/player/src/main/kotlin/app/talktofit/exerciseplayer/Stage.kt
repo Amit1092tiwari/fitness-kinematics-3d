@@ -112,7 +112,11 @@ internal class Stage(private val events: Events) : GLSurfaceView.Renderer {
         loaded = null
         kit = null
         last = 0
-        attempt { kit = Kit() }
+        try {
+            kit = Kit()
+        } catch (error: RuntimeException) {
+            events.onFailed(error)
+        }
     }
 
     override fun onSurfaceChanged(gl: GL10?, width: Int, height: Int) {
@@ -122,7 +126,7 @@ internal class Stage(private val events: Events) : GLSurfaceView.Renderer {
 
     override fun onDrawFrame(gl: GL10?) {
         val kit = kit ?: return
-        attempt {
+        try {
             val now = System.nanoTime()
             // A player that was away must not jump ahead when it comes back.
             val dt = if (last == 0L) 0f else ((now - last) / 1e9f).coerceIn(0f, 1 / 12f)
@@ -138,6 +142,12 @@ internal class Stage(private val events: Events) : GLSurfaceView.Renderer {
             events.onDrawn(loaded?.scene, playback.frame)
             last = if (playback.active) now else 0
             if (playback.active) events.drawAgain()
+        } catch (error: RuntimeException) {
+            // Drop the failing scene so later clips can still load without bricking the driver kit.
+            loaded?.release()
+            loaded = null
+            scene = null
+            events.onFailed(error)
         }
     }
 
@@ -239,16 +249,6 @@ internal class Stage(private val events: Events) : GLSurfaceView.Renderer {
         glUniformMatrix4fv(program["uCamera"], 1, false, camera, 0)
         glUniform3fv(program["uEye"], 1, playback.camera.eye, 0)
         program.color("uRim", theme.rim)
-    }
-
-    private fun attempt(work: () -> Unit) {
-        try {
-            work()
-        } catch (error: RuntimeException) {
-            // Without this, a phone with a broken driver would close the app.
-            kit = null
-            events.onFailed(error)
-        }
     }
 
     private companion object {

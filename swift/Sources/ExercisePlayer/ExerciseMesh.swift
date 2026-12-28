@@ -4,14 +4,14 @@ import RealityKit
 import UIKit
 
 // See docs/FORMAT.md. Offsets and lengths are bytes.
-struct ExerciseAsset {
-  struct Camera: Decodable {
+struct ExerciseAsset: Sendable {
+  struct Camera: Decodable, Sendable {
     let center, from: SIMD3<Float>
     let height, width: Float
     let radius: Float?
   }
   /// A machine that stands still: name, position, and turn as a quaternion.
-  struct Piece: Decodable {
+  struct Piece: Decodable, Sendable {
     let name: String
     let place: [Float]
     init(from decoder: any Decoder) throws {
@@ -20,7 +20,7 @@ struct ExerciseAsset {
       place = try (0..<7).map { _ in try values.decode(Float.self) }
     }
   }
-  struct Header: Decodable {
+  struct Header: Decodable, Sendable {
     let layout: [String: [Int]]
     let counts, colors: [Int]
     let steps: [[Int]]?
@@ -70,9 +70,12 @@ struct ExerciseAsset {
     bytes = clip.subdata(in: start..<clip.count)
   }
 
+  func sha256() -> String {
+    SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+  }
+
   func verifyRig(_ hash: String?) throws {
-    let digest = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
-    guard digest == hash else { throw Failure.invalidAsset }
+    guard sha256() == hash else { throw Failure.invalidAsset }
   }
 
   // A clip stores only highlighted triangle numbers. Reorder the shared

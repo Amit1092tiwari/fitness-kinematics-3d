@@ -2,11 +2,11 @@
 from lib import *
 from sets.a_squat import smith, UP_, SIDES_
 from gear import FRAME, STEEL, PAD, DARK, RUBBER, WOOD, BAND, STRAP, BLUE
-CH = 'ch fd.6 tr.6'; INC = 'ch.9 fd.8 tr.6'
+CH = 'ch fd.6 tr.6'; INC = 'ch fd.8 tr.6'
 PRESS = (.05, .47, .52, .93)
 def bar_press(name, m, a=0, gw=.225, low=-.155, top=(-.03, .62), el=(.85, -.55, -.5), prop='bar-heavy', gear=None, th=(-1, 0, 0), floor=None, sec=3.6, keys=None, rack=True, **kw):
     ex(name, m, keys or [dict(bar=top, el=(1, -.6, -.2)), dict(bar=(low, -.004), el=el)], sec, PRESS, {**lying(a), 'gw': gw, 'th': th, **(floor or {})}, prop=prop, arm='bar', barf='press', gear=gear or (lambda g: g.bench(rack)), **{**LIE(a), **kw})
-bar_press('Barbell Bench Press', CH); bar_press('Wide-Grip Barbell Bench Press', 'ch fd.6 tr.4', gw=.272, low=-.13, el=(1, -.3, -.5)); bar_press('Barbell Close Grip Bench Press', 'tr ch.7 fd.5', gw=.115, low=-.19, el=(.45, -1, -.4)); bar_press('Reverse-Grip Barbell Bench Press', 'ch.9 tr.7 fd.7', gw=.150, low=-.20, el=(.08, -1, -.25), th=(1, 0, 0))
+bar_press('Barbell Bench Press', CH); bar_press('Wide-Grip Barbell Bench Press', 'ch fd.6 tr.4', gw=.272, low=-.13, el=(1, -.3, -.5)); bar_press('Barbell Close Grip Bench Press', 'tr ch.7 fd.5', gw=.115, low=-.19, el=(.45, -1, -.4)); bar_press('Reverse-Grip Barbell Bench Press', 'ch tr.7 fd.7', gw=.150, low=-.20, el=(.08, -1, -.25), th=(1, 0, 0))
 bar_press('Barbell Incline Bench Press', INC, 30, low=-.10); bar_press('Barbell High Incline Bench Press', 'fd ch.8 tr.6', 50, low=-.06, gw=.205); bar_press('Decline Barbell Bench Press', 'ch tr.6 fd.4', -18, low=-.18)
 SM = lambda g: (g.bench(False), smith(g))
 def smith_press(name, m, a=0, y=-.12, **kw):

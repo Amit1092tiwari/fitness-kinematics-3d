@@ -5,13 +5,14 @@ from sets.a_squat import smith, UP_, SIDES_
 from sets.h_press import under, seat_back, STAND, SPLIT, REST
 from sets.i_raise import SW, SEATB, bench_seat, one_arm, R1, prone_incline, PRONEI, PIK
 from gear import FRAME, STEEL, PAD, DARK, RUBBER, WOOD, BAND, STRAP, BLUE
-BI, HM = 'bi fa.5', 'bi.9 fa.8'
+BI, HM = 'bi fa.5', 'bi fa.8'
 def c(u0=(.10, -1, .02), u1=(.10, -1, .14), e0=(.05, 0, -1), e1=(-.08, 0, -1), eb=(9, 130), tw=(0, 4)): return [dict(u=u0, el=e0, eb=eb[0], tw=tw[0]), dict(u=u1, el=e1, eb=eb[1], tw=tw[1])]
 def curl(name, m=BI, keys=None, base=SW, prop='bar-light', held=None, sec=3.2, times=REP, **kw): ex(name, m, keys or c(), sec, times, base, prop=prop, held=held, **{'rig': 'grip', **kw})
 U = (.03, -1, .02), (.03, -1, .13)
 curl('Barbell Curl', keys=c(*U, (0, 0, -1), (0, 0, -1), tw=(2, 2))); curl('Close-Grip Barbell Curl', keys=c(*U, (.24, 0, -1), (.24, 0, -1), tw=(2, 2))); curl('Wide-Grip Barbell Curl', keys=c(*U, (-.32, 0, -1), (-.32, 0, -1), tw=(2, 2))); curl('Reverse Grip Barbell Curl', 'fa bi.7', c(*U, (0, 0, -1), (0, 0, -1), tw=(176, 176), eb=(9, 122)))
 curl('Barbell Drag Curl', keys=c((.06, -1, .0), (.10, -1, -.80), (0, 0, -1), (0, .2, -1), (14, 118), (2, 2)))
 two_ = dict(held='LR', prop='dumbbell'); HAM = dict(keys=c(tw=(88, 88)))
+ex('Dumbbell Curl', BI, [dict(u=(.16, -1, .0), eb=10, tw=70), dict(u=(.13, -1, .14), el=(-.16, 0, -1), eb=132, tw=4)], 3.4, base=dict(el=(.06, 0, -1)), **two_)
 curl('Dumbbell Hammer Curl', HM, **HAM, **two_); curl('Seated Dumbbell Curl', base=SEATB, root='fix', gear=bench_seat, keys=c((.16, -1, .0), (.12, -1, .12), tw=(70, 4)), **two_)
 def alternate(a, b): return [a, {**{n + 'L': v for n, v in b.items()}, **{n + 'R': v for n, v in a.items()}}, {**{n + 'R': v for n, v in b.items()}, **{n + 'L': v for n, v in a.items()}}]
 curl('Alternating Hammer Curl', HM, alternate(*c(tw=(88, 88))), sec=5.2, times=ALT, **two_); curl('Cross-Body Hammer Curl', HM, alternate(c(tw=(88, 88))[0], dict(u=(.10, -1, .16), el=(.72, 0, -1), eb=126, tw=100)), sec=5.2, times=ALT, **two_)

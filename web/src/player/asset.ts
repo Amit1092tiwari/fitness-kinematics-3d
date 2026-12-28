@@ -68,7 +68,15 @@ export class Asset<H extends Header = Header> {
     if (!span) throw new Error(`Missing section "${key}"`)
     const [offset, size] = span
     const from = this.start + offset
-    if (offset < 0 || from + size > this.bytes.byteLength || size % Type.BYTES_PER_ELEMENT) {
+    if (
+      !Number.isInteger(offset) ||
+      !Number.isInteger(size) ||
+      offset < 0 ||
+      size < 0 ||
+      from + size > this.bytes.byteLength ||
+      size % Type.BYTES_PER_ELEMENT ||
+      from % Type.BYTES_PER_ELEMENT
+    ) {
       throw new Error(`Damaged section "${key}"`)
     }
     return new Type(this.bytes, from, size / Type.BYTES_PER_ELEMENT)
@@ -76,6 +84,12 @@ export class Asset<H extends Header = Header> {
 
   floats(key: string) {
     return this.array(key, Float32Array)
+  }
+
+  async sha256() {
+    if (typeof crypto === 'undefined' || !crypto.subtle) return null
+    const digest = await crypto.subtle.digest('SHA-256', this.bytes)
+    return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
   }
 }
 
@@ -86,7 +100,22 @@ export function readClip(bytes: ArrayBuffer): Asset<ClipHeader> {
   const start = view.getUint32(4, true)
   if (start < 16 || start % 16 || start >= bytes.byteLength) throw new Error('Damaged TTF1 clip')
   const header = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes, 8, start - 8))) as ClipHeader
+  if (
+    !Array.isArray(header.counts) ||
+    !Array.isArray(header.colors) ||
+    header.counts.length !== header.colors.length ||
+    !(header.fps > 0)
+  ) {
+    throw new Error('Damaged TTF1 header')
+  }
   return new Asset(header, bytes, start)
+}
+
+function safeName(name: string) {
+  if (!name || name.includes('..') || name.includes('/') || name.includes('\\')) {
+    throw new Error(`Invalid asset name "${name}"`)
+  }
+  return name
 }
 
 async function get(url: string, signal?: AbortSignal) {
@@ -98,19 +127,34 @@ async function get(url: string, signal?: AbortSignal) {
 /** Fetches clips, and keeps the rigs and equipment that many clips share. */
 export class Library {
   private readonly shared = new Map<string, Promise<Asset>>()
+  private readonly rigHashes = new Map<string, Promise<string | null>>()
 
   constructor(readonly base: string) {}
 
   async clip(id: string, sex: Sex, signal?: AbortSignal) {
-    return readClip(await (await get(`${this.base}/clips/${id}-${sex}.bin`, signal)).arrayBuffer())
+    return readClip(await (await get(`${this.base}/clips/${safeName(id)}-${sex}.bin`, signal)).arrayBuffer())
   }
 
-  rig(name: string) {
-    return this.pair('rigs', name) as Promise<Asset<RigHeader>>
+  async rig(name: string, expectedHash?: string) {
+    const safe = safeName(name)
+    const asset = await (this.pair('rigs', safe) as Promise<Asset<RigHeader>>)
+    if (expectedHash) {
+      let hashPromise = this.rigHashes.get(safe)
+      if (!hashPromise) {
+        hashPromise = asset.sha256()
+        hashPromise.catch(() => this.rigHashes.delete(safe))
+        this.rigHashes.set(safe, hashPromise)
+      }
+      const actual = await hashPromise
+      if (actual && actual !== expectedHash) {
+        throw new Error(`Rig "${name}" hash mismatch`)
+      }
+    }
+    return asset
   }
 
   equipment(name: string) {
-    return this.pair('equipment', name)
+    return this.pair('equipment', safeName(name))
   }
 
   skin(sex: Sex) {

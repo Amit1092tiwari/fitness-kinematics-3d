@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { Asset, readClip, type Header, type RigHeader } from '../src/player/asset'
+import { Asset, Library, readClip, type Header, type RigHeader } from '../src/player/asset'
 import { paintMuscles } from '../src/player/paint'
 import { Skin } from '../src/player/skin'
 
@@ -88,4 +88,23 @@ it('paints only the chosen muscle', () => {
   expect(chest).toBeGreaterThan(0)
   expect(chest).toBeLessThan(all)
   expect(sum(paintMuscles(skin, [0, 0, 0]))).toBe(0)
+})
+
+it('validates asset sections and handles negative pose frames', async () => {
+  const raw = bytes('clips/barbell-bench-press-male.bin')
+  const clip = readClip(raw)
+  const { asset: rigAsset, hash } = rig(clip.header.rig)
+  expect(await rigAsset.sha256()).toBe(hash)
+
+  const skin = new Skin(clip, rigAsset)
+  skin.pose(-1, { good: 1 })
+  const last = skin.points.slice()
+  skin.pose(skin.frames - 1, { good: 1 })
+  expect(last).toEqual(skin.points)
+
+  const unaligned = new Asset({ layout: { x: [1, 4] }, counts: [1], colors: [0] }, new ArrayBuffer(16))
+  expect(() => unaligned.floats('x')).toThrow('Damaged section "x"')
+
+  const library = new Library('/data')
+  await expect(library.clip('../secret', 'male')).rejects.toThrow('Invalid asset name')
 })

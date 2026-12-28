@@ -48,9 +48,10 @@ player.select(1)                                      // only the first muscle
 player.compare({ id: 'flare', region: 'elbows' })        // show a mistake
 player.compare({ id: 'flare', region: 'elbows' }, false) // the same view with good form
 player.compare(null)                                   // back to the whole body
+player.seek(0)                                         // jump to a frame
 ```
 
-The numbers in `load` are the `share` of each muscle in [`catalog.json`](data/catalog.json).
+The numbers in `load` are the `share` of each muscle in [`catalog.json`](data/catalog.json). Pass `onFrame` and `onMuscle` in the options to sync UI controls, and call `player.dispose()` when unmounting. The player checks `rigHash` at runtime, reframes wide stations as you orbit, pulses mistake highlights, and fades occluding bars or straps.
 
 ## Use it in an iPhone app
 
@@ -62,12 +63,20 @@ import ExercisePlayer
 let library = ExerciseLibrary(folder: Bundle.main.resourceURL!.appending(path: "data"))
 let exercises = try library.exercises()
 
-ExercisePlayer(exercises[0], sex: .female, library: library, theme: .dark)
+ExercisePlayer(
+  exercises[0],
+  sex: .female,
+  library: library,
+  speed: 1,
+  mistake: nil,
+  wrong: true,
+  theme: .dark
+)
 ```
 
-Pass `mistake: exercise.mistakes[0]` to show a mistake, and `wrong: false` for the good form at the same place. `ExercisePlayerView` is the same player for UIKit. [`swift/Example`](swift/Example) is a small app with all exercises: open `Example.xcodeproj` and press Run.
+Pass `mistake: exercise.mistakes[0]` to show a mistake, and `wrong: false` for the good form at the same place. SwiftUI `ExercisePlayer` also supports `frame`, `muscle`, `accent`, `onMuscle`, `onFrame`, `onReady`, and `onError`, matching `ExercisePlayerView` for UIKit. [`swift/Example`](swift/Example) is a small app with all exercises: open `Example.xcodeproj` and press Run.
 
-You do not have to ship everything. A clip needs its own file, its rig, its skin and its equipment. [docs/FORMAT.md](docs/FORMAT.md) explains the files.
+You do not have to ship everything on web, iPhone, or Android. A clip needs its own file, its rig, its skin and its equipment, plus [`data/equipment/gym3d-LICENSE.txt`](data/equipment/gym3d-LICENSE.txt) if you include any `gym-*` files. [docs/FORMAT.md](docs/FORMAT.md) explains the files.
 
 ## Use it in an Android app
 
@@ -103,19 +112,28 @@ android/player/              the Android player, only needs OpenGL ES
 android/example/             an example app for Android
 ```
 
-`npm run check` runs the linter, the tests and a production build. The tests play every exercise and every mistake on both bodies. The Swift tests do the same on a Mac, without a simulator:
+`npm ci && npm run check` runs the linter, the tests (playing every exercise and mistake on both bodies), and a production build. When `motions/` changes, rebuild clips and `catalog.json` first and verify the Python pipeline:
+
+```bash
+python3 motions/build.py
+python3 -m py_compile motions/*.py motions/sets/*.py
+python3 motions/files.py
+python3 motions/check.py
+```
+
+The Swift tests play every exercise and mistake on a Mac, without a simulator:
 
 ```bash
 xcodebuild test -scheme talktofit-3d-exercises -destination 'platform=macOS,variant=Mac Catalyst' -configuration Release ENABLE_TESTABILITY=YES
 ```
 
-And the Android tests, also without a device. `connectedDebugAndroidTest` checks the graphics card of a phone or an emulator:
+And the Android tests, also without a device (`connectedDebugAndroidTest` checks the graphics card of a phone or an emulator):
 
 ```bash
-cd android && ./gradlew :player:testDebugUnitTest
+cd android && ./gradlew :player:testDebugUnitTest :example:compileDebugKotlin
 ```
 
-On GitHub the Swift and Android tests only try every 20th exercise, so run them on your computer before you open a pull request.
+On GitHub the Swift and Android tests only try every 20th exercise, so run the full suite on your computer before you open a pull request or tag a release.
 
 ## Versions
 

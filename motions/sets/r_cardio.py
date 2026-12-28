@@ -24,7 +24,7 @@ def gait(L=.24, B=.34, duty=.36, lift=.30, kick=.10, heel=48, toe=-6, lean=8, bo
         lo = low + bounce * cos(2 * (p - duty / 2)); return {**both({**foot(p, L, B, duty, lift, kick, heel, toe, slope), **a(p + .5)}, {**foot(p + .5, L, B, duty, lift, kick, heel, toe, slope), **a(p)}), 'drop': lo - t, 'lean': lean, 'twist': twist * cos(p), 'pturn': -.6 * twist * cos(p), 'pside': 1.6 * sin(p + .1), 'hip': (0, 0, hipz)}
     return f
 GB = dict(fw=.030, fo=5, kn=(.10, .15, 1), el=(.35, 0, -1), tw=78); WB = {**GB, 'fw': .038}
-RUNM = 'q h.9 g.8 ca.9 hf.5'; WALKM = 'q.8 g.8 h.7 ca.9'
+RUNM = 'q h.9 g.8 ca.9 hf.5'; WALKM = 'q.8 g.8 h.7 ca'
 WALK = dict(L=.30, B=.32, duty=.62, lift=.085, kick=.02, heel=42, toe=-16, lean=3, bounce=.008, low=.016, arms=22, eb=22, twist=5, amid=2)
 def run(name, sec, m=RUNM, gear=None, base={}, **k): cycle(name, m, gait(**k), sec, base={**GB, **base}, rig='palm', gear=gear)
 def treadmill(slope=0):

@@ -54,10 +54,11 @@ fun ExercisePlayer(
                 view.load(exercise, sex, library)
             }
             if (muscle != null) view.muscle = muscle
-            if (shown.frame != frame) {
+            if (shown.frame != frame || (!playing && shown.wasPlaying && frame != null)) {
                 shown.frame = frame
                 frame?.let(view::seek)
             }
+            shown.wasPlaying = playing
         },
     )
 }
@@ -69,4 +70,5 @@ private class Shown {
     var mistake: Exercise.Mistake? = null
     var wrong = true
     var frame: Int? = null
+    var wasPlaying = true
 }

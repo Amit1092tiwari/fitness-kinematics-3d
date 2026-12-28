@@ -112,7 +112,8 @@ internal class Skin(val clip: Asset, rig: Asset) {
 
     init {
         if (bind.size != 4 * bones.size || spans.sumOf { it.toInt() } != bones.size || bones.any { it !in 0..<jointCount } ||
-            weld.any { it >= spans.size } || uv.size != 2 * weld.size || frames == 0 || timings.values.any { it.size != frames } ||
+            weld.any { it >= spans.size } || uv.size != 2 * weld.size || frames == 0 || header.fps <= 0 ||
+            depth.any { it !in 0f..1f } || timings.values.any { it.size != frames || it.any { v -> v !in 0f..1f } } ||
             ramps.values.any { it.size % now.size != 0 }
         ) throw IOException("The clip does not fit its rig")
 

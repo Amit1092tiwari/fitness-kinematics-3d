@@ -77,7 +77,8 @@ internal class Playback {
         camera.tick(dt, turn = playing && !still)
         if (playing) {
             val rush = if (skin.rushes) weights["tempo"] ?: 0f else 0f
-            clock = (clock + dt * skin.header.fps * speed * (1 + rush)) % skin.frames
+            val next = (clock + dt * skin.header.fps * speed * (1 + rush)) % skin.frames
+            clock = if (next < 0f) next + skin.frames else next
         }
         return changing != null || before != frame
     }
