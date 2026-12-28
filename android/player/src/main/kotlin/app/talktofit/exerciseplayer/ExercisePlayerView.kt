@@ -86,6 +86,7 @@ class ExercisePlayerView @JvmOverloads constructor(context: Context, attributes:
         override fun drawAgain() = requestRender()
     })
     private var request = 0
+    private var paused = false
     private var picture: Pair<ExerciseSex, Picture>? = null
 
     private val pinch = ScaleGestureDetector(context, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
@@ -170,6 +171,26 @@ class ExercisePlayerView @JvmOverloads constructor(context: Context, attributes:
         pinch.onTouchEvent(event)
         drag.onTouchEvent(event)
         return true
+    }
+
+    override fun onWindowVisibilityChanged(visibility: Int) {
+        super.onWindowVisibilityChanged(visibility)
+        val visible = visibility == VISIBLE && isAttachedToWindow
+        if (visible && paused) {
+            paused = false
+            onResume()
+        } else if (!visible && !paused) {
+            paused = true
+            onPause()
+        }
+    }
+
+    override fun onDetachedFromWindow() {
+        if (!paused) {
+            paused = true
+            onPause()
+        }
+        super.onDetachedFromWindow()
     }
 
     override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {

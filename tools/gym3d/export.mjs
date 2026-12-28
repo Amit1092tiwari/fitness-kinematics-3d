@@ -7,13 +7,14 @@
  * The meshes go to data/equipment/gym-<piece>[-<group>].
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { MeshoptSimplifier } from 'meshoptimizer'
 import { gym3d } from './load.mjs'
 import { PIECES, COLORS } from './pieces.mjs'
 
 const STEPS = 24
-const out = new URL('../../data/equipment/', import.meta.url).pathname
-const places_ = new URL('../../motions/gym/', import.meta.url).pathname
+const out = fileURLToPath(new URL('../../data/equipment/', import.meta.url))
+const places_ = fileURLToPath(new URL('../../motions/gym/', import.meta.url))
 for (const f of [out, places_]) mkdirSync(f, { recursive: true })
 const g = await gym3d()
 const { ASSETS } = await g.load('/src/assets/index.js')
@@ -156,7 +157,7 @@ for (const [name, spec] of Object.entries(PIECES)) {
   const still = (q) => q.move.every((m) => near(m, ONE)); groups.sort((a, b) => Number(still(b)) - Number(still(a)))
   if (spec.held) {
     const colours = new Map(); const lo = [9, 9, 9]; const hi = [-9, -9, -9]
-    for (const [i, it] of items.entries()) { const p = it.m.geometry.attributes.position; const all = it.m.geometry.index?.array ?? Uint32Array.from({ length: p.count }, (_, j) => j); const color = spec.colors?.[it.m.userData.finishSlot] ?? COLORS[it.m.userData.finishSlot] ?? COLORS.frame; if (!colours.has(color)) colours.set(color, { points: [], tris: [] }); const c = colours.get(color); const base = c.points.length / 3; for (let j = 0; j < p.count; j++) { const q = apply(rest[i], p.getX(j), p.getY(j), p.getZ(j)); c.points.push(...q); for (let e = 0; e < 3; e++) { lo[e] = Math.min(lo[e], q[e]); hi[e] = Math.max(hi[e], q[e]) } } for (const j of all) c.tris.push(base + j) }
+    for (const [i, it] of items.entries()) { const p = it.m.geometry.attributes.position; const all = it.m.geometry.index?.array ?? Uint32Array.from({ length: p.count }, (_, j) => j); const color = spec.colors?.[it.m.userData.finishSlot] ?? COLORS[it.m.userData.finishSlot] ?? COLORS.frame; if (!colours.has(color)) colours.set(color, { points: [], tris: [] }); const c = colours.get(color); const base = c.points.length / 3; for (let j = 0; j < p.count; j++) { const q = apply(rest[i], p.getX(j), p.getY(j), p.getZ(j)).map((v) => v * size); c.points.push(...q); for (let e = 0; e < 3; e++) { lo[e] = Math.min(lo[e], q[e]); hi[e] = Math.max(hi[e], q[e]) } } for (const j of all) c.tris.push(base + j) }
     const mid = spec.held === 'mid' ? lo.map((v, e) => (v + hi[e]) / 2) : spec.held
     const n = save(`gym-held-${name}`, [...colours].map(([c, m]) => [c, slim(m.points.map((v, j) => v - mid[j % 3]), m.tris, spec.error ?? 0.0015, spec.share ?? 0.07)]))
     console.log('held', name, 'triangles', n, 'size', lo.map((v, e) => (hi[e] - v).toFixed(3)).join(' '), 'from', lo.map((v, e) => (v - mid[e]).toFixed(3)).join(' ')); continue

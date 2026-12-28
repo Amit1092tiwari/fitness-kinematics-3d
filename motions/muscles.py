@@ -25,7 +25,7 @@ def areas(rig):
     A['Rear Delts'] = delt & (ang < -38)
     A['Biceps'] = arm & (t > .28) & (t < .97) & (ang > 25) & (ang < 165)
     A['Triceps'] = arm & (t > .22) & (t < .95) & ((ang <= 5) | (ang >= 172))
-    A['Forearms'] = W('fore0L', 'fore0R', 'fore1L', 'fore1R') > .5
+    A['Forearms'] = W('fore0L', 'fore0R', 'fore1L', 'fore1R', 'fore2L', 'fore2R') > .5
     A['Chest'] = trunk & (nz > .05) & (v > (.70 if f else .705)) & (v < .815) & (z > -.02)
     A['Core'] = trunk & (nz > .1) & (v > .515) & (v < (.70 if f else .705)) & (u < .052)
     A['Obliques'] = trunk & (v > .55) & (v < .69) & (u >= .052) & (nz > -.45)

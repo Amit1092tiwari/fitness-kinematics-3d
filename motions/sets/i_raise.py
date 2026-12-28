@@ -116,7 +116,7 @@ ex('Smith Machine Single Arm Shoulder Press Seated Side On', 'fd sd.9 tr.7 co.3'
 def side_smith(g): smith(g, 'L')
 # --- mobility with a stick or a band
 PASS = [dict(u=(.42, -1, .22), el=(1, 0, -.3)), dict(u=(.62, .30, 1), el=(1, -.3, 0)), dict(u=(.62, 1, -.02), el=(1, 0, -.1)), dict(u=(.75, .10, -1), el=(.6, .4, .2)), dict(u=(.50, -1, -.36), el=(.5, 0, -1))]
-def passes(name, gear, tw=None): ks = [{**k, 'tw': t} for k, t in zip(PASS, (92, 92, 92, 96, 150))]; ex(name, 'fd.8 rd.7 ch.4 ub.4', ks, 5.0, [(0, 0), (.03, 0), (.16, 1), (.30, 2), (.42, 3), (.49, 4), (.53, 4), (.60, 3), (.72, 2), (.86, 1), (.98, 0), (1, 0)], {**SW, 'eb': 6}, rig='overhead', gear=gear)
+def passes(name, gear, tw=None): ks = [{**k, 'tw': t} for k, t in zip(PASS, (92, 92, 92, 96, 150))]; ex(name, 'fd rd.7 ch.4 ub.4', ks, 5.0, [(0, 0), (.03, 0), (.16, 1), (.30, 2), (.42, 3), (.49, 4), (.53, 4), (.60, 3), (.72, 2), (.86, 1), (.98, 0), (1, 0)], {**SW, 'eb': 6}, rig='overhead', gear=gear)
 passes('Broomstick Pass Throughs', lambda g: g.bar(.16, .012, WOOD)); passes('Band Shoulder Dislocates', lambda g: (g.stretch(lambda i: g.grip('L', i), lambda i: g.grip('R', i), .026), [g.handle(k, .05, BAND) for k in 'LR']))
 circ = lambda a: dict(u=(1, .30 * np.sin(np.radians(a)), .30 * np.cos(np.radians(a)) + .05)); ex('Arm Circles Front / Back', 'sd fd.7 rd.7 tp.3', [circ(a) for a in range(0, 360, 45)], 2.6, None, {**SW, 'el': (.0, -.3, -1), 'eb': 5, 'tw': 90}, flow=True)
 ex('Plate Pinch', 'fa tp.4', [dict(sh=(0, 0, 0)), dict(sh=(0, .004, 0))], 4.0, HOLD, {**SW, 'u': (.20, -1, .02), 'el': (.3, 0, -1), 'eb': 8, 'tw': 90}, prop='pinch-plate', held='LR')

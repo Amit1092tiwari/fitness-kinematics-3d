@@ -26,7 +26,7 @@ pushup('Incline Push Up', PU, hy=.44, gear=bench_x(.44)); pushup('Bodyweight Ele
 def low_bar(h): return lambda g: (g.tube([-.75, h * g.S, 0], [.75, h * g.S, 0], .016), [(g.beam([s * .72, 0, 0], [s * .72, h * g.S + .06, 0], .05), g.box([s * .72, .02, 0], [.06, .04, .5])) for s in (-1, 1)])
 FEETB = lambda h: (lambda g: bench_x(h, g.at('ankleR')[2] + .06, .95)(g))
 def feet_bench(h): return lambda g: (g.slab([0, h * g.S, g.at('ankleR')[2] + .02], UP_, (.95, .34, .09)), [(g.beam([s * .34, 0, g.at('ankleR')[2]], [s * .34, h * g.S - .08, g.at('ankleR')[2]], .05), g.box([s * .34, .02, g.at('ankleR')[2]], [.05, .04, .42])) for s in (-1, 1)])
-pushup('Decline Push Up', 'ch.9 fd.9 tr.7 co.5', fy=.42, arm=.492, gear=feet_bench(.42))
+pushup('Decline Push Up', 'ch fd.9 tr.7 co.5', fy=.42, arm=.492, gear=feet_bench(.42))
 def swiss(g): t = (g.sole('L', 0, 0, .10) + g.sole('R', 0, 0, .10)) / 2; g.move(2, .60, .60, BLUE, lambda i: V(0, 0, t[2] - .05), lambda i: V(0, .60, t[2] - .05))
 pushup('Stability Ball Feet Elevated Push-Up', 'ch fd.8 tr.7 co.8', fy=.59, arm=.485, gear=swiss)
 def bells(g): [kettlebell(g.mesh, g.grip(k, 0), (0, -1, 0), (0, 0, 1)) for k in 'LR']
@@ -34,7 +34,7 @@ def bells(g): [kettlebell(g.mesh, g.grip(k, 0), (0, -1, 0), (0, 0, 1)) for k in 
 def gripped(name, m, wide, y, th, el, hy=0, fy=0, gear=None, prop='dumbbell', held='LR', **kw):
     ks, b = pushup(name, m, arm=.572, wide=wide, hy=y - .035, fy=fy, el=el, gear=gear, **kw); e = ALL[-1]; e['spec']['base'].update(h=(wide, y, 0), th=th); e['spec']['modes'].update(arm='ik', hand='w'); e['rig'] = 'grip'; e['prop'] = prop; e['held'] = held
 gripped('Dumbbell Close Grip Push-Up', 'tr ch.8 fd.6 co.4', .10, .062, (0, 0, 1), (.35, .1, -1), low=.24); gripped('Plyometric Kettlebell Push-Up', 'ch tr.9 fd.8 co.5', .15, .30, (0, 0, 1), (.4, .1, -1), prop=None, held=None, gear=bells)
-gripped('Reverse Grip Incline Push-Up', 'ch.9 bi.5 fd.8 tr.6', .20, .56, (1, 0, 0), (.4, -.3, -1), prop=None, held=None, gear=low_bar(.56))
+gripped('Reverse Grip Incline Push-Up', 'ch bi.5 fd.8 tr.6', .20, .56, (1, 0, 0), (.4, -.3, -1), prop=None, held=None, gear=low_bar(.56))
 # archer: one arm stays straight
 def archer(k): t, l = k; s = {**l, 'hip': (0, 0, 0), 'pin': (-.27, 0, None)}; return [t, s, mirror(s)]
 a, back, L = plank(0, 0, .45); a2, _, L2 = plank(0, 0, .19, share=.3); Z0 = -back - L
@@ -42,7 +42,7 @@ def arch(sd): return dict(lean=90 - a2, ap=66 - 90 + a2, pin=(sd * .235, 0, Z0),
 ex('Archer Push-Up', 'ch tr.8 fd.7 co.5', [dict(lean=90 - a, ap=66 - 90 + a, pin=(0, 0, Z0)), arch(-1), arch(1)], 6.0, ALT, {'h': (.43, 0, 0), 'hy': -30, 'el': (.7, .3, -.7), 'kb': 3, 'ha': 5, 'nod': -10}, root='pin', at='tips', leg='fk', arm='flat', camera=(.8, .3, .8))
 # shoulder blades only
 a, back, L = plank(0, 0, .505); a3, _, _ = plank(0, 0, .555)
-ex('Push-Up Plus', 'fd.7 ch.6 co.4 ub.5', [dict(lean=90 - a, ap=a - 24, sh=(0, 0, -.018)), dict(lean=90 - a3, ap=a3 - 24, sh=(-.012, 0, .040), bend=4)], 3.0, REP, {'h': (.24, 0, 0), 'el': (.6, .1, -.8), 'pin': (0, 0, -back - L), 'kb': 3, 'ha': 2.5, 'nod': -10}, root='pin', at='tips', leg='fk', arm='flat', camera=(1, .25, .35))
+ex('Push-Up Plus', 'fd ch.6 co.4 ub.5', [dict(lean=90 - a, ap=a - 24, sh=(0, 0, -.018)), dict(lean=90 - a3, ap=a3 - 24, sh=(-.012, 0, .040), bend=4)], 3.0, REP, {'h': (.24, 0, 0), 'el': (.6, .1, -.8), 'pin': (0, 0, -back - L), 'kb': 3, 'ha': 2.5, 'nod': -10}, root='pin', at='tips', leg='fk', arm='flat', camera=(1, .25, .35))
 # leaving the floor: the hands rise with the body
 def plyo(name, m, hy=0, jump=.16, gear=None, land=None, sec=2.4):
     a, back, L = plank(hy, arm=.50); a2, _, _ = plank(hy, 0, .20, share=.3); af, _, _ = plank(hy + jump, 0, .462); hang = dict(lean=90 - af, ap=af - 24, h=(.27, hy + jump, .02), hy=0)

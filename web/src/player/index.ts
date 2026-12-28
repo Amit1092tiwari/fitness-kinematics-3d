@@ -47,6 +47,7 @@ interface Loaded {
   body: THREE.BufferGeometry
   props: [joint: number | null, object: THREE.Object3D][]
   parts: THREE.Mesh[]
+  allParts: THREE.Mesh[]
   rigid: THREE.Mesh[]
 }
 
@@ -76,10 +77,14 @@ export class ExercisePlayer {
   private change: { from: Weights; to: string; time: number } | null = null
   private move: { from: View; to: View; time: number } | null = null
   private home: View | null = null
+  private autoDistance = 1
+  private reframing = false
   private opacity: number[] = []
   private muscle = 0
   private mistake: Mistake | null = null
   private wrong = false
+  private readonly onPointerDown: (e: PointerEvent) => void
+  private readonly onPointerUp: (e: PointerEvent) => void
   speed = 1
 
   constructor(
@@ -103,14 +108,23 @@ export class ExercisePlayer {
       this.move = null
       this.controls.autoRotate = false
     })
-    this.controls.addEventListener('change', () => this.wake())
+    this.controls.addEventListener('change', () => {
+      if (!this.reframing) this.reframeBounds()
+      this.wake()
+    })
     this.size = new ResizeObserver(() => this.resize())
     this.size.observe(canvas)
     let down = [0, 0]
-    canvas.addEventListener('pointerdown', (e) => (down = [e.clientX, e.clientY]))
-    canvas.addEventListener('pointerup', (e) => {
+    this.onPointerDown = (e) => (down = [e.clientX, e.clientY])
+    this.onPointerUp = (e) => {
       if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) this.pick(e)
-    })
+    }
+    canvas.addEventListener('pointerdown', this.onPointerDown)
+    canvas.addEventListener('pointerup', this.onPointerUp)
+  }
+
+  get skin() {
+    return this.loaded?.skin ?? null
   }
 
   get playing() {
@@ -134,9 +148,9 @@ export class ExercisePlayer {
     this.request?.abort()
     const request = (this.request = new AbortController())
     const clip = await this.library.clip(id, sex, request.signal)
-    const { rig, prop, stationary, pieces = [], rigid = [] } = clip.header
+    const { rig, rigHash, prop, stationary, pieces = [], rigid = [] } = clip.header
     const [bones, moving, fixed, texture, ...machine] = await Promise.all([
-      this.library.rig(rig),
+      this.library.rig(rig, rigHash),
       prop ? this.library.equipment(prop) : null,
       stationary ? this.library.equipment(stationary) : null,
       this.texture(sex),
@@ -167,9 +181,11 @@ export class ExercisePlayer {
       group.add(...props.map(([, object]) => object))
     }
     const parts: THREE.Mesh[] = []
+    const allParts: THREE.Mesh[] = []
     for (const part of clip.header.parts ?? []) {
       const mesh = primitive(part)
       group.add(mesh)
+      allParts.push(mesh)
       if (part.length === 4) parts.push(mesh)
       else stretch(mesh, part, 4)
     }
@@ -182,7 +198,7 @@ export class ExercisePlayer {
     if (clip.header.water) group.add(surface(clip.header.water))
     if (clip.header.shadows && !clip.header.water) group.add(floor(clip.header.shadows))
     this.scene.add(group)
-    this.loaded = { skin, group, body, props, parts, rigid: turning }
+    this.loaded = { skin, group, body, props, parts, allParts, rigid: turning }
 
     this.clock = 0
     this.last = 0
@@ -225,13 +241,13 @@ export class ExercisePlayer {
   }
 
   /** Move to a mistake and mark its place. `wrong` picks the mistake or the good form. */
-  compare(mistake: Mistake | null, wrong = true) {
+  compare(mistake: Mistake | null, wrong = true, instant = false) {
     if (!this.loaded) return
     const place = mistake?.id !== this.mistake?.id
     this.mistake = mistake
     this.wrong = Boolean(mistake) && wrong
     const to = this.wrong ? mistake!.id : 'good'
-    if (still()) {
+    if (instant || still()) {
       this.change = null
       this.weights = { [to]: 1 }
       this.draw()
@@ -243,10 +259,28 @@ export class ExercisePlayer {
     if (place) {
       const guide = mistake && this.loaded.skin.clip.header.guides?.[mistake.id]
       const view = guide ? this.view(guide) : this.home
-      if (view) this.go(view)
+      if (view) {
+        if (instant) {
+          this.move = null
+          this.look(view)
+        } else {
+          this.go(view)
+        }
+      }
     }
     this.repaint()
+    this.revealGuide()
     this.wake()
+  }
+
+  lookAt(framing: Framing) {
+    this.move = null
+    this.look(this.view(framing))
+    this.revealGuide()
+  }
+
+  render() {
+    this.renderer.render(this.scene, this.camera)
   }
 
   setColors(accent: THREE.ColorRepresentation, background: THREE.ColorRepresentation | null) {
@@ -259,10 +293,12 @@ export class ExercisePlayer {
   dispose() {
     this.request?.abort()
     cancelAnimationFrame(this.raf)
+    this.canvas.removeEventListener('pointerdown', this.onPointerDown)
+    this.canvas.removeEventListener('pointerup', this.onPointerUp)
     this.size.disconnect()
     this.controls.dispose()
     this.clear()
-    for (const skin of this.skins.values()) void skin.then((t) => t.dispose())
+    for (const skin of this.skins.values()) void skin.then((t) => t.dispose()).catch(() => {})
     this.renderer.dispose()
   }
 
@@ -330,7 +366,9 @@ export class ExercisePlayer {
       tint.value.set(this.wrong ? BAD : GOOD)
       most.value = 0.9
       bias.value = 0
-      gain.value = 1.2
+      const phase = (this.frame / this.frames) * 8 * Math.PI
+      const pulse = still() ? 0.55 : 0.5 + 0.5 * Math.sin(phase)
+      gain.value = 0.82 + 0.42 * pulse
     } else {
       tint.value.copy(this.accent)
       most.value = 0.8
@@ -363,6 +401,12 @@ export class ExercisePlayer {
     }
     parts.forEach((part, i) => stretch(part, skin.ends, 6 * i))
     rigid.forEach((part, i) => place(part, skin.places, 7 * i))
+    if (this.mistake && skin.clip.header.guides?.[this.mistake.id]?.radius) {
+      const phase = (this.frame / this.frames) * 8 * Math.PI
+      const pulse = still() ? 0.55 : 0.5 + 0.5 * Math.sin(phase)
+      this.paint.gain.value = 0.82 + 0.42 * pulse
+    }
+    if (this.mistake && !this.move) this.revealGuide()
     this.options.onFrame?.(this.frame)
   }
 
@@ -403,7 +447,9 @@ export class ExercisePlayer {
       if (this.running) {
         const before = this.frame
         const rush = this.loaded.skin.rushes ? (this.weights.tempo ?? 0) : 0
-        this.clock = (this.clock + dt * this.fps * this.speed * (1 + rush)) % this.frames
+        const speed = Number.isFinite(this.speed) ? this.speed : 0
+        const next = this.clock + dt * this.fps * speed * (1 + rush)
+        this.clock = ((next % this.frames) + this.frames) % this.frames
         stale ||= before !== this.frame
       }
       if (stale) this.draw()
@@ -424,9 +470,98 @@ export class ExercisePlayer {
   }
 
   private look({ target, from, distance }: View) {
-    this.controls.target.copy(target)
-    this.camera.position.copy(target).addScaledVector(from, distance)
-    this.camera.lookAt(target)
+    this.reframing = true
+    try {
+      this.autoDistance = distance
+      this.controls.target.copy(target)
+      this.camera.position.copy(target).addScaledVector(from, distance)
+      this.camera.lookAt(target)
+    } finally {
+      this.reframing = false
+    }
+  }
+
+  private reframeBounds() {
+    if (!this.loaded || this.mistake || this.move || !this.home) return
+    const bounds = this.loaded.skin.clip.header.bounds
+    if (!bounds || bounds.length !== 2) return
+    const offset = this.camera.position.clone().sub(this.controls.target)
+    const length = offset.length()
+    if (length < 1e-5) return
+    const dir = offset.clone().divideScalar(length)
+    const turn = Math.min(1, 1.5 * dir.distanceTo(this.home.from))
+    const blend = ease(turn)
+    const right = new THREE.Vector3(dir.z, 0, -dir.x)
+    if (right.lengthSq() < 1e-8) right.set(1, 0, 0)
+    else right.normalize()
+    const up = new THREE.Vector3().crossVectors(dir, right).normalize()
+    const [lo, hi] = bounds
+    const delta = new THREE.Vector3(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2])
+    const boundsCenter = new THREE.Vector3((lo[0] + hi[0]) * 0.5, (lo[1] + hi[1]) * 0.5, (lo[2] + hi[2]) * 0.5)
+    const extent = (axis: THREE.Vector3) =>
+      Math.abs(axis.x) * delta.x + Math.abs(axis.y) * delta.y + Math.abs(axis.z) * delta.z
+    const fitHeight = Math.max(extent(right) / this.camera.aspect, extent(up)) + 0.18
+    const fitDistance = fitHeight / (2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)))
+    const desiredDistance = this.home.distance + Math.max(0, fitDistance - this.home.distance) * blend
+    const desiredTarget = this.home.target.clone().lerp(boundsCenter, blend)
+    const scale = this.autoDistance > 0 ? desiredDistance / this.autoDistance : 1
+    this.autoDistance = desiredDistance
+    this.reframing = true
+    try {
+      this.controls.target.copy(desiredTarget)
+      this.camera.position.copy(desiredTarget).addScaledVector(offset, scale)
+      this.camera.lookAt(desiredTarget)
+    } finally {
+      this.reframing = false
+    }
+  }
+
+  private revealGuide() {
+    if (!this.loaded) return
+    const guide = this.mistake && this.loaded.skin.clip.header.guides?.[this.mistake.id]
+    const center = guide ? new THREE.Vector3(...guide.center) : null
+    const direction = this.camera.position.clone().sub(this.controls.target).normalize()
+    const inverse = new THREE.Quaternion()
+    const origin = new THREE.Vector3()
+    const rayDir = new THREE.Vector3()
+    for (const part of this.loaded.allParts) {
+      let occluded = false
+      if (center && part.visible) {
+        inverse.copy(part.quaternion).invert()
+        origin.copy(center).addScaledVector(direction, 0.1).sub(part.position).applyQuaternion(inverse)
+        rayDir.copy(direction).applyQuaternion(inverse)
+        const ex = part.scale.x * 0.5 + 0.105
+        const ey = part.scale.y * 0.5 + 0.105
+        const ez = part.scale.z * 0.5 + 0.105
+        const extents = [ex, ey, ez]
+        const origins = [origin.x, origin.y, origin.z]
+        const dirs = [rayDir.x, rayDir.y, rayDir.z]
+        let start = 0
+        let end = 6
+        for (let axis = 0; axis < 3; axis++) {
+          if (Math.abs(dirs[axis]) < 1e-5) {
+            if (Math.abs(origins[axis]) > extents[axis]) {
+              end = -1
+              break
+            }
+          } else {
+            const u = (-extents[axis] - origins[axis]) / dirs[axis]
+            const v = (extents[axis] - origins[axis]) / dirs[axis]
+            start = Math.max(start, Math.min(u, v))
+            end = Math.min(end, Math.max(u, v))
+          }
+        }
+        occluded = start < end
+      }
+      const material = part.material as THREE.MeshStandardMaterial
+      const wantTransparent = occluded
+      if (material.transparent !== wantTransparent) {
+        material.transparent = wantTransparent
+        material.opacity = wantTransparent ? 0.2 : 1
+        material.depthWrite = !wantTransparent
+        material.needsUpdate = true
+      }
+    }
   }
 
   private go(to: View) {
@@ -436,7 +571,7 @@ export class ExercisePlayer {
     this.move = { from: { target: this.controls.target.clone(), from: from.normalize(), distance }, to, time: 0 }
   }
 
-  private resize() {
+  resize() {
     const { clientWidth, clientHeight } = this.canvas
     if (!clientWidth || !clientHeight) return
     this.renderer.setSize(clientWidth, clientHeight, false)
@@ -448,6 +583,7 @@ export class ExercisePlayer {
       const guide = this.mistake && header.guides?.[this.mistake.id]
       this.move = null
       this.look(guide ? this.view(guide) : this.home)
+      this.revealGuide()
     }
     this.wake()
   }

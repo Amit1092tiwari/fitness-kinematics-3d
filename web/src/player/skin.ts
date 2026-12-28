@@ -141,7 +141,16 @@ export class Skin {
 
     this.depth = clip.floats('depth')
     this.frames = this.depth.length
-    for (const [mode, key] of Object.entries(h.timings ?? {})) this.timings.set(mode, clip.floats(key))
+    if (!this.frames || !n || !this.depth.every((d) => d >= 0 && d <= 1)) {
+      throw new Error('Damaged clip timing')
+    }
+    for (const [mode, key] of Object.entries(h.timings ?? {})) {
+      const track = clip.floats(key)
+      if (track.length !== this.frames || !track.every((d) => d >= 0 && d <= 1)) {
+        throw new Error(`Damaged timing "${key}"`)
+      }
+      this.timings.set(mode, track)
+    }
     const moving = (h.parts ?? []).filter((p) => p.length === 4).length
     this.ends = new Float32Array(moving * 6)
     this.places = new Float32Array((h.rigid ?? []).length * 7)
@@ -209,6 +218,7 @@ export class Skin {
   }
 
   pose(frame: number, weights: Weights = { good: 1 }) {
+    const safeFrame = ((Math.floor(frame) % this.frames) + this.frames) % this.frames
     const { joints, now, ends, places } = this
     const n = joints.length
     now.fill(0)
@@ -219,7 +229,7 @@ export class Skin {
     for (const [mode, weight] of Object.entries(weights)) {
       if (!(weight > 0)) continue
       const path = this.paths.get(mode) ?? this.paths.get('good')!
-      const x = this.depthAt(mode, frame, weights) * (path.keys - 1)
+      const x = this.depthAt(mode, safeFrame, weights) * (path.keys - 1)
       const key = Math.min(Math.floor(x), path.keys - 2)
       const t = x - key
       for (let i = 0; i < n; i++) {

@@ -2,7 +2,10 @@
 name: CI
 
 on:
+  push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.event.pull_request.number }}
@@ -23,6 +26,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: Check motion scripts and equipment manifest
+        run: |
+          python3 -m py_compile motions/*.py motions/sets/*.py
+          python3 motions/files.py
 
   swift:
     runs-on: macos-26

@@ -22,9 +22,9 @@ def sit_machine(axle, x=.40, plates=False, stack=True):
     return g_
 SIT = dict(SITTING); MK = dict(root='fix', arm='ik', rig='grip', camera=(.9, .24, .9))
 def mpress(name, m, start, end, th=IN, el=(.9, -.7, -.3), axle=(.55, .05), base={}, sec=3.4, **kw): ex(name, m, [dict(h=start), dict(h=end)], sec, REP, {**SIT, 'th': th, 'el': el, **base}, **{**MK, 'gear': sit_machine(axle, **kw.pop('mk', {})), **kw})
-mpress('Machine Chest Press', CH, (.17, -.12, .15), (.02, -.10, .60)); mpress('Incline Machine Chest Press', 'ch.9 fd.8 tr.6', (.16, -.06, .15), (.02, .26, .55), base=dict(lean=-22), axle=(-.75, -.12)); mpress('Decline Machine Chest Press', 'ch tr.7 fd.4', (.16, -.20, .15), (.02, -.36, .50), axle=(.6, .0))
+mpress('Machine Chest Press', CH, (.17, -.12, .15), (.02, -.10, .60)); mpress('Incline Machine Chest Press', 'ch fd.8 tr.6', (.16, -.06, .15), (.02, .26, .55), base=dict(lean=-22), axle=(-.75, -.12)); mpress('Decline Machine Chest Press', 'ch tr.7 fd.4', (.16, -.20, .15), (.02, -.36, .50), axle=(.6, .0))
 def one_side(g): sit_machine((-.75, -.12), plates=True)(g)
-ex('Lever Incline Single Arm Chest Press', 'ch.9 fd.8 tr.6 co.3', [dict(hL=(.16, -.06, .15)), dict(hL=(.02, .26, .55))], 3.4, REP, {**SIT, 'lean': -22, 'h': (.16, -.06, .15), 'th': IN, 'el': (.9, -.7, -.3)}, gear=one_side, **MK)
+ex('Lever Incline Single Arm Chest Press', 'ch fd.8 tr.6 co.3', [dict(hL=(.16, -.06, .15)), dict(hL=(.02, .26, .55))], 3.4, REP, {**SIT, 'lean': -22, 'h': (.16, -.06, .15), 'th': IN, 'el': (.9, -.7, -.3)}, gear=one_side, **MK)
 def lying_lever(g):
     c = g.bench(False); ax = V(0, .75, c[2] - .85)
     for s, k in SIDES_: x = .44; g.handle(k); f = lambda i, k=k, s=s: V(s * x, *g.grip(k, i)[1:]); g.move(1, .05, .05, FRAME, lambda i, s=s: V(s * x, *ax[1:]), f); g.rod(f, lambda i, k=k: g.grip(k, i), .013); g.beam([s * x, 0, ax[2]], [s * x, ax[1] + .04, ax[2]], .06); q = lambda i, f=f, s=s: f(i) * .7 + V(s * x, *ax[1:]) * .3; g.move(0, .42, .42, RUBBER, lambda i, q=q, s=s: q(i) + V(s * .05, 0, 0), lambda i, q=q, s=s: q(i) + V(s * .11, 0, 0)); g.box([s * x, .03, ax[2] + .3], [.07, .06, .9])
@@ -49,7 +49,7 @@ def two(y, x=1.12, dz=-.10, cross=False):
     return g_
 CFLY = lambda a, b: [dict(u=a, el=(.0, -.8, -.9), eb=28, tw=20), dict(u=b, el=(1, -.3, -.3), eb=16, tw=20)]
 CK = dict(root='high', rig='grip', camera=(.7, .25, 1))
-ex('Cable Pec Fly', 'ch fd.5', CFLY((1, .02, .02), (.03, -.12, 1)), 3.4, REP, {**SPLIT, 'lean': 8}, gear=two(1.45), **CK); ex('Cable High-to-Low Fly', 'ch fd.4', CFLY((1, .28, .10), (.02, -.75, .75)), 3.4, REP, {**SPLIT, 'lean': 14}, gear=two(2.0), **CK); ex('Cable Low-to-High Fly', 'ch.9 fd.8', [dict(u=(.75, -.80, -.02), el=(.2, -.3, -1), eb=24, tw=10), dict(u=(.02, .22, 1), el=(1, -.4, 0), eb=16, tw=10)], 3.4, REP, {**SPLIT, 'lean': 4}, gear=two(.25), **CK)
+ex('Cable Pec Fly', 'ch fd.5', CFLY((1, .02, .02), (.03, -.12, 1)), 3.4, REP, {**SPLIT, 'lean': 8}, gear=two(1.45), **CK); ex('Cable High-to-Low Fly', 'ch fd.4', CFLY((1, .28, .10), (.02, -.75, .75)), 3.4, REP, {**SPLIT, 'lean': 14}, gear=two(2.0), **CK); ex('Cable Low-to-High Fly', 'ch fd.8', [dict(u=(.75, -.80, -.02), el=(.2, -.3, -1), eb=24, tw=10), dict(u=(.02, .22, 1), el=(1, -.4, 0), eb=16, tw=10)], 3.4, REP, {**SPLIT, 'lean': 4}, gear=two(.25), **CK)
 def one(y, side='L', x=1.12, dz=-.10): return lambda g: (lambda p: g.cable(p, g.d_handle(side, p)))(g.side_tower((-1 if side == 'L' else 1) * x, y, g.at('shoulderR')[2] + dz))
 ex('Single-Arm Cable Fly', 'ch fd.5 co.3', [dict(uL=(1, .02, .02), elL=(0, -.8, -.9), ebL=28, twL=20), dict(uL=(-.06, -.10, 1), elL=(1, -.3, -.3), ebL=16, twL=20)], 3.4, REP, {**SPLIT, 'lean': 6, 'uR': HIPS['u'], 'elR': HIPS['el'], 'ebR': 92, 'twR': 120}, gear=one(1.40), **CK)
 def behind(y, dx=.24): 

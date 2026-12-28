@@ -299,14 +299,14 @@
     "region": "knees"
    },
    {
-    "id": "heels",
-    "label": "Heels come off the floor",
-    "region": "feet"
+    "id": "lean",
+    "label": "Chest falls forward",
+    "region": "torso"
    },
    {
-    "id": "back",
-    "label": "Back rounds",
-    "region": "back"
+    "id": "half",
+    "label": "Squat is too shallow",
+    "region": "hips"
    }
   ],
   "frames": 132,
@@ -3055,9 +3055,9 @@
     "region": "knees"
    },
    {
-    "id": "back",
-    "label": "Back rounds",
-    "region": "back"
+    "id": "lean",
+    "label": "Torso tips forward",
+    "region": "torso"
    },
    {
     "id": "half",
@@ -3990,40 +3990,6 @@
   "frames": 120,
   "fps": 30,
   "set": "c_legs"
- },
- {
-  "id": "dumbbell-curl",
-  "name": "Dumbbell Curl",
-  "muscles": [
-   {
-    "name": "Biceps",
-    "share": 1.0
-   },
-   {
-    "name": "Forearms",
-    "share": 0.5
-   }
-  ],
-  "mistakes": [
-   {
-    "id": "swing",
-    "label": "Body swings to help",
-    "region": "back"
-   },
-   {
-    "id": "drift",
-    "label": "Elbows drift forward",
-    "region": "elbows"
-   },
-   {
-    "id": "wrists",
-    "label": "Wrists bend back",
-    "region": "wrists"
-   }
-  ],
-  "frames": 102,
-  "fps": 30,
-  "set": "c_pull"
  },
  {
   "id": "barbell-deadlift",
@@ -8011,7 +7977,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -8049,7 +8015,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -8224,7 +8190,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -8399,7 +8365,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -8649,7 +8615,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -8928,7 +8894,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -9623,7 +9589,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -9791,7 +9757,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Biceps",
@@ -9875,7 +9841,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 0.7
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -10231,7 +10197,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -10307,7 +10273,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -10527,7 +10493,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -10878,9 +10844,9 @@
     "region": "elbows"
    },
    {
-    "id": "front",
-    "label": "Weight drifts forward",
-    "region": "arms"
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
    }
   ],
   "frames": 102,
@@ -13607,7 +13573,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 0.8
+    "share": 1.0
    },
    {
     "name": "Rear Delts",
@@ -13649,7 +13615,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 0.8
+    "share": 1.0
    },
    {
     "name": "Rear Delts",
@@ -13927,12 +13893,46 @@
   "set": "j_arms"
  },
  {
+  "id": "dumbbell-curl",
+  "name": "Dumbbell Curl",
+  "muscles": [
+   {
+    "name": "Biceps",
+    "share": 1.0
+   },
+   {
+    "name": "Forearms",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "swing",
+    "label": "Body swings to help",
+    "region": "back"
+   },
+   {
+    "id": "drift",
+    "label": "Elbows drift forward",
+    "region": "elbows"
+   },
+   {
+    "id": "wrists",
+    "label": "Wrists bend back",
+    "region": "wrists"
+   }
+  ],
+  "frames": 102,
+  "fps": 30,
+  "set": "j_arms"
+ },
+ {
   "id": "dumbbell-hammer-curl",
   "name": "Dumbbell Hammer Curl",
   "muscles": [
    {
     "name": "Biceps",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -14000,7 +14000,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -14034,7 +14034,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -14102,7 +14102,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -14374,7 +14374,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -14476,7 +14476,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -14680,7 +14680,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -17094,7 +17094,7 @@
    },
    {
     "name": "Biceps",
-    "share": 0.6
+    "share": 0.7
    },
    {
     "name": "Traps",
@@ -17103,10 +17103,6 @@
    {
     "name": "Lower Back",
     "share": 0.4
-   },
-   {
-    "name": "Biceps",
-    "share": 0.7
    }
   ],
   "mistakes": [
@@ -19209,15 +19205,11 @@
    },
    {
     "name": "Hip Flexors",
-    "share": 0.4
+    "share": 0.7
    },
    {
     "name": "Obliques",
     "share": 0.4
-   },
-   {
-    "name": "Hip Flexors",
-    "share": 0.7
    }
   ],
   "mistakes": [
@@ -19251,15 +19243,11 @@
    },
    {
     "name": "Hip Flexors",
-    "share": 0.4
+    "share": 0.6
    },
    {
     "name": "Obliques",
     "share": 0.4
-   },
-   {
-    "name": "Hip Flexors",
-    "share": 0.6
    }
   ],
   "mistakes": [
@@ -26252,7 +26240,7 @@
    },
    {
     "name": "Calves",
-    "share": 0.9
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -26643,7 +26631,7 @@
    },
    {
     "name": "Calves",
-    "share": 0.9
+    "share": 1.0
    },
    {
     "name": "Triceps",

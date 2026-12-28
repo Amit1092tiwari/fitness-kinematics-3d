@@ -68,7 +68,9 @@ public final class ExercisePlayerView: UIView, UIGestureRecognizerDelegate {
   public var onError: ((any Error) -> Void)?
   /// 1 is the first muscle of the exercise, 0 is none.
   public var onMuscle: ((Int) -> Void)?
+  public var onFrame: ((Int) -> Void)?
   public var playing = true { didSet { updateClock() } }
+  public var speed: Double = 1 { didSet { updateClock() } }
   /// The mistake to look at. The camera goes to its place, or back to the whole body with nil.
   public var mistake: Exercise.Mistake? { didSet { if oldValue != mistake { selectGuide(previous: oldValue); showForm() } } }
   /// False shows the good form at the place of the `mistake`.
@@ -253,15 +255,25 @@ public final class ExercisePlayerView: UIView, UIGestureRecognizerDelegate {
     }
   }
 
+  private func rgbOf(_ accent: UIColor) -> Int {
+    var (red, green, blue) = (CGFloat.zero, CGFloat.zero, CGFloat.zero)
+    accent.resolvedColor(with: traitCollection).getRed(&red, green: &green, blue: &blue, alpha: nil)
+    return [red, green, blue].reduce(0) { $0 << 8 | Int(255 * min(1, max(0, $1))) }
+  }
+
+  public func setAccent(_ accent: UIColor) {
+    let rgb = rgbOf(accent)
+    guard musclePaint.rgb != rgb else { return }
+    musclePaint = MusclePaint(rgb: rgb, opacity: musclePaint.opacity)
+  }
+
   /// Loads an exercise and starts it. A second call replaces the first.
   public func load(_ exercise: Exercise, _ sex: ExerciseSex, from library: ExerciseLibrary, accent: UIColor = .systemRed) {
     loadID += 1
+    muscle = 0
     autoOrbit = ExerciseAutoOrbit()
     let id = loadID
-    var (red, green, blue) = (CGFloat.zero, CGFloat.zero, CGFloat.zero)
-    accent.resolvedColor(with: traitCollection).getRed(&red, green: &green, blue: &blue, alpha: nil)
-    let rgb = [red, green, blue].reduce(0) { $0 << 8 | Int(255 * min(1, max(0, $1))) }
-    let paint = MusclePaint(rgb: rgb, opacity: exercise.muscles.map { 0.8 * $0.share })
+    let paint = MusclePaint(rgb: rgbOf(accent), opacity: exercise.muscles.map { 0.8 * $0.share })
     let model = "\(exercise.id)-\(sex.rawValue)"
     Task { @MainActor [weak self] in
       do {
@@ -270,7 +282,6 @@ public final class ExercisePlayerView: UIView, UIGestureRecognizerDelegate {
         let texture = try await TextureResource(contentsOf: library.skin(sex), options: .init(semantic: .color))
         guard let self, self.loadID == id else { return }
         self.musclePaint = paint
-        self.muscle = 0
         guard let framing = athlete.header.camera else { throw ExerciseAsset.Failure.invalidAsset }
         self.guides = athlete.header.guides ?? [:]
         self.angle = Angle(framing)
@@ -286,6 +297,7 @@ public final class ExercisePlayerView: UIView, UIGestureRecognizerDelegate {
         self.props = []
         clip.installEquipment(on: self.contents)
         clip.setMusclePaint(rgb: self.musclePaint.rgb, opacity: self.musclePaint.opacity)
+        if self.muscle != 0 { clip.highlight(self.muscle) }
         self.setLighting(studio)
         @MainActor func equipment(_ name: String) throws -> ModelEntity? {
           try assets.equipment[name].map { try ExerciseMesh(equipment: $0).entity }
@@ -373,12 +385,17 @@ public final class ExercisePlayerView: UIView, UIGestureRecognizerDelegate {
       let start = lastTime ?? link.timestamp
       // Ramp tempo continuously without jumping to a different rep.
       let cadence = clip.acceleratesTempo ? Double(form.weights["tempo"] ?? 0) : 0
-      let rate = Double(clip.fps) * (1 + cadence)
-      let advance = max(0, Int(((link.timestamp - start) * rate).rounded()))
-      lastTime = start + Double(advance) / rate
-      if advance > 0 {
-        frameIndex = (frameIndex + advance) % clip.depth.count
-        needsPose = true
+      let rate = Double(clip.fps) * speed * (1 + cadence)
+      if rate != 0 {
+        let advance = Int(((link.timestamp - start) * rate).rounded())
+        lastTime = start + Double(advance) / rate
+        if advance != 0 {
+          let count = clip.depth.count
+          frameIndex = ((frameIndex + advance) % count + count) % count
+          needsPose = true
+        }
+      } else {
+        lastTime = link.timestamp
       }
     }
     if needsPose { renderPose() }
@@ -398,6 +415,7 @@ public final class ExercisePlayerView: UIView, UIGestureRecognizerDelegate {
     for (i, part) in machines.enumerated() { part.transform = clip.machineTransform(at: i) }
     updateSurface()
     if mistake != nil && transition == nil { revealGuide() }
+    onFrame?(frameIndex)
   }
 
   private func revealGuide() {
