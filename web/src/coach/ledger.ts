@@ -115,10 +115,13 @@ export function computeExtraMuscleUpdates(
     const matches = index.findExercises({
       muscle: entry.muscle,
       minShare: 1,
+      excludeMobility: true,
       preferIsolation: true,
       limit: 3,
     })
-    const pick = matches[0]
+    const pick =
+      matches[0] ??
+      index.findExercises({ muscle: entry.muscle, minShare: 1, preferIsolation: true, limit: 1 })[0]
     if (!pick) continue
 
     updates.set(entry.muscle, { extra: bonus, rpe: entry.lastRpe })
@@ -129,19 +132,21 @@ export function computeExtraMuscleUpdates(
       reason: `Added +${bonus} extra isolation sets for ${entry.muscle} via ${pick.name}`,
     })
     const eq = index.inferEquipment(pick)
+    const isMob = index.isMobility(pick)
     recommendations.push(
       buildStructuredRecommendation({
         ex: pick,
         eq,
-        tier: classifyEquipmentImpact(eq),
+        tier: classifyEquipmentImpact(eq, pick),
         primaryMuscle: entry.muscle,
         sets: bonus + 1,
-        reps: '12-15',
+        reps: isMob ? '30-45s hold / 8 slow' : '12-15',
         restSeconds: 75,
         rationale: `Low systemic fatigue isolation targeting ${entry.muscle} (share 1.0) for extra volume without overtaxing recovery.`,
         sex,
         level,
         baseUrl,
+        isMobility: isMob,
       }),
     )
   }

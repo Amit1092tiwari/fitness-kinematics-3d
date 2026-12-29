@@ -1,7 +1,7 @@
 """Builds the clips: python3 motions/build.py [id or set:name ...]"""
 import os
 for q in ('VECLIB_MAXIMUM_THREADS', 'OPENBLAS_NUM_THREADS'): os.environ.setdefault(q, '1')
-import hashlib, importlib, json, struct, sys, traceback
+import hashlib, importlib, json, re, struct, sys, traceback
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
@@ -203,6 +203,37 @@ def _probe(rig):
     if not hasattr(rig, 'probe'): rig.probe = Part(rig, np.arange(0, len(rig.spans), 23))
     return rig.probe
 
+def _clip_header(ex_id):
+    raw = (DATA / 'clips' / f'{ex_id}-male.bin').read_bytes()
+    start = struct.unpack('<I', raw[4:8])[0]
+    return json.loads(raw[8:start].decode())
+
+def _infer_equipment(ex, header):
+    id_ = ex['id']
+    pieces = ' '.join([p[0] for p in header.get('pieces', [])] + header.get('rigid', []))
+    if 'smith-machine' in id_ or 'smith-machine' in pieces: return 'smith'
+    if ex['set'] == 'p_straps' or id_.startswith('suspension-') or 'trx' in id_: return 'suspension'
+    prop = header.get('prop') or ''
+    if prop:
+        if 'kettlebell' in prop or 'swing-bell' in prop: return 'kettlebell'
+        if 'dumbbell' in prop: return 'dumbbell'
+        if prop.startswith('bar') or prop in ('ez', 'trapbar', 'cambered') or 'plate' in prop: return 'barbell'
+        if prop in ('medball', 'backpack'): return 'dumbbell'
+    if re.search(r'\bband(ed|s)?\b', id_): return 'band'
+    if re.search(r'^(machine|lever|hammer-strength|selectorized|reverse-pec-deck|pec-deck|pendulum-squat|seated-leg-curl|lying-leg-curl|calf-press|single-leg-press|reverse-hack-squat|chest-supported-t-bar-row|belt-squat|stair-climber)|(-machine(-shrug)?)$', id_): return 'machine'
+    if any(k in pieces for k in ('leg-press', 'hack-squat', 'pendulum-squat', 'leg-extension', 'leg-curl', 'iso-', 'chest-press', 'pec-deck', 'ab-crunch', 'rower')): return 'machine'
+    if any(k in id_ for k in ('cable', 'pulldown', 'pushdown', 'pallof', 'bayesian')) or any(k in pieces for k in ('cable-column', 'lat-pulldown')): return 'cable'
+    if 'kettlebell' in id_: return 'kettlebell'
+    if 'dumbbell' in id_ or re.search(r'\b(wall-ball|medicine-ball)\b', id_): return 'dumbbell'
+    if any(k in id_ for k in ('barbell', 'ez-bar', 'trap-bar')) or re.search(r'\b(landmine|meadows|t-bar)\b', id_): return 'barbell'
+    return 'bodyweight'
+
+def _infer_pattern(ex):
+    s, id_ = ex['set'], ex['id']
+    if s == 'q_mobility' or re.search(r'-(stretch|mobility|circles|rock|test|sweeps)$|\b(pass-throughs|dislocates|thomas-test)\b', id_): return 'mobility'
+    return {'r_cardio': 'cardio', 'p_straps': 'suspension', 'n_power': 'power', 'm_core': 'core', 'a_squat': 'squat', 'b_lunge': 'lunge', 'd_hinge': 'hinge',
+            'f_bench': 'push-horizontal', 'g_push': 'push-horizontal', 'h_press': 'push-vertical', 'k_rows': 'pull-horizontal', 'l_pulls': 'pull-vertical'}.get(s, 'isolation')
+
 def main():
     want = sys.argv[1:]; pick = [i for i, e in enumerate(lib.ALL) if not want or e['id'] in want or 'set:' + e['set'] in want]
     ids = [e['id'] for e in lib.ALL]; twice = {i for i in ids if ids.count(i) > 1}
@@ -213,6 +244,14 @@ def main():
         for line in pool.map(build, jobs, chunksize=1):
             if not quiet or line.startswith('FAIL') or any(w in line for w in ('REACH', 'WRIST', 'KNEE', 'ELBOW', 'TWIST', 'FLOOR', 'JERK', 'PARTS', 'SAME', 'MISS', 'INTO')): print(line)
     done = [e for e in lib.ALL if all((DATA / 'clips' / f"{e['id']}-{s}.bin").exists() for s in ('male', 'female'))]
-    (DATA / 'catalog.json').write_text(json.dumps([dict(id=e['id'], name=e['name'], muscles=[dict(name=m, share=s) for m, s in e['muscles']], mistakes=[dict(id=m[0], label=m[1], region=m[2]) for m in mistakes.of(e)] if WRONG else [], frames=round(e['seconds'] * FPS), fps=FPS, set=e['set']) for e in done], indent=1)); print(len(pick), 'built,', len(done), 'in the catalogue')
+    entries = []
+    for e in done:
+        hdr = _clip_header(e['id'])
+        pat = _infer_pattern(e)
+        entries.append(dict(id=e['id'], name=e['name'], muscles=[dict(name=m, share=s) for m, s in e['muscles']],
+                            mistakes=[dict(id=m[0], label=m[1], region=m[2]) for m in mistakes.of(e)] if WRONG else [],
+                            frames=round(e['seconds'] * FPS), fps=FPS, set=e['set'],
+                            equipment=_infer_equipment(e, hdr), movementPattern=pat, isMobility=(pat == 'mobility')))
+    (DATA / 'catalog.json').write_text(json.dumps(entries, indent=1)); print(len(pick), 'built,', len(done), 'in the catalogue')
 
 if __name__ == '__main__': main()

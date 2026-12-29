@@ -61,7 +61,10 @@ export interface ExerciseFilter {
   excludeSets?: string[]
   equipment?: EquipmentKind[]
   excludeMuscles?: string[]
+  excludeMobility?: boolean
+  onlyMobility?: boolean
   preferCompound?: boolean
+  preferStrength?: boolean
   preferIsolation?: boolean
   limit?: number
 }
@@ -78,18 +81,53 @@ export class CatalogIndex {
     return this.byIdMap.get(id)
   }
 
+  isMobility(ex: CatalogExercise): boolean {
+    if (typeof ex.isMobility === 'boolean') return ex.isMobility
+    return (
+      ex.set === 'q_mobility' ||
+      /-(stretch|mobility|circles|rock|test|sweeps)$|\b(pass-throughs|dislocates|thomas-test)\b/.test(ex.id)
+    )
+  }
+
   inferEquipment(ex: CatalogExercise): EquipmentKind {
+    if (ex.equipment) return ex.equipment
     const id = ex.id
     if (id.includes('smith-machine')) return 'smith'
-    if (ex.set === 's_machines' || id.startsWith('machine-') || id.startsWith('lever-') || id.startsWith('hammer-strength-')) {
+    if (ex.set === 'p_straps' || id.startsWith('suspension-') || id.includes('trx')) return 'suspension'
+    if (/\bband(ed|s)?\b/.test(id)) return 'band'
+    if (
+      /^(machine|lever|hammer-strength|selectorized|reverse-pec-deck|pec-deck|pendulum-squat|seated-leg-curl|lying-leg-curl|calf-press|single-leg-press|reverse-hack-squat|chest-supported-t-bar-row|belt-squat|stair-climber)|(-machine(-shrug)?$)/.test(
+        id,
+      )
+    ) {
       return 'machine'
     }
-    if (ex.set === 'p_straps' || id.startsWith('suspension-') || id.includes('trx')) return 'suspension'
-    if (id.includes('cable')) return 'cable'
-    if (id.includes('band')) return 'band'
+    if (
+      id.includes('cable') ||
+      id.includes('pulldown') ||
+      id.includes('pushdown') ||
+      id.includes('pallof') ||
+      id.includes('bayesian')
+    ) {
+      return 'cable'
+    }
     if (id.includes('kettlebell')) return 'kettlebell'
-    if (id.includes('dumbbell')) return 'dumbbell'
-    if (id.includes('barbell') || id.includes('ez-bar') || id.includes('trap-bar')) return 'barbell'
+    if (
+      id.includes('dumbbell') ||
+      /\b(arnold-press|tate-press|zottman-curl|wall-ball|medicine-ball)\b/.test(id)
+    ) {
+      return 'dumbbell'
+    }
+    if (
+      id.includes('barbell') ||
+      id.includes('ez-bar') ||
+      id.includes('trap-bar') ||
+      /\b(landmine|meadows|t-bar|behind-the-neck-press|z-press|bradford-press|jm-press|floor-press|yates-row|spider-curl|plate-)\b/.test(
+        id,
+      )
+    ) {
+      return 'barbell'
+    }
     return 'bodyweight'
   }
 
@@ -105,7 +143,11 @@ export class CatalogIndex {
     for (const ex of this.all) {
       if (setFilter && !setFilter.has(ex.set)) continue
       if (excludeSet && excludeSet.has(ex.set)) continue
-      if (equipSet && !equipSet.has(this.inferEquipment(ex))) continue
+      const mob = this.isMobility(ex)
+      if (filter.excludeMobility && (mob || ex.set === 'r_cardio')) continue
+      if (filter.onlyMobility && !mob) continue
+      const eq = this.inferEquipment(ex)
+      if (equipSet && !equipSet.has(eq)) continue
       if (excludeMuscles.size && ex.muscles.some((m) => excludeMuscles.has(m.name) && m.share >= 0.4)) continue
 
       let share = 1
@@ -114,13 +156,15 @@ export class CatalogIndex {
         if (!hit || hit.share < minShare) continue
         share = hit.share
       }
-      const eq = this.inferEquipment(ex)
       const count = ex.muscles.length
       let score = share * 10 + (ex.mistakes.length > 0 ? 1 : 0)
       if (filter.preferCompound) score += Math.min(4, count) * 0.6
+      if (filter.preferStrength && (eq === 'barbell' || eq === 'machine' || eq === 'smith' || eq === 'dumbbell')) {
+        score += 1.2 + Math.min(3, count) * 0.4
+      }
       if (filter.preferIsolation) score += Math.max(0, 6 - count) * 0.8
       if (eq === 'barbell' || eq === 'dumbbell' || eq === 'cable' || eq === 'machine') score += 0.5
-      if (ex.set === 'q_mobility' || ex.set === 'r_cardio') score -= 3
+      if (!filter.onlyMobility && (mob || ex.set === 'r_cardio')) score -= 4
       scored.push({ ex, share, score })
     }
 

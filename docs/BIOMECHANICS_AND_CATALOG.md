@@ -6,7 +6,7 @@ This document defines the exercise taxonomy, anatomical muscle mapping, coaching
 
 ## 1. Exercise Library & Module Taxonomy
 
-The catalog (`data/catalog.json`) contains **680 exercises** across **17 movement-family files** in `motions/sets/`:
+The catalog (`data/catalog.json`) contains **680 exercises** defined across movement-family modules in `motions/sets/` (`s_machines.py` merges machine stations into their target movement families via `fit()`, so `catalog.json` uses the 17 family `set` values alongside explicit `equipment`, `movementPattern`, and `isMobility` tags):
 
 | File | Movement Domain | File | Movement Domain |
 |---|---|---|---|
