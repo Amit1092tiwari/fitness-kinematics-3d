@@ -2,36 +2,39 @@
 
 # Fitness Kinematics 3D
 
-680 exercises in 3D, on a male and a female body, with a live web player.
+680 exercises in 3D, on male and female anatomical bodies, with a live WebGL player.
 
 **[Try it in your browser](https://amit1092tiwari.github.io/fitness-kinematics-3d/)**
 
 [![Version](https://img.shields.io/github/v/release/Amit1092tiwari/fitness-kinematics-3d?label=version&color=2f6fed)](https://github.com/Amit1092tiwari/fitness-kinematics-3d/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/Amit1092tiwari/fitness-kinematics-3d/ci.yml?branch=main&label=ci)](https://github.com/Amit1092tiwari/fitness-kinematics-3d/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/actions/workflow/status/Amit1092tiwari/fitness-kinematics-3d/release.yml?branch=main&label=release)](https://github.com/Amit1092tiwari/fitness-kinematics-3d/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1e5a48)](LICENSE)
 
 </div>
 
-Turn the body, slow it down, look at one muscle, or switch between the correct form and two or three common mistakes while it moves. There are no videos: every exercise is a small motion file, about 160 KB, drawn live.
+There are no videos or motion capture: every movement is procedurally solved as code into a compact binary clip (`~160 KB` average) and drawn live in the browser.
 
-Every movement is [written as code](motions), without videos or motion capture. [PROVENANCE.md](PROVENANCE.md) says where each part comes from. Originally created by Cihat ([@cihataykas on X](https://x.com/cihataykas)).
+- **680 exercises × 2 bodies (`1,360` clips)**: Free weights, machines, cables, bands, suspension straps, Olympic lifts, mobility, and cardio across `8` shared rigs.
+- **Zero-foreshortening framing**: `6°` vertical FOV camera with `OrbitControls` and automatic `bounds` re-framing around wide machines.
+- **Muscle isolation & 3D picking**: Highlights weighted target muscles (`share`), isolates any muscle via chip or direct mesh click, and scrubs frame-by-frame (`0.25×`–`2×`).
+- **Mistake comparison**: Smoothly cross-fades between correct form and common coaching mistakes, pans to unoccluded guides, pulses affected joints, and fades obstructing bars or straps.
 
-**Türkçe:** Erkek ve kadın modelde 680 egzersiz, canlı web oynatıcısıyla. Modeli döndürebilir, yavaşlatabilir, tek bir kası gösterebilir, doğru form ile sık yapılan hata arasında geçebilirsin. Video yoktur, her hareket canlı çizilir.
+## Quick Start
 
-## Run it
-
-You need Node.js 22 or newer.
+Requires **Node.js 22+** and about `281 MB` on disk for `data/`.
 
 ```bash
-npm install
-npm run dev
+npm ci
+npm run dev      # Start local demo at http://localhost:5173
+npm run check    # Run ESLint, all 1,360 clip tests, tsc --noEmit, and Vite build
 ```
 
-The files take about 300 MB.
+Rebuilding clips or running geometry checks in `motions/` also requires **Python 3** with `numpy` (and optional `numba`); see [`motions/README.md`](motions/README.md) and [`docs/TESTING.md`](docs/TESTING.md).
 
-## Use it on the web
+## Use `ExercisePlayer` on the Web
 
-Copy [`web/src/player`](web/src/player) into your project, install `three`, and put the `data` folder on your server.
+Copy [`web/src/player`](web/src/player) into your project (or resolve the root `exports` entry in [`package.json`](package.json)), install `three`, and serve the required `data/` files:
 
 ```ts
 import { ExercisePlayer } from './player'
@@ -40,20 +43,17 @@ const player = new ExercisePlayer(canvas, { data: '/data' })
 await player.load('barbell-bench-press', 'female', [1, 0.4, 0.4])
 
 player.speed = 0.5
-player.select(1)                                      // only the first muscle
-player.compare({ id: 'flare', region: 'elbows' })        // show a mistake
-player.compare({ id: 'flare', region: 'elbows' }, false) // the same view with good form
-player.compare(null)                                   // back to the whole body
-player.seek(0)                                         // jump to a frame
+player.select(1)                                       // highlight only the first muscle
+player.compare({ id: 'flare', region: 'elbows' })        // show mistake form
+player.compare({ id: 'flare', region: 'elbows' }, false) // same camera view with good form
+player.compare(null)                                   // restore whole-body view
+player.seek(0)                                         // jump to a specific frame
+// player.dispose()                                    // call when unmounting
 ```
 
-The numbers in `load` are the `share` of each muscle in [`catalog.json`](data/catalog.json). Pass `onFrame` and `onMuscle` in the options to sync UI controls, and call `player.dispose()` when unmounting. The player checks `rigHash` at runtime, reframes wide stations as you orbit, pulses mistake highlights, and fades occluding bars or straps.
+`load()` expects the ordered muscle `share` weights from [`catalog.json`](data/catalog.json) and verifies `rigHash` via Web Crypto SHA-256 at runtime. You can ship a subset of `data/` (clip `.bin`, rig `.json`/`.bin`, skin `.jpg`, referenced equipment `.json`/`.bin`), keeping [`data/equipment/gym3d-LICENSE.txt`](data/equipment/gym3d-LICENSE.txt) alongside any `gym-*` meshes. Full SDK options and contact-sheet tooling (`web/sheet.html`) are documented in [`docs/WEB_PLAYER_API.md`](docs/WEB_PLAYER_API.md) and [`docs/FORMAT.md`](docs/FORMAT.md).
 
-You do not have to ship everything. A clip needs its own file, its rig, its skin and its equipment, plus [`data/equipment/gym3d-LICENSE.txt`](data/equipment/gym3d-LICENSE.txt) if you include any `gym-*` files. [docs/FORMAT.md](docs/FORMAT.md) explains the files.
-
-## System Architecture
-
-The system splits offline **procedural motion compilation** (Python + Node/gym3d) from a lightweight **live WebGL runtime** (TypeScript + Three.js), connected by a compact binary format (`TTF1`) and shared rigs/equipment:
+## Architecture at a Glance
 
 ```mermaid
 flowchart LR
@@ -85,29 +85,15 @@ flowchart LR
   end
 ```
 
-### Key Subsystems
+| Path | Role |
+|---|---|
+| `data/` | Compiled `catalog.json`, `TTF1` clips, deduplicated equipment, shared rigs, skins |
+| `motions/` | Offline Python kinematics solver, muscles, mistakes, collision checks, `gym-held-*` intermediates |
+| `tools/` | `gym3d` procedural machine exporter (`export.mjs`) and SemVer helper (`version.mjs`) |
+| `web/src/player/` | Standalone Three.js player SDK (`ExercisePlayer`, `Library`, `Asset`, `Skin`, `paint`) |
+| `web/src/` | Interactive browser app (`main.ts`) and QA contact-sheet generator (`sheet.ts`) |
 
-1. **Offline Motion & Asset Compiler (`motions/`, `tools/gym3d/`)**
-   - **Exercise DSL (`motions/sets/*.py`, `motions/lib.py`)**: 17 movement-family modules define 680 exercises via key poses, timings, muscle shares (`share = 1` for primary), props, and equipment hooks.
-   - **Kinematics & Balance Solver (`motions/flow.py`, `motions/body.py`, `motions/fast.py`)**: Converts key poses into smooth cyclic motions using two-bone IK, Winter segment-mass center-of-mass (CoM) balancing, forearm-twist dynamic programming, and optional Numba `@njit` kernels.
-   - **Coaching Mistakes & Collision Backoff (`motions/mistakes.py`, `motions/inside.py`)**: Perturbs good key poses into common coaching errors and iteratively scales back penetration (`SHARES`) to avoid self-intersections.
-   - **Equipment & Muscle Mapping (`motions/gear.py`, `motions/shapes.py`, `motions/gym.py`, `motions/muscles.py`, `tools/gym3d/`)**: Simplifies `gym3d` machines (`export.mjs`), builds procedural weights/cables/benches, content-addresses static station meshes (`set-*`), and assigns muscle triangle groups.
-   - **Packager & Validators (`motions/build.py`, `motions/check.py`, `motions/hold.py`, `motions/files.py`)**: Emits `data/catalog.json` and 1,360 `TTF1` clips, records `rigHash` SHA-256 digests, picks unoccluded mistake camera angles, and validates collisions and asset completeness.
-
-2. **Shared Binary Data Layer (`data/`, `docs/FORMAT.md`)**
-   - **`TTF1` Clips (`data/clips/<id>-{male,female}.bin`)**: 16-byte-aligned JSON header followed by packed little-endian `Float32`/`Uint16` buffers (`depth`, `15 Hz` joint matrices, `Bar`/`Parts`/`Rigid` tracks, muscle `faces`, and mistake region vertices).
-   - **Shared Rigs & Equipment (`data/rigs/`, `data/skins/`, `data/equipment/`)**: 8 shared male/female rig variants (`grip`, `overhead`, `palm`, `palm-flat`), body textures, and deduplicated equipment meshes.
-
-3. **Web Player & Demo App (`web/src/`)**
-   - **Asset Validation (`web/src/player/asset.ts`)**: `Library` and `Asset` fetch clips and shared assets, validate section alignment/bounds and asset names, and verify `rigHash` via Web Crypto SHA-256.
-   - **CPU Skinning (`web/src/player/skin.ts`)**: `Skin` interpolates `15 Hz` keyframes to `30 fps` (blending arm/hand joints around pivots and mixing dual-quaternion skinning for arms with linear blend skinning elsewhere) and drives prop/machine transforms.
-   - **Surface Tinting (`web/src/player/paint.ts`)**: Computes smoothed per-vertex muscle weights (`paintMuscles`) and geodesic mistake-region falloff (`paintSpot`).
-   - **Three.js Renderer (`web/src/player/index.ts`)**: `ExercisePlayer` renders with a `6°` vertical FOV to minimize foreshortening, `OrbitControls` with `bounds` re-framing, custom shader tinting/pulsing, occluding-part fading, raycast muscle picking, and cleanup on `dispose()`.
-   - **Demo UI (`web/src/main.ts`, `web/src/sheet.ts`)**: Provides exercise search, muscle filtering, sex/form/speed/scrub controls, `gym3d-LICENSE.txt` attribution, and contact-sheet inspection (`sheet.ts`).
-
-4. **CI & Publishing (`.github/workflows/`)**
-   - [`ci.yml`](.github/workflows/ci.yml) runs `npm run check` (`eslint`, `vitest` playback verification across all 1,360 clips, `tsc --noEmit`, `vite build web`), Python syntax checks, and `motions/files.py`.
-   - [`release.yml`](.github/workflows/release.yml) computes SemVer tags via [`tools/release/version.mjs`](tools/release/version.mjs) on merges to `main`, creates GitHub Releases, and deploys `web/dist` to GitHub Pages.
+For detailed data flow, solver design, rig schema contracts, and ADRs, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Documentation
 
@@ -125,48 +111,24 @@ flowchart LR
 | Security & Provenance | [`SECURITY.md`](SECURITY.md) / [`PROVENANCE.md`](PROVENANCE.md) | Threat posture, vulnerability reporting, asset origins |
 | Release History | [`CHANGELOG.md`](CHANGELOG.md) | Version history and notable updates |
 
-## How it works
+## Known Limits
 
-```
-data/                        the exercises
-motions/                     the code that makes the movements
-tools/gym3d/                 brings the gym machines into data/equipment
-web/src/player/              the web player, only needs three.js
-web/src/main.ts              the page with the list
-```
+- Movements are solved from key poses rather than recorded motion capture, so explosive lifts look slightly soft and multi-step floor transitions slightly mechanical.
+- Minor pad, floor, or self-penetration (a few centimetres) remains in constrained poses, and feet have no toe joint.
+- Muscle colors indicate estimated relative involvement, not clinical EMG measurements.
 
-`npm ci && npm run check` runs the linter, the tests (playing every exercise and mistake on both bodies), and a production build. When `motions/` changes, rebuild clips and `catalog.json` first and verify the Python pipeline:
+**This is not medical advice.**
 
-```bash
-python3 motions/build.py
-python3 -m py_compile motions/*.py motions/sets/*.py
-python3 motions/files.py
-python3 motions/check.py
-```
+## Provenance, Contributing & License
 
-## Versions
+Originally created by Cihat ([@cihataykas on X](https://x.com/cihataykas)); see [`PROVENANCE.md`](PROVENANCE.md) for movement, anatomical, and biomechanical attribution. Merges to `main` are versioned automatically via Conventional Commit PR titles (`feat:` minor, `feat!:` major, others patch) and published to GitHub Releases and Pages ([`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)). Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a PR.
 
-Version 2 starts with a new history. All exercises were made again from scratch, and the versions before it were taken down.
+<details>
+<summary>Türkçe özet</summary>
 
-Every pull request that is merged into `main` becomes a version by itself: the **Release** workflow works out the number and makes a tag and a [GitHub release](https://github.com/Amit1092tiwari/fitness-kinematics-3d/releases). The same workflow puts the web player on [GitHub Pages](https://amit1092tiwari.github.io/fitness-kinematics-3d/).
+Erkek ve kadın modelde 680 egzersiz, canlı web oynatıcısıyla. Modeli döndürebilir, yavaşlatabilir, tek bir kası gösterebilir, doğru form ile sık yapılan hata arasında geçebilirsin. Video yoktur; her hareket canlı çizilir.
 
-The number comes from the title of the pull request: `feat: …` raises the middle number, `feat!: …` the first one, and everything else the last one.
+</details>
 
-## Known limits
-
-- The movements are calculated from key poses, not recorded from a person. Fast lifts look a little soft, and the changes between the steps of a burpee or a get-up a little mechanical.
-- In some exercises the body sinks into a pad, the floor or itself by a few centimetres.
-- The feet have no toe joint.
-- The muscle colours show which muscles work and roughly how hard. They are not measurements.
-
-This is not medical advice.
-
-## Contribute
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## License
-
-[MIT](LICENSE), for the players, the exercises and the body models. Use it for anything, also in a commercial product.
-
-The gym machines and benches (`data/equipment/gym-*`) come from [gym3d](https://github.com/devteamdrew/gym3d), also MIT, by devteamdrew. If you ship them, [their license text](data/equipment/gym3d-LICENSE.txt) has to come along, for example on the licenses page of your app.
+- **[MIT License](LICENSE)** for the web player, exercise specifications, and body models (free for commercial and non-commercial use).
+- **Gym machines and benches (`data/equipment/gym-*`)** originate from [gym3d](https://github.com/devteamdrew/gym3d) (MIT, by devteamdrew); keep [`data/equipment/gym3d-LICENSE.txt`](data/equipment/gym3d-LICENSE.txt) alongside distributed `gym-*` assets.
