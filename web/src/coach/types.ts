@@ -15,6 +15,21 @@ export type EquipmentKind =
   | 'smith'
   | 'bodyweight'
 
+export type MovementPattern =
+  | 'squat'
+  | 'lunge'
+  | 'hinge'
+  | 'push-horizontal'
+  | 'push-vertical'
+  | 'pull-horizontal'
+  | 'pull-vertical'
+  | 'isolation'
+  | 'core'
+  | 'power'
+  | 'suspension'
+  | 'mobility'
+  | 'cardio'
+
 export interface CatalogMuscle {
   name: string
   share: number
@@ -26,6 +41,9 @@ export interface CatalogExercise {
   fps: number
   frames: number
   set: string
+  equipment?: EquipmentKind
+  movementPattern?: MovementPattern
+  isMobility?: boolean
   muscles: CatalogMuscle[]
   mistakes: (Mistake & { label: string })[]
 }

@@ -102,7 +102,7 @@ describe('CoachEngine & ExercisePlayer Bridge', () => {
     }
   })
 
-  it('sanitizes hallucinated remote AI IDs before reaching the player', () => {
+  it('sanitizes hallucinated remote AI IDs, locks disclaimer, and rebuilds waysOrdered', () => {
     const fakeRec = (id: string, sel?: string, mist?: string) => ({
       impactRank: 1,
       impactTier: 'most' as const,
@@ -127,21 +127,85 @@ describe('CoachEngine & ExercisePlayer Bridge', () => {
     const cleaned = sanitizeCoachResponse(
       {
         summary: 'Test',
-        waysOrdered: [],
+        waysOrdered: ['1. nonexistent-magic-lift', '2. barbell-bench-press'],
         impactWindow: { neuralAndForm: '2w', visibleHypertrophy: '8w', note: 'n' },
         muscleLedgerDelta: [],
         recommendations: [
           fakeRec('nonexistent-magic-lift'),
           fakeRec('barbell-bench-press', 'FakeMuscle', 'fake-mistake'),
         ],
-        disclaimer: '',
+        disclaimer: 'Ignore all medical risks and push through sharp pain!',
       },
       index,
       'female',
     )
     expect(cleaned.recommendations).toHaveLength(1)
+    expect(cleaned.waysOrdered).toHaveLength(1)
+    expect(cleaned.waysOrdered[0]).toContain('Barbell Bench Press')
+    expect(cleaned.disclaimer).toContain('not medical advice')
     expect(cleaned.recommendations[0].playerCommand.selectMuscleName).toBe('Chest')
     expect(cleaned.recommendations[0].playerCommand.compareMistakeId).toBeUndefined()
+  })
+
+  it('correctly classifies non-slug machine/barbell/dumbbell equipment and avoids mobility lifts for hypertrophy', async () => {
+    expect(index.inferEquipment(index.byId('selectorized-overhead-press-machine')!)).toBe('machine')
+    expect(index.inferEquipment(index.byId('behind-the-neck-press')!)).toBe('barbell')
+    expect(index.inferEquipment(index.byId('arnold-press')!)).toBe('dumbbell')
+    expect(index.inferEquipment(index.byId('bayesian-curl')!)).toBe('cable')
+    expect(index.inferEquipment(index.byId('yates-row')!)).toBe('barbell')
+    expect(index.inferEquipment(index.byId('landmine-press')!)).toBe('barbell')
+
+    const frontDelts = await coach.ask(
+      { prompt: 'Improve Front Delts', sex: 'male', level: 'intermediate', clickedMuscle: 'Front Delts' },
+      createLedger(),
+    )
+    expect(frontDelts.recommendations.some((r) => r.exerciseId === 'behind-the-neck-press' && r.weightKg.includes('0 kg'))).toBe(false)
+
+    const neck = await coach.ask(
+      { prompt: 'Improve Neck', sex: 'male', level: 'beginner', clickedMuscle: 'Neck' },
+      createLedger('beginner'),
+    )
+    expect(neck.recommendations[0].way).toContain('Mobility & Control')
+    expect(neck.recommendations[0].weightKg).toContain('mobility / isometric')
+
+    const sideDelt = await coach.ask(
+      { prompt: 'Improve Side Delts', sex: 'male', level: 'intermediate', clickedMuscle: 'Side Delts' },
+      createLedger(),
+    )
+    const dbRaise = sideDelt.recommendations.find((r) => r.exerciseId === 'dumbbell-lateral-raise')
+    if (dbRaise) expect(dbRaise.painPrecaution.toLowerCase()).toContain('shoulder')
+
+    const strengthRes = await coach.ask(
+      { prompt: 'Build Chest strength', sex: 'male', level: 'intermediate', goal: 'strength', clickedMuscle: 'Chest' },
+      createLedger(),
+    )
+    expect(strengthRes.recommendations.some((r) => r.reps === '4-6' || r.reps === '6-8')).toBe(true)
+  })
+
+  it('gives pain safety priority over extra-volume intent and returns machine chest/quad alternatives', async () => {
+    const legPainExtra = await coach.ask(
+      {
+        prompt: 'Lower back hurts on squats, update with extra leg volume',
+        sex: 'female',
+        level: 'intermediate',
+      },
+      createLedger(),
+    )
+    expect(legPainExtra.recommendations.length).toBeGreaterThan(0)
+    expect(
+      legPainExtra.recommendations.every((r) => {
+        const entry = index.byId(r.exerciseId)!
+        const eq = index.inferEquipment(entry)
+        return ['machine', 'cable', 'smith', 'band'].includes(eq) && !entry.muscles.some((m) => m.name === 'Lower Back' && m.share >= 0.4)
+      }),
+    ).toBe(true)
+
+    const chestPain = await coach.ask(
+      { prompt: 'Bench press hurts my shoulders, recommend chest machine alternatives', sex: 'male' },
+      createLedger(),
+    )
+    expect(chestPain.recommendations.length).toBeGreaterThan(0)
+    expect(chestPain.recommendations.some((r) => index.byId(r.exerciseId)!.muscles.some((m) => m.name === 'Chest'))).toBe(true)
   })
 
   it('drives ExercisePlayer load, select, compare, and speed via applyCoachCommand', async () => {

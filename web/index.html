@@ -73,7 +73,30 @@
           <option value="intermediate" selected>Intermediate (10–16 sets/wk)</option>
           <option value="advanced">Advanced (12–20 sets/wk)</option>
         </select>
+        <select id="coach-goal" aria-label="Training goal">
+          <option value="hypertrophy" selected>Hypertrophy</option>
+          <option value="strength">Strength</option>
+          <option value="mobility">Mobility</option>
+          <option value="conditioning">Conditioning</option>
+        </select>
         <button id="coach-extra" type="button">Suggest Extra</button>
+      </div>
+      <div class="coach-controls coach-fatigue" aria-label="Session log fatigue">
+        <label class="coach-sub">RPE
+          <select id="coach-rpe" aria-label="Session RPE">
+            <option value="7">7 (Easy)</option>
+            <option value="8" selected>8 (Solid)</option>
+            <option value="9">9 (Hard)</option>
+            <option value="9.5">9.5+ (Max)</option>
+          </select>
+        </label>
+        <label class="coach-sub">Soreness
+          <select id="coach-soreness" aria-label="Muscle soreness">
+            <option value="1" selected>Fresh (1)</option>
+            <option value="2">Mild (2)</option>
+            <option value="3">High (3)</option>
+          </select>
+        </label>
       </div>
       <section class="coach-parts-box" aria-label="Body part selector">
         <p class="coach-sub"><strong>Which body part do you want to improve?</strong></p>

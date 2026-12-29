@@ -29,6 +29,7 @@ export type {
   CoachResponse,
   EquipmentKind,
   ImpactTier,
+  MovementPattern,
   MuscleLedgerDelta,
   MuscleLedgerEntry,
   TrainingGoal,

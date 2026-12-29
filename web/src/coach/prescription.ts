@@ -17,14 +17,24 @@ const LEVEL_SCALE: Record<TrainingLevel, number> = {
   advanced: 1.35,
 }
 
-export function classifyEquipmentImpact(eq: EquipmentKind): ImpactTier {
+export function classifyEquipmentImpact(eq: EquipmentKind, ex?: CatalogExercise): ImpactTier {
+  if (ex && (ex.isMobility || ex.set === 'q_mobility')) return 'least'
+  if (ex && (eq === 'bodyweight' || eq === 'suspension')) {
+    if (/\b(pull-up|chin-up|dip|dips|nordic|pistol|sissy-squat|dragon-flag|muscle-up|inverted-row)\b/.test(ex.id)) {
+      return 'moderate'
+    }
+  }
+  if (ex && eq === 'machine' && /\b(leg-press|hack-squat|pendulum-squat|belt-squat|v-squat)\b/.test(ex.id)) {
+    return 'most'
+  }
   if (eq === 'bodyweight' || eq === 'band' || eq === 'suspension') return 'least'
   if (eq === 'machine' || eq === 'cable' || eq === 'smith') return 'moderate'
   return 'most'
 }
 
-export function wayTitle(tier: ImpactTier, eq: EquipmentKind, primaryMuscle: string): string {
+export function wayTitle(tier: ImpactTier, eq: EquipmentKind, primaryMuscle: string, isMobility = false): string {
   const eqLabel = eq === 'bodyweight' ? 'Bodyweight' : eq[0].toUpperCase() + eq.slice(1)
+  if (isMobility) return `Mobility & Control (${eqLabel}) — ${primaryMuscle} range & stability`
   if (tier === 'least') return `Least impactful (${eqLabel}) — ${primaryMuscle} entry & form control`
   if (tier === 'moderate') return `Moderate impact (${eqLabel}) — stabilized ${primaryMuscle} tension`
   return `Most impactful (${eqLabel}) — peak ${primaryMuscle} mechanical overload`
@@ -36,15 +46,19 @@ export function estimateWeightKg(
   level: TrainingLevel,
   sex: Sex,
   tier: ImpactTier,
+  isMobility = false,
+  ex?: CatalogExercise,
 ): string {
+  if (isMobility || eq === 'bodyweight' || eq === 'suspension' || eq === 'band') {
+    return isMobility ? '0 kg (mobility / isometric hold)' : '0 kg (bodyweight / light band tension)'
+  }
+
   const sexScale = sex === 'female' ? 0.65 : 1.0
   const lvl = LEVEL_SCALE[level]
   const factor = sexScale * lvl * (tier === 'least' ? 0.75 : tier === 'most' ? 1.1 : 1.0)
   const round2 = (n: number) => Math.max(2, Math.round(n / 2) * 2)
+  const heavyLower = ex ? /\b(squat|deadlift|leg-press|hack-squat|hip-thrust|pendulum-squat|belt-squat)\b/.test(ex.id) : false
 
-  if (eq === 'bodyweight' || eq === 'suspension' || eq === 'band') {
-    return '0 kg (bodyweight / light band tension)'
-  }
   if (eq === 'dumbbell') {
     const base = SMALL_MUSCLES.has(primaryMuscle) ? 6 : LOWER_LARGE.has(primaryMuscle) ? 14 : 10
     const lo = round2(base * factor * 0.8)
@@ -58,12 +72,12 @@ export function estimateWeightKg(
     return `${lo}-${hi} kg kettlebell`
   }
   if (eq === 'barbell' || eq === 'smith') {
-    const base = SMALL_MUSCLES.has(primaryMuscle) ? 18 : LOWER_LARGE.has(primaryMuscle) ? 50 : 35
+    const base = SMALL_MUSCLES.has(primaryMuscle) ? 18 : heavyLower ? 60 : LOWER_LARGE.has(primaryMuscle) ? 50 : 35
     const lo = round2(Math.max(10, base * factor * 0.8))
     const hi = Math.max(lo + 5, round2(base * factor * 1.25))
     return `${lo}-${hi} kg total (bar + plates)`
   }
-  const base = SMALL_MUSCLES.has(primaryMuscle) ? 15 : LOWER_LARGE.has(primaryMuscle) ? 55 : 30
+  const base = SMALL_MUSCLES.has(primaryMuscle) ? 15 : heavyLower ? 70 : LOWER_LARGE.has(primaryMuscle) ? 50 : 30
   const lo = round2(base * factor * 0.8)
   const hi = Math.max(lo + 5, round2(base * factor * 1.25))
   return `${lo}-${hi} kg stack / plates`
@@ -97,9 +111,24 @@ const REGION_PRECAUTIONS: Record<string, string> = {
   feet: 'Distribute pressure across tripod foot without heel lift; reduce ankle dorsiflexion demand or load if plantar/Achilles tension spikes.',
 }
 
-export function describePainPrecaution(ex: CatalogExercise): string {
-  const region = ex.mistakes[0]?.region
-  const specific = (region && REGION_PRECAUTIONS[region]) ?? 'Reduce weight 20-30%, keep within pain-free range of motion, and verify form at 0.5x in the 3D player.'
+const MUSCLE_TO_REGION: [RegExp, string][] = [
+  [/quad|hamstring/, 'knees'],
+  [/front delt|side delt|rear delt/, 'shoulders'],
+  [/bicep|tricep|forearm/, 'elbows'],
+  [/glute|adductor|abductor|hip flexor/, 'hips'],
+  [/lower back|lat|upper back|trap/, 'back'],
+  [/chest/, 'chest'],
+  [/calf|tibialis/, 'feet'],
+  [/neck/, 'neck'],
+]
+
+export function describePainPrecaution(ex: CatalogExercise, primaryMuscle = ''): string {
+  const mappedRegion = MUSCLE_TO_REGION.find(([re]) => re.test(primaryMuscle.toLowerCase()))?.[1]
+  const matchingMistake = mappedRegion ? ex.mistakes.find((m) => m.region === mappedRegion) : undefined
+  const region = matchingMistake?.region ?? mappedRegion ?? ex.mistakes[0]?.region
+  const specific =
+    (region && REGION_PRECAUTIONS[region]) ??
+    'Reduce weight 20-30%, keep within pain-free range of motion, and verify form at 0.5x in the 3D player.'
   return `${specific} Not medical advice—stop immediately and consult a clinician if sharp or persistent pain continues.`
 }
 
@@ -108,7 +137,14 @@ export function describeDurationAndVisibility(
   sets: number,
   restSeconds: number,
   level: TrainingLevel,
+  isMobility = false,
 ): { expectedDuration: string; visibleImpactAfter: string } {
+  if (isMobility) {
+    return {
+      expectedDuration: '~3-4 min/session across 2-4 weeks (consistent mobility/control work)',
+      visibleImpactAfter: 'Smoother range & postural comfort in 1-2 weeks; stiffness drops over 3-6 weeks (pair with loaded lifts for muscle growth).',
+    }
+  }
   const perSetSec = 40 + restSeconds
   const minPerSession = Math.max(4, Math.round((sets * perSetSec) / 60))
   const blockWeeks = tier === 'least' ? '2-4 weeks starter phase (6-12+ weeks to see visual change alone)' : '6-10 weeks (consistent progression)'
@@ -135,7 +171,7 @@ const SET_SETUP_CUES: Record<string, string> = {
   b_lunge: 'Take a controlled split stance, keep front heel grounded, and hold torso steady over your center of mass.',
   c_legs: 'Align your knee/hip axis with the pad or machine pivot and keep hips planted against the seat throughout.',
   d_hinge: 'Soften knees slightly, pack lats down, and maintain a neutral spine before hinging the hips straight back.',
-  e_glutes: 'Keep pelvis neutral without overarching the lower back; focus tension directly through the target hip/calf joint.',
+  e_glutes: 'Keep pelvis neutral without overarching the lower back; drive motion strictly through the target hip joint.',
   f_bench: 'Plant feet flat, retract and depress shoulder blades onto the bench, and stack wrists directly over forearms.',
   g_push: 'Keep hands shoulder-width, brace glutes and core into one straight plank line, and lock shoulders down away from ears.',
   h_press: 'Brace core and glutes tight with neutral ribs and stacked wrists before pressing overhead or forward.',
@@ -143,7 +179,7 @@ const SET_SETUP_CUES: Record<string, string> = {
   j_arms: 'Pin upper arms steadily at your sides or on the pad so only the elbow joint initiates the rep.',
   k_rows: 'Brace torso and depress shoulders first, then pull elbows smoothly back toward hips rather than shrugging.',
   l_pulls: 'Sit tall with chest open and shoulders pulled away from ears before driving elbows down.',
-  m_core: 'Rib-to-pelvis brace first (posterior pelvic tilt on floor moves) so lumbar spine never takes over.',
+  m_core: 'Rib-to-pelvis brace first (neutral spine without lumbar arching) so the trunk flexors/stabilizers lead.',
   n_power: 'Start with a flat back and explosive hip-knee triple extension before catching cleanly under control.',
   p_straps: 'Lean into tight straps with a rigid plank torso—keep tension continuous with zero slack at top or bottom.',
   q_mobility: 'Move smoothly to a gentle stretch without bouncing and breathe slowly through the end range.',
@@ -155,15 +191,25 @@ export function describeCorrectProcess(
   ex: CatalogExercise,
   eq: EquipmentKind,
   primaryMuscle: string,
+  isMobility = false,
 ): string[] {
   const eqSetup =
     eq === 'bodyweight' || eq === 'band' || eq === 'suspension'
-      ? `Set stable footing/anchor tension using ${eq} resistance.`
+      ? `Set stable footing/anchor tension using ${eq} control.`
       : `Hold ${eq} grips evenly with neutral, stacked wrists.`
-  const patternCue = SET_SETUP_CUES[ex.set] ?? 'Set neutral posture and engage core stability before starting the rep.'
+  let patternCue = SET_SETUP_CUES[ex.set] ?? 'Set neutral posture and engage core stability before starting the rep.'
+  if (/\b(tibialis|calf|soleus)\b/i.test(ex.id)) {
+    patternCue = 'Stabilize torso and knees cleanly so ankle plantar/dorsiflexion travels through full range.'
+  } else if (/\b(hanging|parallel-bar|dip-bar|captains-chair|pallof|wood-chopper|rotation)\b/i.test(ex.id)) {
+    patternCue = 'Set shoulder girdle down cleanly and brace ribs over pelvis before initiating controlled trunk motion.'
+  }
   const step1 = `Setup: ${patternCue} ${eqSetup}`
-  const step2 = `Controlled Phase: Lower or initiate smoothly over 2-3 seconds while feeling tension build across ${primaryMuscle}.`
-  const step3 = `Drive & Peak: Execute the working phase smoothly (1-2s) to full pain-free range without momentum or torso swing.`
+  const step2 = isMobility
+    ? `Controlled Entry: Ease smoothly into the stretch/isometric angle over 2 seconds without forcing the joint.`
+    : `Controlled Phase: Lower or initiate smoothly over 2-3 seconds while feeling tension build across ${primaryMuscle}.`
+  const step3 = isMobility
+    ? `Hold & Breathe: Maintain relaxed diaphragmatic breathing through the end range without bouncing or jerking.`
+    : `Drive & Peak: Execute the working phase smoothly (1-2s) to full pain-free range without momentum or torso swing.`
   const cues = ex.mistakes
     .filter((m) => m.id !== 'tempo')
     .slice(0, 2)
@@ -197,29 +243,33 @@ export function buildStructuredRecommendation(args: {
   level: TrainingLevel
   preferMistakeId?: string
   baseUrl?: string
+  isMobility?: boolean
 }): CoachRecommendation {
   const { ex, eq, tier, primaryMuscle, sets, reps, restSeconds, rationale, sex, level, preferMistakeId, baseUrl } = args
+  const isMob = Boolean(args.isMobility ?? ex.isMobility ?? ex.set === 'q_mobility')
   const mistake = (preferMistakeId ? ex.mistakes.find((m) => m.id === preferMistakeId) : undefined) ?? ex.mistakes[0]
-  const timing = describeDurationAndVisibility(tier, sets, restSeconds, level)
+  const timing = describeDurationAndVisibility(tier, sets, restSeconds, level, isMob)
   const exerciseLink = `#${ex.id}/${sex}`
   return {
     impactRank: TIER_ORDER[tier],
     impactTier: tier,
-    way: wayTitle(tier, eq, primaryMuscle),
+    way: wayTitle(tier, eq, primaryMuscle, isMob),
     exerciseId: ex.id,
     exerciseName: ex.name,
     exerciseLink,
     exerciseUrl: resolveExerciseUrl(exerciseLink, baseUrl),
     primaryMuscle,
-    limitation: describeLimitation(eq, tier),
-    correctProcess: describeCorrectProcess(ex, eq, primaryMuscle),
+    limitation: isMob
+      ? 'Mobility/isometric hold improves range and posture rather than maximal mechanical-tension hypertrophy.'
+      : describeLimitation(eq, tier),
+    correctProcess: describeCorrectProcess(ex, eq, primaryMuscle, isMob),
     sets,
     reps,
-    weightKg: estimateWeightKg(eq, primaryMuscle, level, sex, tier),
+    weightKg: estimateWeightKg(eq, primaryMuscle, level, sex, tier, isMob, ex),
     restSeconds,
     expectedDuration: timing.expectedDuration,
     visibleImpactAfter: timing.visibleImpactAfter,
-    painPrecaution: describePainPrecaution(ex),
+    painPrecaution: describePainPrecaution(ex, primaryMuscle),
     rationale,
     playerCommand: {
       exerciseId: ex.id,

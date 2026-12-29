@@ -6,16 +6,20 @@ import {
   computeExtraMuscleUpdates,
   createLedger,
   logCompletedSets,
+  WEEKLY_TARGETS,
   type CatalogExercise,
   type CoachCommand,
   type CoachResponse,
   type MuscleLedgerEntry,
+  type TrainingGoal,
   type TrainingLevel,
 } from './coach'
 import { ExercisePlayer, type Mistake, type Sex } from './player'
 
 const LEDGER_KEY = 'fk3d:muscle-ledger'
+const LEDGER_WEEK_KEY = 'fk3d:muscle-ledger-week'
 const ENDPOINT_KEY = 'fk3d:coach-endpoint'
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const time = $<HTMLInputElement>('time')
@@ -27,6 +31,9 @@ const coachToggle = $<HTMLButtonElement>('coach-toggle')
 const coachParts = $('coach-parts')
 const coachPrompt = $<HTMLInputElement>('coach-prompt')
 const coachLevel = $<HTMLSelectElement>('coach-level')
+const coachGoal = $<HTMLSelectElement>('coach-goal')
+const coachRpe = $<HTMLSelectElement>('coach-rpe')
+const coachSoreness = $<HTMLSelectElement>('coach-soreness')
 const coachEndpoint = $<HTMLInputElement>('coach-endpoint')
 const coachClicked = $<HTMLButtonElement>('coach-clicked')
 const coachReply = $('coach-reply')
@@ -150,8 +157,21 @@ function go(id: string) {
 
 function loadSavedLedger(): MuscleLedgerEntry[] {
   try {
+    const started = Number(localStorage.getItem(LEDGER_WEEK_KEY) || 0)
+    if (!started || Date.now() - started > WEEK_MS) {
+      localStorage.setItem(LEDGER_WEEK_KEY, String(Date.now()))
+      return createLedger('intermediate')
+    }
     const raw = localStorage.getItem(LEDGER_KEY)
-    if (raw) return JSON.parse(raw) as MuscleLedgerEntry[]
+    if (raw) {
+      const parsed = JSON.parse(raw) as unknown
+      if (Array.isArray(parsed) && parsed.length === CANONICAL_MUSCLES.length) {
+        const byName = new Map(parsed.map((e) => [e?.muscle, e]))
+        if (CANONICAL_MUSCLES.every((m) => typeof byName.get(m)?.effectiveSets === 'number')) {
+          return CANONICAL_MUSCLES.map((m) => byName.get(m) as MuscleLedgerEntry)
+        }
+      }
+    }
   } catch {
     // Ignore storage issues cleanly.
   }
@@ -161,6 +181,9 @@ function loadSavedLedger(): MuscleLedgerEntry[] {
 function saveLedger() {
   try {
     localStorage.setItem(LEDGER_KEY, JSON.stringify(ledger))
+    if (!localStorage.getItem(LEDGER_WEEK_KEY)) {
+      localStorage.setItem(LEDGER_WEEK_KEY, String(Date.now()))
+    }
   } catch {
     // Ignore storage quota errors cleanly.
   }
@@ -281,13 +304,14 @@ function renderCoachResponse(res: CoachResponse) {
       chip(`+ Log ${rec.sets} Sets`, () => {
         const ex = catalogIndex?.byId(rec.exerciseId)
         if (!ex) return
-        const out = logCompletedSets(ledger, ex, rec.sets)
+        const rpe = Number(coachRpe.value) || 8
+        const soreness = (Number(coachSoreness.value) || 1) as 1 | 2 | 3
+        const out = logCompletedSets(ledger, ex, rec.sets, rpe, soreness)
         ledger = out.ledger
         saveLedger()
-        renderBodyParts()
-    renderLedger()
+        renderLedger()
         logStatus.hidden = false
-        logStatus.textContent = `Logged ${rec.sets} sets: ${out.deltas.map((d) => `${d.muscle} -> ${d.updatedWeeklySets}`).join(', ')}`
+        logStatus.textContent = `Logged ${rec.sets} sets @ RPE ${rpe}: ${out.deltas.map((d) => `${d.muscle} -> ${d.updatedWeeklySets}`).join(', ')}`
       }),
     )
 
@@ -326,6 +350,10 @@ function renderCoachResponse(res: CoachResponse) {
 
 async function askCoach(promptText: string, clickedMuscle?: string) {
   if (!coach || !promptText.trim()) return
+  selectedPart = clickedMuscle ?? ''
+  for (const el of coachParts.children) {
+    el.setAttribute('aria-pressed', String(el.textContent === selectedPart))
+  }
   coachReply.textContent = 'Analyzing catalog & muscle ledger…'
   const endpoint = coachEndpoint.value.trim() || undefined
   const activeCoach = endpoint && endpoint !== coach.remoteEndpoint ? new CoachEngine(coach.index, endpoint) : coach
@@ -334,6 +362,7 @@ async function askCoach(promptText: string, clickedMuscle?: string) {
       prompt: promptText,
       sex,
       level: coachLevel.value as TrainingLevel,
+      goal: coachGoal.value as TrainingGoal,
       clickedMuscle,
       currentExerciseId: current?.id,
       baseUrl: location.href,
@@ -494,8 +523,15 @@ $('coach-extra').onclick = () => {
     disclaimer: 'Educational biomechanics guidance only, not medical advice.',
   })
 }
+coachLevel.onchange = () => {
+  const { target } = WEEKLY_TARGETS[coachLevel.value as TrainingLevel]
+  ledger = ledger.map((e) => ({ ...e, weeklyTarget: target + e.extraSetsAdded }))
+  saveLedger()
+  renderLedger()
+}
 $('coach-reset').onclick = () => {
   ledger = createLedger(coachLevel.value as TrainingLevel)
+  localStorage.setItem(LEDGER_WEEK_KEY, String(Date.now()))
   saveLedger()
   renderLedger()
 }

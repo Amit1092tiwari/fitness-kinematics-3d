@@ -179,10 +179,10 @@ Every response begins with an ordered `waysOrdered` ladder (`least` → `moderat
 
 ---
 
-## 5. Prerequisite Gaps Before Production Implementation
+## 5. Architecture Notes & Deployment Options
 
-1. **Enrich `data/catalog.json` metadata (`L4`)**: Currently each entry exposes `{id, name, muscles, mistakes, frames, fps, set}`. Adding optional filterable tags (`equipment`, `movementPattern`, `difficulty`, `bilateral`) in `motions/build.py` will eliminate brittle title-string matching during AI retrieval.
+1. **Enriched `data/catalog.json` metadata (`L4`)**: `motions/build.py` emits explicit `equipment`, `movementPattern`, and `isMobility` tags directly from compiled clip headers into `data/catalog.json`, eliminating brittle title-string matching during AI retrieval and pain-safe machine filtering.
 2. **Hosting Architecture Choice (`L6`/`L7`)**:
    - **Recommended:** Keep `web/dist/` + `data/` static on GitHub Pages and deploy a thin stateless edge proxy (`/api/coach`) for LLM tool orchestration, schema validation, rate limiting, and API key secrecy.
    - **Alternative:** Client-side WebGPU LLM (`WebLLM`) keeps zero backend infrastructure at the expense of multi-GB model downloads and weaker structured reasoning on mobile devices.
-3. **Evaluation Harness (`L6`)**: Add Vitest / Python eval tests asserting that 100% of agent responses produce valid `catalog.json` IDs, accurate fractional `share` sums, non-excessive weekly set totals, and compliant non-medical language.
+3. **Evaluation Harness (`L6`)**: `web/test/coach.test.ts` verifies that 100% of agent responses resolve to valid `catalog.json` IDs, maintain fractional `share` sums, enforce safety/pain precedence over volume expansion, and lock the non-medical disclaimer.
