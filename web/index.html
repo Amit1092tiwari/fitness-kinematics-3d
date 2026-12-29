@@ -29,8 +29,11 @@
           <h2 id="name"></h2>
           <div id="muscles" class="chips" role="group" aria-label="Working muscles"></div>
         </div>
-        <div id="sex" class="pair" role="group" aria-label="Body">
-          <button data-sex="male">Male</button><button data-sex="female">Female</button>
+        <div id="top-actions">
+          <div id="sex" class="pair" role="group" aria-label="Body">
+            <button data-sex="male">Male</button><button data-sex="female">Female</button>
+          </div>
+          <button id="coach-toggle" type="button" aria-expanded="false" aria-controls="coach">AI Coach</button>
         </div>
       </div>
       <p id="message" role="alert" hidden></p>
@@ -56,6 +59,46 @@
         </div>
       </div>
     </main>
+    <aside id="coach" aria-label="Agentic AI Coach" hidden>
+      <header class="coach-head">
+        <div>
+          <h2>AI Coach</h2>
+          <p class="coach-sub">Catalog-grounded sets, impact timelines &amp; 3D cues</p>
+        </div>
+        <button id="coach-close" type="button" aria-label="Close AI Coach">×</button>
+      </header>
+      <div class="coach-controls">
+        <select id="coach-level" aria-label="Training level">
+          <option value="beginner">Beginner (6–10 sets/wk)</option>
+          <option value="intermediate" selected>Intermediate (10–16 sets/wk)</option>
+          <option value="advanced">Advanced (12–20 sets/wk)</option>
+        </select>
+        <button id="coach-extra" type="button">Suggest Extra</button>
+      </div>
+      <div id="coach-examples" class="chips" role="group" aria-label="Example questions">
+        <button type="button" data-ask="Build upper chest and side shoulders 3 days a week, how many sets and when will I see impact?">Chest + Side Delts</button>
+        <button type="button" data-ask="My biceps and rear delts feel fresh after 4 weeks. Update with extra sets.">Extra Biceps / Rear Delts</button>
+        <button type="button" data-ask="Squats hurt my lower back. Recommend machine quad alternatives.">Back-Safe Quads</button>
+        <button type="button" data-ask="I only have 25 minutes for back and core. Give me exercises and sets.">25-min Back &amp; Core</button>
+      </div>
+      <button id="coach-clicked" type="button" hidden></button>
+      <form id="coach-form">
+        <input id="coach-prompt" type="search" placeholder="Ask about a muscle, sets, or duration…" aria-label="Ask AI Coach" autocomplete="off" />
+        <button type="submit">Ask</button>
+      </form>
+      <details class="coach-remote">
+        <summary>Remote AI endpoint (optional)</summary>
+        <input id="coach-endpoint" type="url" placeholder="https://your-api.example.com/api/coach" aria-label="Remote coach API endpoint" />
+      </details>
+      <div id="coach-reply"></div>
+      <section class="coach-ledger-box" aria-label="Weekly Muscle Ledger">
+        <div class="coach-ledger-head">
+          <strong>Muscle Ledger (Effective Sets)</strong>
+          <button id="coach-reset" type="button">Reset</button>
+        </div>
+        <ul id="coach-ledger"></ul>
+      </section>
+    </aside>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

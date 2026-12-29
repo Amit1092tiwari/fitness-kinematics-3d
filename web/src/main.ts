@@ -1,28 +1,46 @@
+import {
+  applyCoachCommand,
+  CatalogIndex,
+  CoachEngine,
+  computeExtraMuscleUpdates,
+  createLedger,
+  logCompletedSets,
+  type CatalogExercise,
+  type CoachCommand,
+  type CoachResponse,
+  type MuscleLedgerEntry,
+  type TrainingLevel,
+} from './coach'
 import { ExercisePlayer, type Mistake, type Sex } from './player'
 
-interface Exercise {
-  id: string
-  name: string
-  fps: number
-  frames: number
-  /** In the order of the clip. The hardest working muscle has a share of 1. */
-  muscles: { name: string; share: number }[]
-  mistakes: (Mistake & { label: string })[]
-}
+const LEDGER_KEY = 'fk3d:muscle-ledger'
+const ENDPOINT_KEY = 'fk3d:coach-endpoint'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const time = $<HTMLInputElement>('time')
 const search = $<HTMLInputElement>('search')
 const filter = $<HTMLSelectElement>('muscle')
 const message = $('message')
+const coachDrawer = $('coach')
+const coachToggle = $<HTMLButtonElement>('coach-toggle')
+const coachPrompt = $<HTMLInputElement>('coach-prompt')
+const coachLevel = $<HTMLSelectElement>('coach-level')
+const coachEndpoint = $<HTMLInputElement>('coach-endpoint')
+const coachClicked = $<HTMLButtonElement>('coach-clicked')
+const coachReply = $('coach-reply')
+const coachLedgerList = $('coach-ledger')
 
-let exercises: Exercise[] = []
-let shown: Exercise[] = []
-let current: Exercise | undefined
+let exercises: CatalogExercise[] = []
+let shown: CatalogExercise[] = []
+let current: CatalogExercise | undefined
+let catalogIndex: CatalogIndex | null = null
+let coach: CoachEngine | null = null
 let sex: Sex = 'male'
 let muscle = 0
 let mistake: Mistake | null = null
 let wrong = false
+let pendingCommand: CoachCommand | null = null
+let ledger: MuscleLedgerEntry[] = loadSavedLedger()
 
 const player = new ExercisePlayer($<HTMLCanvasElement>('stage'), {
   data: import.meta.env.BASE_URL,
@@ -49,6 +67,15 @@ function chip(text: string, onclick: () => void) {
 function pickMuscle(index: number) {
   muscle = index
   player.select(index)
+  const name = index > 0 ? current?.muscles[index - 1]?.name : undefined
+  if (name) {
+    coachClicked.textContent = `Ask Coach about "${name}"`
+    coachClicked.dataset.muscle = name
+    coachClicked.hidden = false
+  } else {
+    coachClicked.hidden = true
+    delete coachClicked.dataset.muscle
+  }
   press()
 }
 
@@ -78,7 +105,9 @@ function press() {
 async function open() {
   const [id, body] = location.hash.slice(1).split('/')
   const next = exercises.find((e) => e.id === id) ?? exercises[0]
-  sex = body === 'female' ? 'female' : 'male'
+  const cmd = pendingCommand && pendingCommand.exerciseId === next.id ? pendingCommand : null
+  pendingCommand = null
+  sex = cmd?.sex ?? (body === 'female' ? 'female' : 'male')
   current = next
   muscle = 0
   mistake = null
@@ -93,7 +122,18 @@ async function open() {
   press()
   say('')
   try {
-    await player.load(next.id, sex, next.muscles.map((m) => m.share))
+    if (cmd && catalogIndex) {
+      const res = await applyCoachCommand(player, catalogIndex, cmd)
+      if (!res.loaded) return
+      const idx = cmd.selectMuscleName ? next.muscles.findIndex((m) => m.name === cmd.selectMuscleName) : -1
+      muscle = idx >= 0 ? idx + 1 : 0
+      mistake = res.mistake
+      wrong = Boolean(res.mistake) && Boolean(cmd.showWrong)
+      $<HTMLSelectElement>('speed').value = String(player.speed)
+      press()
+    } else {
+      await player.load(next.id, sex, next.muscles.map((m) => m.share))
+    }
   } catch (error) {
     if (current !== next || (error instanceof DOMException && error.name === 'AbortError')) return
     console.error(error)
@@ -103,6 +143,133 @@ async function open() {
 
 function go(id: string) {
   location.hash = `${id}/${sex}`
+}
+
+function loadSavedLedger(): MuscleLedgerEntry[] {
+  try {
+    const raw = localStorage.getItem(LEDGER_KEY)
+    if (raw) return JSON.parse(raw) as MuscleLedgerEntry[]
+  } catch {
+    // Ignore storage issues cleanly.
+  }
+  return createLedger('intermediate')
+}
+
+function saveLedger() {
+  try {
+    localStorage.setItem(LEDGER_KEY, JSON.stringify(ledger))
+  } catch {
+    // Ignore storage quota errors cleanly.
+  }
+}
+
+function renderLedger() {
+  const sorted = [...ledger].sort((a, b) => b.effectiveSets - a.effectiveSets || b.extraSetsAdded - a.extraSetsAdded)
+  coachLedgerList.replaceChildren(
+    ...sorted.map((entry) => {
+      const li = document.createElement('li')
+      const label = document.createElement('span')
+      label.textContent = entry.muscle
+      const right = document.createElement('span')
+      const extra = entry.extraSetsAdded > 0 ? ` (+${entry.extraSetsAdded} extra)` : ''
+      right.textContent = `${entry.effectiveSets} / ${entry.weeklyTarget} sets${extra}`
+      if (entry.extraSetsAdded > 0) right.className = 'coach-extra-tag'
+      li.append(label, right)
+      return li
+    }),
+  )
+}
+
+function runCommand(cmd: CoachCommand) {
+  const targetSex = cmd.sex ?? sex
+  if (current?.id === cmd.exerciseId && sex === targetSex && catalogIndex) {
+    void applyCoachCommand(player, catalogIndex, cmd).then((res) => {
+      if (!res.loaded) return
+      const idx = cmd.selectMuscleName ? current!.muscles.findIndex((m) => m.name === cmd.selectMuscleName) : -1
+      muscle = idx >= 0 ? idx + 1 : 0
+      mistake = res.mistake
+      wrong = Boolean(res.mistake) && Boolean(cmd.showWrong)
+      $<HTMLSelectElement>('speed').value = String(player.speed)
+      press()
+    })
+    return
+  }
+  pendingCommand = { ...cmd, sex: targetSex }
+  location.hash = `${cmd.exerciseId}/${targetSex}`
+}
+
+function renderCoachResponse(res: CoachResponse) {
+  const card = document.createElement('div')
+  card.className = 'coach-card'
+
+  const summary = document.createElement('p')
+  summary.textContent = res.summary
+  const impact = document.createElement('p')
+  impact.className = 'coach-impact'
+  impact.textContent = `Impact: ${res.impactWindow.neuralAndForm} | ${res.impactWindow.visibleHypertrophy}`
+  card.append(summary, impact)
+
+  for (const delta of res.muscleLedgerDelta) {
+    const line = document.createElement('p')
+    line.className = 'coach-impact'
+    line.textContent = `${delta.muscle}: ${delta.previousWeeklySets} -> ${delta.updatedWeeklySets} (${delta.reason})`
+    card.append(line)
+  }
+
+  for (const rec of res.recommendations) {
+    const box = document.createElement('div')
+    box.className = 'coach-rec'
+    const title = document.createElement('strong')
+    title.textContent = `${rec.exerciseName} · ${rec.sets}×${rec.reps} (${rec.restSeconds}s rest)`
+    const why = document.createElement('p')
+    why.className = 'coach-impact'
+    why.textContent = rec.rationale
+
+    const actions = document.createElement('div')
+    actions.className = 'coach-rec-actions'
+    const viewBtn = chip('Show 3D', () => runCommand({ ...rec.playerCommand, sex, showWrong: false, speed: 1 }))
+    actions.append(viewBtn)
+    if (rec.playerCommand.compareMistakeId) {
+      actions.append(chip('Show Mistake', () => runCommand({ ...rec.playerCommand, sex, showWrong: true, speed: 0.5 })))
+    }
+    actions.append(
+      chip(`+ Log ${rec.sets} Sets`, () => {
+        const ex = catalogIndex?.byId(rec.exerciseId)
+        if (!ex) return
+        const out = logCompletedSets(ledger, ex, rec.sets)
+        ledger = out.ledger
+        saveLedger()
+        renderLedger()
+        why.textContent = `Logged ${rec.sets} sets: ${out.deltas.map((d) => `${d.muscle} -> ${d.updatedWeeklySets}`).join(', ')}`
+      }),
+    )
+    box.append(title, why, actions)
+    card.append(box)
+  }
+
+  const note = document.createElement('p')
+  note.className = 'coach-note'
+  note.textContent = res.disclaimer
+  card.append(note)
+  coachReply.replaceChildren(card)
+}
+
+async function askCoach(promptText: string, clickedMuscle?: string) {
+  if (!coach || !promptText.trim()) return
+  coachReply.textContent = 'Analyzing catalog & muscle ledger…'
+  const endpoint = coachEndpoint.value.trim() || undefined
+  const activeCoach = endpoint && endpoint !== coach.remoteEndpoint ? new CoachEngine(coach.index, endpoint) : coach
+  const res = await activeCoach.ask(
+    {
+      prompt: promptText,
+      sex,
+      level: coachLevel.value as TrainingLevel,
+      clickedMuscle,
+      currentExerciseId: current?.id,
+    },
+    ledger,
+  )
+  renderCoachResponse(res)
 }
 
 function mark() {
@@ -181,8 +348,12 @@ addEventListener('keydown', (e) => {
 
 fetch(`${import.meta.env.BASE_URL}catalog.json`)
   .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-  .then((all: Exercise[]) => {
+  .then((all: CatalogExercise[]) => {
     exercises = all
+    catalogIndex = new CatalogIndex(all)
+    coach = new CoachEngine(catalogIndex, localStorage.getItem(ENDPOINT_KEY) ?? undefined)
+    coachEndpoint.value = localStorage.getItem(ENDPOINT_KEY) ?? ''
+    renderLedger()
     for (const name of [...new Set(all.flatMap((e) => e.muscles.map((m) => m.name)))].sort()) filter.add(new Option(name))
     list()
     return open()
@@ -191,3 +362,56 @@ fetch(`${import.meta.env.BASE_URL}catalog.json`)
     console.error(error)
     say('The exercise list could not be loaded.')
   })
+
+function toggleCoach(showPanel = coachDrawer.hidden) {
+  coachDrawer.hidden = !showPanel
+  coachToggle.setAttribute('aria-expanded', String(showPanel))
+}
+coachToggle.onclick = () => toggleCoach()
+$('coach-close').onclick = () => toggleCoach(false)
+$('coach-form').onsubmit = (e) => {
+  e.preventDefault()
+  void askCoach(coachPrompt.value)
+}
+for (const b of document.querySelectorAll<HTMLButtonElement>('#coach-examples button[data-ask]')) {
+  b.onclick = () => {
+    coachPrompt.value = b.dataset.ask!
+    void askCoach(coachPrompt.value)
+  }
+}
+coachClicked.onclick = () => {
+  const m = coachClicked.dataset.muscle
+  if (!m) return
+  coachPrompt.value = `Recommend exercises, sets, and timeline for ${m}`
+  void askCoach(coachPrompt.value, m)
+}
+$('coach-extra').onclick = () => {
+  if (!catalogIndex) return
+  const out = computeExtraMuscleUpdates(ledger, catalogIndex, [], sex, coachLevel.value as TrainingLevel)
+  ledger = out.ledger
+  saveLedger()
+  renderLedger()
+  renderCoachResponse({
+    summary: out.deloadTriggered
+      ? 'High soreness and RPE detected; deloaded targets.'
+      : `Added extra isolation sets for ${out.deltas.slice(0, 3).map((d) => d.muscle).join(', ') || 'lagging muscles'}.`,
+    impactWindow: {
+      neuralAndForm: '1-3 weeks',
+      visibleHypertrophy: '6-10 weeks with progressive overload',
+      note: 'Tracked in local Muscle Ledger.',
+    },
+    muscleLedgerDelta: out.deltas.slice(0, 5),
+    recommendations: out.recommendations.slice(0, 3),
+    disclaimer: 'Educational biomechanics guidance only, not medical advice.',
+  })
+}
+$('coach-reset').onclick = () => {
+  ledger = createLedger(coachLevel.value as TrainingLevel)
+  saveLedger()
+  renderLedger()
+}
+coachEndpoint.onchange = () => {
+  const url = coachEndpoint.value.trim()
+  if (url) localStorage.setItem(ENDPOINT_KEY, url)
+  else localStorage.removeItem(ENDPOINT_KEY)
+}

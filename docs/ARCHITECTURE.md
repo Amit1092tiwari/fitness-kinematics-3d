@@ -45,6 +45,12 @@ flowchart TB
     UI --> PlayerTS
   end
 
+  subgraph L7["L7: Agentic AI Coach (web/src/coach/)"]
+    Catalog --> CoachIdx["CatalogIndex + MuscleLedger\n(22 muscles, fractional share credit)"]
+    CoachIdx --> CoachEng["CoachEngine + applyCoachCommand\n(local S&C rules or validated /api/coach)"]
+    CoachEng --> PlayerTS
+  end
+
   subgraph L6["L6: CI/CD & Distribution (.github/workflows/)"]
     PR["pr-title.yml"] --> CI["ci.yml (npm run check + py_compile + files.py)"]
     CI --> Rel["release.yml (GitHub Release + GitHub Pages)"]

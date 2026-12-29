@@ -6,7 +6,8 @@
   "type": "module",
   "types": "./web/src/player/index.ts",
   "exports": {
-    ".": "./web/src/player/index.ts"
+    ".": "./web/src/player/index.ts",
+    "./coach": "./web/src/coach/index.ts"
   },
   "engines": {
     "node": ">=22"
