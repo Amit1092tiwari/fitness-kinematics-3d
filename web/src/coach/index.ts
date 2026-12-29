@@ -8,6 +8,16 @@ export {
   logCompletedSets,
   WEEKLY_TARGETS,
 } from './ledger'
+export {
+  buildStructuredRecommendation,
+  classifyEquipmentImpact,
+  describeDurationAndVisibility,
+  describeLimitation,
+  describePainPrecaution,
+  estimateWeightKg,
+  sortLeastToMostImpactful,
+  wayTitle,
+} from './prescription'
 export type {
   CatalogExercise,
   CatalogMuscle,
@@ -16,6 +26,7 @@ export type {
   CoachRecommendation,
   CoachResponse,
   EquipmentKind,
+  ImpactTier,
   MuscleLedgerDelta,
   MuscleLedgerEntry,
   TrainingGoal,

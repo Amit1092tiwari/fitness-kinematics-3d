@@ -2,6 +2,7 @@ import type { Mistake, Sex } from '../player'
 
 export type TrainingLevel = 'beginner' | 'intermediate' | 'advanced'
 export type TrainingGoal = 'hypertrophy' | 'strength' | 'mobility' | 'conditioning'
+export type ImpactTier = 'least' | 'moderate' | 'most'
 
 export type EquipmentKind =
   | 'barbell'
@@ -39,12 +40,21 @@ export interface CoachCommand {
 }
 
 export interface CoachRecommendation {
+  impactRank: number
+  impactTier: ImpactTier
+  way: string
   exerciseId: string
   exerciseName: string
+  exerciseLink: string
   primaryMuscle: string
+  limitation: string
   sets: number
   reps: string
+  weightKg: string
   restSeconds: number
+  expectedDuration: string
+  visibleImpactAfter: string
+  painPrecaution: string
   rationale: string
   playerCommand: CoachCommand
 }
@@ -67,6 +77,7 @@ export interface MuscleLedgerDelta {
 
 export interface CoachResponse {
   summary: string
+  waysOrdered: string[]
   impactWindow: {
     neuralAndForm: string
     visibleHypertrophy: string

@@ -198,16 +198,38 @@ function runCommand(cmd: CoachCommand) {
   location.hash = `${cmd.exerciseId}/${targetSex}`
 }
 
+function coachRow(label: string, value: string, extraClass = '') {
+  const p = document.createElement('p')
+  p.className = `coach-impact${extraClass ? ` ${extraClass}` : ''}`
+  const b = document.createElement('strong')
+  b.textContent = `${label}: `
+  p.append(b, value)
+  return p
+}
+
 function renderCoachResponse(res: CoachResponse) {
   const card = document.createElement('div')
   card.className = 'coach-card'
 
   const summary = document.createElement('p')
   summary.textContent = res.summary
-  const impact = document.createElement('p')
-  impact.className = 'coach-impact'
-  impact.textContent = `Impact: ${res.impactWindow.neuralAndForm} | ${res.impactWindow.visibleHypertrophy}`
-  card.append(summary, impact)
+  card.append(summary)
+
+  if (res.waysOrdered.length) {
+    const waysTitle = document.createElement('p')
+    waysTitle.className = 'coach-impact'
+    const strong = document.createElement('strong')
+    strong.textContent = 'Ways (Least to Most Impactful):'
+    waysTitle.append(strong)
+    const ol = document.createElement('ol')
+    ol.className = 'coach-ways'
+    for (const w of res.waysOrdered) {
+      const li = document.createElement('li')
+      li.textContent = w.replace(/^\d+\.\s*/, '')
+      ol.append(li)
+    }
+    card.append(waysTitle, ol)
+  }
 
   for (const delta of res.muscleLedgerDelta) {
     const line = document.createElement('p')
@@ -219,16 +241,30 @@ function renderCoachResponse(res: CoachResponse) {
   for (const rec of res.recommendations) {
     const box = document.createElement('div')
     box.className = 'coach-rec'
-    const title = document.createElement('strong')
-    title.textContent = `${rec.exerciseName} · ${rec.sets}×${rec.reps} (${rec.restSeconds}s rest)`
-    const why = document.createElement('p')
-    why.className = 'coach-impact'
-    why.textContent = rec.rationale
+
+    const badge = document.createElement('span')
+    badge.className = `coach-tier tier-${rec.impactTier}`
+    badge.textContent = `#${rec.impactRank} · ${rec.impactTier.toUpperCase()} IMPACTFUL`
+
+    const wayEl = document.createElement('strong')
+    wayEl.textContent = rec.way
+
+    const link = document.createElement('a')
+    link.className = 'coach-link'
+    link.href = `#${rec.exerciseId}/${sex}`
+    link.textContent = `3D Exercise: ${rec.exerciseName} (#${rec.exerciseId}/${sex})`
+    link.onclick = (e) => {
+      e.preventDefault()
+      runCommand({ ...rec.playerCommand, sex, showWrong: false, speed: 1 })
+    }
+
+    const logStatus = document.createElement('p')
+    logStatus.className = 'coach-impact'
+    logStatus.hidden = true
 
     const actions = document.createElement('div')
     actions.className = 'coach-rec-actions'
-    const viewBtn = chip('Show 3D', () => runCommand({ ...rec.playerCommand, sex, showWrong: false, speed: 1 }))
-    actions.append(viewBtn)
+    actions.append(chip('Show 3D', () => runCommand({ ...rec.playerCommand, sex, showWrong: false, speed: 1 })))
     if (rec.playerCommand.compareMistakeId) {
       actions.append(chip('Show Mistake', () => runCommand({ ...rec.playerCommand, sex, showWrong: true, speed: 0.5 })))
     }
@@ -240,10 +276,23 @@ function renderCoachResponse(res: CoachResponse) {
         ledger = out.ledger
         saveLedger()
         renderLedger()
-        why.textContent = `Logged ${rec.sets} sets: ${out.deltas.map((d) => `${d.muscle} -> ${d.updatedWeeklySets}`).join(', ')}`
+        logStatus.hidden = false
+        logStatus.textContent = `Logged ${rec.sets} sets: ${out.deltas.map((d) => `${d.muscle} -> ${d.updatedWeeklySets}`).join(', ')}`
       }),
     )
-    box.append(title, why, actions)
+
+    box.append(
+      badge,
+      wayEl,
+      link,
+      coachRow('Sets & Weight', `${rec.sets} sets × ${rec.reps} @ ${rec.weightKg} · Rest ${rec.restSeconds}s`),
+      coachRow('Expected Duration', rec.expectedDuration),
+      coachRow('Visible Impact', rec.visibleImpactAfter),
+      coachRow('Limitation', rec.limitation),
+      coachRow('If Pain (Precaution)', rec.painPrecaution, 'coach-precaution'),
+      logStatus,
+      actions,
+    )
     card.append(box)
   }
 
@@ -391,17 +440,19 @@ $('coach-extra').onclick = () => {
   ledger = out.ledger
   saveLedger()
   renderLedger()
+  const topRecs = out.recommendations.slice(0, 3)
   renderCoachResponse({
     summary: out.deloadTriggered
       ? 'High soreness and RPE detected; deloaded targets.'
       : `Added extra isolation sets for ${out.deltas.slice(0, 3).map((d) => d.muscle).join(', ') || 'lagging muscles'}.`,
+    waysOrdered: topRecs.map((r) => `${r.impactRank}. [${r.impactTier.toUpperCase()}] ${r.exerciseName} (${r.sets}×${r.reps} @ ${r.weightKg})`),
     impactWindow: {
       neuralAndForm: '1-3 weeks',
       visibleHypertrophy: '6-10 weeks with progressive overload',
       note: 'Tracked in local Muscle Ledger.',
     },
     muscleLedgerDelta: out.deltas.slice(0, 5),
-    recommendations: out.recommendations.slice(0, 3),
+    recommendations: topRecs,
     disclaimer: 'Educational biomechanics guidance only, not medical advice.',
   })
 }
