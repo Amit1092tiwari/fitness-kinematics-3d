@@ -91,6 +91,7 @@ flowchart LR
 | `motions/` | Offline Python kinematics solver, muscles, mistakes, collision checks, `gym-held-*` intermediates |
 | `tools/` | `gym3d` procedural machine exporter (`export.mjs`) and SemVer helper (`version.mjs`) |
 | `web/src/player/` | Standalone Three.js player SDK (`ExercisePlayer`, `Library`, `Asset`, `Skin`, `paint`) |
+| `web/src/coach/` | L7 catalog-grounded AI Coach engine, fractional muscle ledger, and player bridge |
 | `web/src/` | Interactive browser app (`main.ts`) and QA contact-sheet generator (`sheet.ts`) |
 
 For detailed data flow, solver design, rig schema contracts, and ADRs, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
@@ -104,6 +105,7 @@ For detailed data flow, solver design, rig schema contracts, and ADRs, see [`doc
 | Biomechanics & Catalog | [`docs/BIOMECHANICS_AND_CATALOG.md`](docs/BIOMECHANICS_AND_CATALOG.md) | Set taxonomy, 22 muscle regions, mistakes, collision rules |
 | Data Format Contract | [`docs/FORMAT.md`](docs/FORMAT.md) | `catalog.json`, `TTF1` binary layout, `<rig>.json` schema |
 | Web Player SDK | [`docs/WEB_PLAYER_API.md`](docs/WEB_PLAYER_API.md) | `ExercisePlayer`, `Library`, `Skin`, `paint`, `sheet.html` API |
+| Agentic AI Layer (L7) | [`docs/AGENTIC_AI_LAYER.md`](docs/AGENTIC_AI_LAYER.md) | AI coach prescriptions, Muscle Ledger, impact timelines, example prompts |
 | Motion Pipeline | [`motions/README.md`](motions/README.md) | Python solver, validation, and build CLI commands |
 | Equipment & Versioning | [`tools/README.md`](tools/README.md) | `gym3d` exporter and SemVer release bump tooling |
 | Testing & QA | [`docs/TESTING.md`](docs/TESTING.md) | Automated checks, 1,360-clip suite, browser verification |
