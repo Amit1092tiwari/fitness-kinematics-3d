@@ -1,5 +1,6 @@
 import {
   applyCoachCommand,
+  CANONICAL_MUSCLES,
   CatalogIndex,
   CoachEngine,
   computeExtraMuscleUpdates,
@@ -23,6 +24,7 @@ const filter = $<HTMLSelectElement>('muscle')
 const message = $('message')
 const coachDrawer = $('coach')
 const coachToggle = $<HTMLButtonElement>('coach-toggle')
+const coachParts = $('coach-parts')
 const coachPrompt = $<HTMLInputElement>('coach-prompt')
 const coachLevel = $<HTMLSelectElement>('coach-level')
 const coachEndpoint = $<HTMLInputElement>('coach-endpoint')
@@ -40,6 +42,7 @@ let muscle = 0
 let mistake: Mistake | null = null
 let wrong = false
 let pendingCommand: CoachCommand | null = null
+let selectedPart = ''
 let ledger: MuscleLedgerEntry[] = loadSavedLedger()
 
 const player = new ExercisePlayer($<HTMLCanvasElement>('stage'), {
@@ -251,8 +254,8 @@ function renderCoachResponse(res: CoachResponse) {
 
     const link = document.createElement('a')
     link.className = 'coach-link'
-    link.href = `#${rec.exerciseId}/${sex}`
-    link.textContent = `3D Exercise: ${rec.exerciseName} (#${rec.exerciseId}/${sex})`
+    link.href = rec.exerciseUrl
+    link.textContent = `Exercise URL: ${rec.exerciseUrl}`
     link.onclick = (e) => {
       e.preventDefault()
       runCommand({ ...rec.playerCommand, sex, showWrong: false, speed: 1 })
@@ -268,6 +271,12 @@ function renderCoachResponse(res: CoachResponse) {
     if (rec.playerCommand.compareMistakeId) {
       actions.append(chip('Show Mistake', () => runCommand({ ...rec.playerCommand, sex, showWrong: true, speed: 0.5 })))
     }
+    const copyBtn = chip('Copy URL', () => {
+      void navigator.clipboard?.writeText(rec.exerciseUrl)
+      copyBtn.textContent = 'Copied!'
+      setTimeout(() => (copyBtn.textContent = 'Copy URL'), 1500)
+    })
+    actions.append(copyBtn)
     actions.append(
       chip(`+ Log ${rec.sets} Sets`, () => {
         const ex = catalogIndex?.byId(rec.exerciseId)
@@ -275,7 +284,8 @@ function renderCoachResponse(res: CoachResponse) {
         const out = logCompletedSets(ledger, ex, rec.sets)
         ledger = out.ledger
         saveLedger()
-        renderLedger()
+        renderBodyParts()
+    renderLedger()
         logStatus.hidden = false
         logStatus.textContent = `Logged ${rec.sets} sets: ${out.deltas.map((d) => `${d.muscle} -> ${d.updatedWeeklySets}`).join(', ')}`
       }),
@@ -326,10 +336,26 @@ async function askCoach(promptText: string, clickedMuscle?: string) {
       level: coachLevel.value as TrainingLevel,
       clickedMuscle,
       currentExerciseId: current?.id,
+      baseUrl: location.href,
     },
     ledger,
   )
   renderCoachResponse(res)
+}
+
+function renderBodyParts() {
+  coachParts.replaceChildren(
+    ...CANONICAL_MUSCLES.map((part) => {
+      const b = chip(part, () => {
+        selectedPart = part
+        for (const el of coachParts.children) el.setAttribute('aria-pressed', String(el.textContent === part))
+        coachPrompt.value = `Improve ${part}: suggest ways, correct process, sets, kg weight, and 3D URL`
+        void askCoach(coachPrompt.value, part)
+      })
+      b.setAttribute('aria-pressed', String(selectedPart === part))
+      return b
+    }),
+  )
 }
 
 function mark() {
@@ -413,6 +439,7 @@ fetch(`${import.meta.env.BASE_URL}catalog.json`)
     catalogIndex = new CatalogIndex(all)
     coach = new CoachEngine(catalogIndex, localStorage.getItem(ENDPOINT_KEY) ?? undefined)
     coachEndpoint.value = localStorage.getItem(ENDPOINT_KEY) ?? ''
+    renderBodyParts()
     renderLedger()
     for (const name of [...new Set(all.flatMap((e) => e.muscles.map((m) => m.name)))].sort()) filter.add(new Option(name))
     list()
@@ -447,7 +474,7 @@ coachClicked.onclick = () => {
 }
 $('coach-extra').onclick = () => {
   if (!catalogIndex) return
-  const out = computeExtraMuscleUpdates(ledger, catalogIndex, [], sex, coachLevel.value as TrainingLevel)
+  const out = computeExtraMuscleUpdates(ledger, catalogIndex, [], sex, coachLevel.value as TrainingLevel, location.href)
   ledger = out.ledger
   saveLedger()
   renderLedger()

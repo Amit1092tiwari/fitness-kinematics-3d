@@ -109,6 +109,7 @@ Every response begins with an ordered `waysOrdered` ladder (`least` → `moderat
       "exerciseId": "dumbbell-lateral-raise",
       "exerciseName": "Dumbbell Lateral Raise",
       "exerciseLink": "#dumbbell-lateral-raise/male",
+      "exerciseUrl": "https://amit1092tiwari.github.io/fitness-kinematics-3d/#dumbbell-lateral-raise/male",
       "primaryMuscle": "Side Delts",
       "limitation": "Requires free-weight stabilization and balanced left-right control across the full range of motion.",
       "correctProcess": [

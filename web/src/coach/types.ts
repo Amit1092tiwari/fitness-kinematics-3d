@@ -46,6 +46,7 @@ export interface CoachRecommendation {
   exerciseId: string
   exerciseName: string
   exerciseLink: string
+  exerciseUrl: string
   primaryMuscle: string
   limitation: string
   correctProcess: string[]
@@ -96,4 +97,5 @@ export interface CoachQuery {
   goal?: TrainingGoal
   clickedMuscle?: string
   currentExerciseId?: string
+  baseUrl?: string
 }

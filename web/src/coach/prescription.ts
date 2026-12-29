@@ -174,6 +174,16 @@ export function describeCorrectProcess(
   return [step1, step2, step3, step4]
 }
 
+export function resolveExerciseUrl(hashLink: string, baseUrl?: string): string {
+  const base = baseUrl ?? (typeof location !== 'undefined' && location.href ? location.href : '')
+  if (!base) return hashLink
+  try {
+    return new URL(hashLink, base).href
+  } catch {
+    return hashLink
+  }
+}
+
 export function buildStructuredRecommendation(args: {
   ex: CatalogExercise
   eq: EquipmentKind
@@ -186,17 +196,20 @@ export function buildStructuredRecommendation(args: {
   sex: Sex
   level: TrainingLevel
   preferMistakeId?: string
+  baseUrl?: string
 }): CoachRecommendation {
-  const { ex, eq, tier, primaryMuscle, sets, reps, restSeconds, rationale, sex, level, preferMistakeId } = args
+  const { ex, eq, tier, primaryMuscle, sets, reps, restSeconds, rationale, sex, level, preferMistakeId, baseUrl } = args
   const mistake = (preferMistakeId ? ex.mistakes.find((m) => m.id === preferMistakeId) : undefined) ?? ex.mistakes[0]
   const timing = describeDurationAndVisibility(tier, sets, restSeconds, level)
+  const exerciseLink = `#${ex.id}/${sex}`
   return {
     impactRank: TIER_ORDER[tier],
     impactTier: tier,
     way: wayTitle(tier, eq, primaryMuscle),
     exerciseId: ex.id,
     exerciseName: ex.name,
-    exerciseLink: `#${ex.id}/${sex}`,
+    exerciseLink,
+    exerciseUrl: resolveExerciseUrl(exerciseLink, baseUrl),
     primaryMuscle,
     limitation: describeLimitation(eq, tier),
     correctProcess: describeCorrectProcess(ex, eq, primaryMuscle),

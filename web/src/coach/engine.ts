@@ -55,6 +55,7 @@ export function sanitizeCoachResponse(
   index: CatalogIndex,
   fallbackSex: Sex,
   level: TrainingLevel = 'intermediate',
+  baseUrl?: string,
 ): CoachResponse {
   const validRecommendations: CoachRecommendation[] = []
   for (const rec of raw.recommendations ?? []) {
@@ -81,6 +82,7 @@ export function sanitizeCoachResponse(
       sex,
       level,
       preferMistakeId: mistake?.id,
+      baseUrl,
     })
     const validCmd: CoachCommand = {
       ...built.playerCommand,
@@ -130,7 +132,7 @@ export class CoachEngine {
         })
         if (res.ok) {
           const data = (await res.json()) as CoachResponse
-          return sanitizeCoachResponse(data, this.index, query.sex, query.level ?? 'intermediate')
+          return sanitizeCoachResponse(data, this.index, query.sex, query.level ?? 'intermediate', query.baseUrl)
         }
       } catch {
         // Fall through cleanly to local deterministic S&C coach engine.
@@ -168,8 +170,7 @@ export class CoachEngine {
     const wantsExtra = /\b(extra|update|lagging|behind|more\s*volume|grow\s*more|add\s*sets?)\b/i.test(prompt)
     const wantsJointSafe = /\b(hurt|pain|ache|sore|joint|spine|lower\s*back\s*pain|machine\s*alt)\b/i.test(prompt)
 
-    let targets = this.index.resolveMuscles(prompt)
-    if (!targets.length && query.clickedMuscle) targets = [query.clickedMuscle]
+    let targets = query.clickedMuscle ? [query.clickedMuscle] : this.index.resolveMuscles(prompt)
     if (!targets.length && query.currentExerciseId) {
       const cur = this.index.byId(query.currentExerciseId)
       if (cur?.muscles[0]) targets = [cur.muscles[0].name]
@@ -177,7 +178,7 @@ export class CoachEngine {
     if (!targets.length) targets = ['Chest', 'Side Delts']
 
     if (wantsExtra) {
-      const extra = computeExtraMuscleUpdates(ledger, this.index, targets, query.sex, level)
+      const extra = computeExtraMuscleUpdates(ledger, this.index, targets, query.sex, level, query.baseUrl)
       const recs = extra.recommendations
       const summary = extra.deloadTriggered
         ? `High fatigue detected on ${targets.join(', ')}. Deloaded weekly set targets by ~40% before adding extra work.`
@@ -217,6 +218,7 @@ export class CoachEngine {
           sex: query.sex,
           level,
           preferMistakeId: 'knees',
+          baseUrl: query.baseUrl,
         })
       })
       const recs = sortLeastToMostImpactful(rawRecs)
@@ -241,6 +243,9 @@ export class CoachEngine {
           this.pickForTier(muscle, tier, pickedIds, false) ??
           this.index
             .findExercises({ muscle, minShare: 1, limit: 8 })
+            .find((c) => !pickedIds.has(c.id)) ??
+          this.index
+            .findExercises({ muscle, minShare: 0.4, limit: 8 })
             .find((c) => !pickedIds.has(c.id))
         if (!pick) continue
         pickedIds.add(pick.id)
@@ -257,6 +262,7 @@ export class CoachEngine {
             rationale: `${muscle} (share 1.0)${pick.muscles.length > 1 ? ` + ${pick.muscles[1].name} (${pick.muscles[1].share})` : ''}.`,
             sex: query.sex,
             level,
+            baseUrl: query.baseUrl,
           }),
         )
       }
@@ -268,6 +274,9 @@ export class CoachEngine {
           this.pickForTier(muscle, wantedTier, pickedIds, isShort) ??
           this.index
             .findExercises({ muscle, minShare: 1, limit: 8 })
+            .find((c) => !pickedIds.has(c.id)) ??
+          this.index
+            .findExercises({ muscle, minShare: 0.4, limit: 8 })
             .find((c) => !pickedIds.has(c.id))
         if (!pick) continue
         pickedIds.add(pick.id)
@@ -285,6 +294,7 @@ export class CoachEngine {
             rationale: `Primary ${muscle} mover (share 1.0)${pick.muscles.length > 1 ? ` with ${pick.muscles[1].name} synergy (${pick.muscles[1].share})` : ''}.`,
             sex: query.sex,
             level,
+            baseUrl: query.baseUrl,
           }),
         )
       }
