@@ -11,6 +11,7 @@ export {
 export {
   buildStructuredRecommendation,
   classifyEquipmentImpact,
+  describeCorrectProcess,
   describeDurationAndVisibility,
   describeLimitation,
   describePainPrecaution,

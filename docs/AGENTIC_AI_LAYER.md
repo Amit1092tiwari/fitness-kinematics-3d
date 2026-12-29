@@ -111,6 +111,12 @@ Every response begins with an ordered `waysOrdered` ladder (`least` → `moderat
       "exerciseLink": "#dumbbell-lateral-raise/male",
       "primaryMuscle": "Side Delts",
       "limitation": "Requires free-weight stabilization and balanced left-right control across the full range of motion.",
+      "correctProcess": [
+        "Setup: Set shoulder blades down slightly and keep a soft elbow bend without rocking the torso. Hold dumbbell grips evenly with neutral, stacked wrists.",
+        "Controlled Phase: Lower or initiate smoothly over 2-3 seconds while feeling tension build across Side Delts.",
+        "Drive & Peak: Execute the working phase smoothly (1-2s) to full pain-free range without momentum or torso swing.",
+        "Form Check (3D 0.5x): Avoid \"Body swings to help\" and \"Arms go too high\"; reset posture cleanly between reps."
+      ],
       "sets": 4,
       "reps": "10-15",
       "weightKg": "2 × 4-8 kg (each hand)",

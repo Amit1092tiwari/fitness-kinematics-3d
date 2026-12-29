@@ -92,6 +92,7 @@ export function sanitizeCoachResponse(
       ...built,
       way: rec.way || built.way,
       limitation: rec.limitation || built.limitation,
+      correctProcess: rec.correctProcess?.length ? rec.correctProcess : built.correctProcess,
       weightKg: rec.weightKg || built.weightKg,
       expectedDuration: rec.expectedDuration || built.expectedDuration,
       visibleImpactAfter: rec.visibleImpactAfter || built.visibleImpactAfter,

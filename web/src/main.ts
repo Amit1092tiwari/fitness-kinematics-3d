@@ -281,11 +281,22 @@ function renderCoachResponse(res: CoachResponse) {
       }),
     )
 
+    const processTitle = coachRow('Correct Process', '')
+    const processList = document.createElement('ol')
+    processList.className = 'coach-ways'
+    for (const stepText of rec.correctProcess) {
+      const li = document.createElement('li')
+      li.textContent = stepText
+      processList.append(li)
+    }
+
     box.append(
       badge,
       wayEl,
       link,
       coachRow('Sets & Weight', `${rec.sets} sets × ${rec.reps} @ ${rec.weightKg} · Rest ${rec.restSeconds}s`),
+      processTitle,
+      processList,
       coachRow('Expected Duration', rec.expectedDuration),
       coachRow('Visible Impact', rec.visibleImpactAfter),
       coachRow('Limitation', rec.limitation),
