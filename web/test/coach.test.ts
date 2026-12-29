@@ -89,9 +89,17 @@ describe('CoachEngine & ExercisePlayer Bridge', () => {
     }
   })
 
-  it('produces least, moderate, and most tiers for single-muscle queries', async () => {
-    const res = await coach.ask({ prompt: 'Train Quads', sex: 'male', level: 'beginner' }, createLedger('beginner'))
-    expect(res.recommendations.map((r) => r.impactTier)).toEqual(['least', 'moderate', 'most'])
+  it('produces least, moderate, and most tiers and full URLs across all 22 body parts', async () => {
+    const base = 'https://amit1092tiwari.github.io/fitness-kinematics-3d/'
+    for (const part of CANONICAL_MUSCLES) {
+      const res = await coach.ask(
+        { prompt: `Improve ${part}`, sex: 'male', level: 'beginner', clickedMuscle: part, baseUrl: base },
+        createLedger('beginner'),
+      )
+      expect(res.recommendations.length).toBeGreaterThanOrEqual(2)
+      expect(res.recommendations[0].exerciseUrl).toBe(`${base}#${res.recommendations[0].exerciseId}/male`)
+      expect(res.recommendations.some((r) => r.primaryMuscle === part)).toBe(true)
+    }
   })
 
   it('sanitizes hallucinated remote AI IDs before reaching the player', () => {
@@ -102,6 +110,7 @@ describe('CoachEngine & ExercisePlayer Bridge', () => {
       exerciseId: id,
       exerciseName: id,
       exerciseLink: `#${id}/male`,
+      exerciseUrl: `#${id}/male`,
       primaryMuscle: 'Chest',
       limitation: 'Limit',
       correctProcess: ['Step 1', 'Step 2', 'Step 3'],

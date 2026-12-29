@@ -81,6 +81,7 @@ export function computeExtraMuscleUpdates(
   focusMuscles: readonly string[],
   sex: Sex,
   level: TrainingLevel = 'intermediate',
+  baseUrl?: string,
 ): {
   ledger: MuscleLedgerEntry[]
   deltas: MuscleLedgerDelta[]
@@ -140,6 +141,7 @@ export function computeExtraMuscleUpdates(
         rationale: `Low systemic fatigue isolation targeting ${entry.muscle} (share 1.0) for extra volume without overtaxing recovery.`,
         sex,
         level,
+        baseUrl,
       }),
     )
   }

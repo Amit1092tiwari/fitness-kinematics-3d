@@ -16,6 +16,7 @@ export {
   describeLimitation,
   describePainPrecaution,
   estimateWeightKg,
+  resolveExerciseUrl,
   sortLeastToMostImpactful,
   wayTitle,
 } from './prescription'
