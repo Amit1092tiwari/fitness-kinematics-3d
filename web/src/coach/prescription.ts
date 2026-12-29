@@ -32,8 +32,15 @@ export function classifyEquipmentImpact(eq: EquipmentKind, ex?: CatalogExercise)
   return 'most'
 }
 
-export function wayTitle(tier: ImpactTier, eq: EquipmentKind, primaryMuscle: string, isMobility = false): string {
+export function wayTitle(
+  tier: ImpactTier,
+  eq: EquipmentKind,
+  primaryMuscle: string,
+  isMobility = false,
+  isCardio = false,
+): string {
   const eqLabel = eq === 'bodyweight' ? 'Bodyweight' : eq[0].toUpperCase() + eq.slice(1)
+  if (isCardio) return `Cardio Conditioning (${eqLabel}) — systemic calorie burn & stamina`
   if (isMobility) return `Mobility & Control (${eqLabel}) — ${primaryMuscle} range & stability`
   if (tier === 'least') return `Least impactful (${eqLabel}) — ${primaryMuscle} entry & form control`
   if (tier === 'moderate') return `Moderate impact (${eqLabel}) — stabilized ${primaryMuscle} tension`
@@ -49,14 +56,21 @@ export function estimateWeightKg(
   isMobility = false,
   ex?: CatalogExercise,
 ): string {
-  if (isMobility || eq === 'bodyweight' || eq === 'suspension' || eq === 'band') {
-    return isMobility ? '0 kg (mobility / isometric hold)' : '0 kg (bodyweight / light band tension)'
-  }
-
+  if (ex?.set === 'r_cardio') return '0 kg (cardio pace / incline / resistance)'
   const sexScale = sex === 'female' ? 0.65 : 1.0
   const lvl = LEVEL_SCALE[level]
   const factor = sexScale * lvl * (tier === 'least' ? 0.75 : tier === 'most' ? 1.1 : 1.0)
   const round2 = (n: number) => Math.max(2, Math.round(n / 2) * 2)
+
+  if (eq === 'bodyweight' && /\bweighted\b/i.test(ex?.id ?? '')) {
+    const lo = round2(8 * sexScale * lvl)
+    const hi = Math.max(lo + 4, round2(18 * sexScale * lvl))
+    return `+${lo}-${hi} kg added belt / plate`
+  }
+  if (isMobility || eq === 'bodyweight' || eq === 'suspension' || eq === 'band') {
+    return isMobility ? '0 kg (mobility / isometric hold)' : '0 kg (bodyweight / light band tension)'
+  }
+
   const heavyLower = ex ? /\b(squat|deadlift|leg-press|hack-squat|hip-thrust|pendulum-squat|belt-squat)\b/.test(ex.id) : false
 
   if (eq === 'dumbbell') {
@@ -138,7 +152,14 @@ export function describeDurationAndVisibility(
   restSeconds: number,
   level: TrainingLevel,
   isMobility = false,
+  isCardio = false,
 ): { expectedDuration: string; visibleImpactAfter: string } {
+  if (isCardio) {
+    return {
+      expectedDuration: '15-30 min/session (3-5×/wk alongside calorie deficit & resistance work)',
+      visibleImpactAfter: 'Cardiovascular stamina rises in 2-3 weeks; overall waist/fat reduction shows over 4-10 weeks with nutrition consistency.',
+    }
+  }
   if (isMobility) {
     return {
       expectedDuration: '~3-4 min/session across 2-4 weeks (consistent mobility/control work)',
@@ -193,10 +214,13 @@ export function describeCorrectProcess(
   primaryMuscle: string,
   isMobility = false,
 ): string[] {
+  const isCardio = ex.set === 'r_cardio'
   const eqSetup =
-    eq === 'bodyweight' || eq === 'band' || eq === 'suspension'
-      ? `Set stable footing/anchor tension using ${eq} control.`
-      : `Hold ${eq} grips evenly with neutral, stacked wrists.`
+    isCardio
+      ? 'Start at a comfortable conversational warm-up pace before ramping intensity.'
+      : eq === 'bodyweight' || eq === 'band' || eq === 'suspension'
+        ? `Set stable footing/anchor tension using ${eq} control.`
+        : `Hold ${eq} grips evenly with neutral, stacked wrists.`
   let patternCue = SET_SETUP_CUES[ex.set] ?? 'Set neutral posture and engage core stability before starting the rep.'
   if (/\b(tibialis|calf|soleus)\b/i.test(ex.id)) {
     patternCue = 'Stabilize torso and knees cleanly so ankle plantar/dorsiflexion travels through full range.'
@@ -204,12 +228,16 @@ export function describeCorrectProcess(
     patternCue = 'Set shoulder girdle down cleanly and brace ribs over pelvis before initiating controlled trunk motion.'
   }
   const step1 = `Setup: ${patternCue} ${eqSetup}`
-  const step2 = isMobility
-    ? `Controlled Entry: Ease smoothly into the stretch/isometric angle over 2 seconds without forcing the joint.`
-    : `Controlled Phase: Lower or initiate smoothly over 2-3 seconds while feeling tension build across ${primaryMuscle}.`
-  const step3 = isMobility
-    ? `Hold & Breathe: Maintain relaxed diaphragmatic breathing through the end range without bouncing or jerking.`
-    : `Drive & Peak: Execute the working phase smoothly (1-2s) to full pain-free range without momentum or torso swing.`
+  const step2 = isCardio
+    ? 'Warm-Up & Cadence: Build into steady rhythmic pace over 3-5 minutes with soft knee/ankle landing.'
+    : isMobility
+      ? 'Controlled Entry: Ease smoothly into the stretch/isometric angle over 2 seconds without forcing the joint.'
+      : `Controlled Phase: Lower or initiate smoothly over 2-3 seconds while feeling tension build across ${primaryMuscle}.`
+  const step3 = isCardio
+    ? 'Working Zone: Hold sustainable Zone 2–3 effort or structured intervals for 15-30 minutes while keeping breathing steady.'
+    : isMobility
+      ? 'Hold & Breathe: Maintain relaxed diaphragmatic breathing through the end range without bouncing or jerking.'
+      : 'Drive & Peak: Execute the working phase smoothly (1-2s) to full pain-free range without momentum or torso swing.'
   const cues = ex.mistakes
     .filter((m) => m.id !== 'tempo')
     .slice(0, 2)
@@ -247,21 +275,24 @@ export function buildStructuredRecommendation(args: {
 }): CoachRecommendation {
   const { ex, eq, tier, primaryMuscle, sets, reps, restSeconds, rationale, sex, level, preferMistakeId, baseUrl } = args
   const isMob = Boolean(args.isMobility ?? ex.isMobility ?? ex.set === 'q_mobility')
+  const isCardio = ex.set === 'r_cardio'
   const mistake = (preferMistakeId ? ex.mistakes.find((m) => m.id === preferMistakeId) : undefined) ?? ex.mistakes[0]
-  const timing = describeDurationAndVisibility(tier, sets, restSeconds, level, isMob)
+  const timing = describeDurationAndVisibility(tier, sets, restSeconds, level, isMob, isCardio)
   const exerciseLink = `#${ex.id}/${sex}`
   return {
     impactRank: TIER_ORDER[tier],
     impactTier: tier,
-    way: wayTitle(tier, eq, primaryMuscle, isMob),
+    way: wayTitle(tier, eq, primaryMuscle, isMob, isCardio),
     exerciseId: ex.id,
     exerciseName: ex.name,
     exerciseLink,
     exerciseUrl: resolveExerciseUrl(exerciseLink, baseUrl),
     primaryMuscle,
-    limitation: isMob
-      ? 'Mobility/isometric hold improves range and posture rather than maximal mechanical-tension hypertrophy.'
-      : describeLimitation(eq, tier),
+    limitation: isCardio
+      ? 'Drives whole-body calorie burn and stamina rather than spot fat reduction; pair with nutrition & direct core strength.'
+      : isMob
+        ? 'Mobility/isometric hold improves range and posture rather than maximal mechanical-tension hypertrophy.'
+        : describeLimitation(eq, tier),
     correctProcess: describeCorrectProcess(ex, eq, primaryMuscle, isMob),
     sets,
     reps,

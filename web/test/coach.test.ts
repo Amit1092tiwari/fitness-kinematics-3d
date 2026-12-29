@@ -7,6 +7,7 @@ import {
   CoachEngine,
   computeExtraMuscleUpdates,
   createLedger,
+  estimateWeightKg,
   logCompletedSets,
   sanitizeCoachResponse,
   type CatalogExercise,
@@ -206,6 +207,31 @@ describe('CoachEngine & ExercisePlayer Bridge', () => {
     )
     expect(chestPain.recommendations.length).toBeGreaterThan(0)
     expect(chestPain.recommendations.some((r) => index.byId(r.exerciseId)!.muscles.some((m) => m.name === 'Chest'))).toBe(true)
+
+    const kneePain = await coach.ask(
+      { prompt: 'My knees hurt, recommend exercises', sex: 'female' },
+      createLedger(),
+    )
+    expect(kneePain.recommendations.length).toBeGreaterThan(0)
+    expect(kneePain.recommendations.every((r) => index.byId(r.exerciseId)!.set !== 'a_squat')).toBe(true)
+  })
+
+  it('handles anatomical aliases, weighted bodyweight loads, and stomach-fat cardio + core pairing', async () => {
+    expect(index.resolveMuscles('groin tight')).toEqual(['Adductors'])
+    expect(index.resolveMuscles('rotator cuff')).toEqual(['Rear Delts'])
+    expect(index.resolveMuscles('brachialis')).toEqual(['Biceps', 'Forearms'])
+
+    const weightedPull = index.byId('weighted-pull-ups')!
+    expect(estimateWeightKg('bodyweight', 'Lats', 'intermediate', 'male', 'moderate', false, weightedPull)).toContain('added belt')
+
+    const fatLoss = await coach.ask(
+      { prompt: 'Burn stomach fat and tighten core. Recommend cardio and machine abs.', sex: 'male' },
+      createLedger(),
+    )
+    expect(fatLoss.recommendations.length).toBe(3)
+    expect(fatLoss.recommendations.some((r) => index.byId(r.exerciseId)!.set === 'r_cardio')).toBe(true)
+    expect(fatLoss.recommendations.some((r) => r.exerciseId === 'machine-crunch')).toBe(true)
+    expect(fatLoss.summary.toLowerCase()).toContain('spot fat')
   })
 
   it('drives ExercisePlayer load, select, compare, and speed via applyCoachCommand', async () => {
