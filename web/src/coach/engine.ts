@@ -47,6 +47,7 @@ function doseForGoal(
   goal: TrainingGoal,
   tier: ImpactTier,
   isMob: boolean,
+  eq: EquipmentKind,
   muscleCount: number,
   isShort: boolean,
   baseSets: number,
@@ -56,11 +57,12 @@ function doseForGoal(
     return { sets: 2, reps: '30-45s hold / 8 slow', restSeconds: 45 }
   }
   if (goal === 'strength') {
+    const isUnweighted = eq === 'bodyweight' || eq === 'band' || eq === 'suspension'
     const sets = tier === 'most' ? Math.max(3, baseSets) : Math.max(2, baseSets - 1)
     return {
       sets,
-      reps: muscleCount >= 3 || tier === 'most' ? '4-6' : '6-8',
-      restSeconds: isShort ? 90 : tier === 'most' ? 150 : 120,
+      reps: isUnweighted ? '6-10' : muscleCount >= 3 || tier === 'most' ? '4-6' : '6-8',
+      restSeconds: isShort ? 90 : isUnweighted ? 90 : tier === 'most' ? 150 : 120,
     }
   }
   if (goal === 'conditioning') {
@@ -241,6 +243,21 @@ export function sanitizeCoachResponse(
   }
 }
 
+function exerciseStem(id: string): string {
+  return id
+    .replace(/\b(single-arm|single-leg|one-arm|seated|standing|bar|rope|neutral-grip|overhand|underhand|close-grip|wide-grip|45-degree|horizontal)\b-?/g, '')
+    .replace(/--+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
+function promptKeywords(prompt: string): string[] {
+  const kw: string[] = []
+  if (/\b(upper\s*chest|incline)\b/i.test(prompt)) kw.push('incline')
+  if (/\b(lower\s*chest|decline)\b/i.test(prompt)) kw.push('decline', 'dip')
+  if (/\boverhead\b/i.test(prompt)) kw.push('overhead', 'military')
+  return kw
+}
+
 /** Hybrid deterministic S&C + catalog-grounded Agentic Coach engine. */
 export class CoachEngine {
   constructor(
@@ -273,17 +290,25 @@ export class CoachEngine {
     pickedIds: Set<string>,
     goal: TrainingGoal,
     isShort: boolean,
+    preferKeywords: string[] = [],
   ) {
     const excludeMobility = goal !== 'mobility'
+    const equip =
+      goal === 'mobility'
+        ? undefined
+        : goal === 'strength' && tier === 'least'
+          ? (['machine', 'cable', 'smith', 'dumbbell'] as EquipmentKind[])
+          : TIER_EQUIPMENT[tier]
     const candidates = this.index.findExercises({
       muscle,
       minShare: 1,
       excludeMobility,
       onlyMobility: goal === 'mobility',
-      equipment: goal === 'mobility' ? undefined : TIER_EQUIPMENT[tier],
+      equipment: equip,
       preferCompound: isShort || tier === 'most',
       preferStrength: goal === 'strength',
       preferIsolation: tier === 'least' && goal !== 'strength',
+      preferKeywords,
       limit: 12,
     })
     return candidates.find((c) => !pickedIds.has(c.id))
@@ -294,6 +319,7 @@ export class CoachEngine {
     const goal = detectGoal(query)
     const cfg = WEEKLY_TARGETS[level]
     const prompt = query.prompt.trim()
+    const kw = promptKeywords(prompt)
     const isShort = /\b(20|25|30)\s*min|quick|short|time\b/i.test(prompt)
     const wantsExtra = /\b(extra|update|lagging|behind|more\s*volume|grow\s*more|add\s*sets?)\b/i.test(prompt)
     const wantsJointSafe = /\b(hurt|pain|ache|injur|pinch|joint|spine|lower\s*back\s*pain|machine\s*alt)/i.test(prompt)
@@ -302,47 +328,69 @@ export class CoachEngine {
         prompt,
       )
 
+    const groups = query.clickedMuscle ? [[query.clickedMuscle]] : this.index.resolveMuscleGroups(prompt)
     let targets = query.clickedMuscle ? [query.clickedMuscle] : this.index.resolveMuscles(prompt)
     if (wantsJointSafe) {
       const pain = inferPainExclusions(prompt)
       const cleaned = targets.filter((m) => !pain.omitTargetMuscles.includes(m))
       const focus = cleaned[0] ?? pain.fallbackTarget ?? 'Quads'
-      const machines = this.index.findExercises({
-        muscle: focus,
-        minShare: 1,
-        excludeMobility: true,
-        equipment: ['machine', 'cable', 'smith'],
-        excludeMuscles: pain.excludeMuscles,
-        excludeSets: pain.excludeSets,
-        limit: 6,
-      })
-      const fallbackMachines = machines.length
-        ? machines
-        : this.index.findExercises({
-            muscle: focus,
-            minShare: 0.7,
-            excludeMobility: true,
-            equipment: ['machine', 'cable', 'smith', 'band'],
-            excludeMuscles: pain.excludeMuscles,
-            limit: 6,
-          })
-      const picked = fallbackMachines.slice(0, 3)
-      const rawRecs = picked.map((m) => {
+      const candidatePools = [focus, ...(focus === 'Upper Back' ? ['Lats', 'Rear Delts'] : [])]
+      const picked: CatalogExercise[] = []
+      const usedIds = new Set<string>()
+      const usedStems = new Set<string>()
+      for (const m of candidatePools) {
+        const pool = this.index.findExercises({
+          muscle: m,
+          minShare: 1,
+          excludeMobility: true,
+          equipment: ['machine', 'cable', 'smith'],
+          excludeMuscles: pain.excludeMuscles,
+          excludeSets: pain.excludeSets,
+          limit: 12,
+        })
+        for (const item of pool) {
+          const stem = exerciseStem(item.id)
+          if (usedIds.has(item.id) || usedStems.has(stem)) continue
+          usedIds.add(item.id)
+          usedStems.add(stem)
+          picked.push(item)
+          break
+        }
+      }
+      if (picked.length < 3) {
+        const extraPool = this.index.findExercises({
+          muscle: focus,
+          minShare: 0.7,
+          excludeMobility: true,
+          equipment: ['machine', 'cable', 'smith', 'band'],
+          excludeMuscles: pain.excludeMuscles,
+          excludeSets: pain.excludeSets,
+          limit: 12,
+        })
+        for (const item of extraPool) {
+          if (picked.length >= 3) break
+          if (usedIds.has(item.id)) continue
+          usedIds.add(item.id)
+          picked.push(item)
+        }
+      }
+      const rawRecs = picked.slice(0, 3).map((m) => {
         const eq = this.index.inferEquipment(m)
         const actualTier = classifyEquipmentImpact(eq, m)
-        const dose = doseForGoal(goal, actualTier, this.index.isMobility(m), m.muscles.length, isShort, 3, cfg)
+        const primaryM = m.muscles.find((x) => candidatePools.includes(x.name))?.name ?? focus
+        const dose = doseForGoal(goal, actualTier, this.index.isMobility(m), eq, m.muscles.length, isShort, 3, cfg)
         return buildStructuredRecommendation({
           ex: m,
           eq,
           tier: actualTier,
-          primaryMuscle: focus,
+          primaryMuscle: primaryM,
           sets: dose.sets,
           reps: dose.reps,
           restSeconds: dose.restSeconds,
-          rationale: `Guided ${eq} option for ${focus} (${pain.painSummary}).`,
+          rationale: `Guided ${eq} option for ${primaryM} (${pain.painSummary}).`,
           sex: query.sex,
           level,
-          preferMistakeId: pickBestMistake(m, focus),
+          preferMistakeId: pickBestMistake(m, primaryM),
           baseUrl: query.baseUrl,
           isMobility: this.index.isMobility(m),
         })
@@ -466,9 +514,9 @@ export class CoachEngine {
       const muscle = targets[0]
       for (const wantedTier of ['least', 'moderate', 'most'] as const) {
         const pick =
-          this.pickForTier(muscle, wantedTier, pickedIds, goal, isShort) ??
+          this.pickForTier(muscle, wantedTier, pickedIds, goal, isShort, kw) ??
           this.index
-            .findExercises({ muscle, minShare: 1, excludeMobility: goal !== 'mobility', limit: 12 })
+            .findExercises({ muscle, minShare: 1, excludeMobility: goal !== 'mobility', preferKeywords: kw, limit: 12 })
             .find((c) => !pickedIds.has(c.id)) ??
           this.index
             .findExercises({ muscle, minShare: 1, limit: 12 })
@@ -481,7 +529,7 @@ export class CoachEngine {
         const eq = this.index.inferEquipment(pick)
         const mob = this.index.isMobility(pick)
         const actualTier = mob ? 'least' : classifyEquipmentImpact(eq, pick)
-        const dose = doseForGoal(goal, actualTier, mob, pick.muscles.length, isShort, perExerciseSets, cfg)
+        const dose = doseForGoal(goal, actualTier, mob, eq, pick.muscles.length, isShort, perExerciseSets, cfg)
         const share = pick.muscles.find((m) => m.name === muscle)?.share ?? 1
         rawRecs.push(
           buildStructuredRecommendation({
@@ -502,13 +550,23 @@ export class CoachEngine {
         )
       }
     } else {
-      const tierSlots: ImpactTier[] = isShort ? ['least', 'moderate', 'most'] : ['moderate', 'least', 'most']
-      for (const [i, muscle] of targets.slice(0, 3).entries()) {
+      const multiSlots: string[] = []
+      const srcGroups = groups.length >= 2 ? groups : targets.map((m) => [m])
+      for (let round = 0; multiSlots.length < 3 && round < 3; round++) {
+        for (const g of srcGroups) {
+          if (multiSlots.length >= 3) break
+          const m = g[round % g.length]
+          if (m && (!multiSlots.includes(m) || srcGroups.length === 2)) multiSlots.push(m)
+        }
+      }
+      const chosenMuscles = multiSlots.length ? multiSlots : targets.slice(0, 3)
+      const tierSlots: ImpactTier[] = ['least', 'moderate', 'most']
+      for (const [i, muscle] of chosenMuscles.entries()) {
         const wantedTier = tierSlots[i % tierSlots.length]
         const pick =
-          this.pickForTier(muscle, wantedTier, pickedIds, goal, isShort) ??
+          this.pickForTier(muscle, wantedTier, pickedIds, goal, isShort, kw) ??
           this.index
-            .findExercises({ muscle, minShare: 1, excludeMobility: goal !== 'mobility', limit: 12 })
+            .findExercises({ muscle, minShare: 1, excludeMobility: goal !== 'mobility', preferKeywords: kw, limit: 12 })
             .find((c) => !pickedIds.has(c.id)) ??
           this.index
             .findExercises({ muscle, minShare: 1, limit: 12 })
@@ -521,7 +579,7 @@ export class CoachEngine {
         const eq = this.index.inferEquipment(pick)
         const mob = this.index.isMobility(pick)
         const actualTier = mob ? 'least' : classifyEquipmentImpact(eq, pick)
-        const dose = doseForGoal(goal, actualTier, mob, pick.muscles.length, isShort, perExerciseSets, cfg)
+        const dose = doseForGoal(goal, actualTier, mob, eq, pick.muscles.length, isShort, perExerciseSets, cfg)
         rawRecs.push(
           buildStructuredRecommendation({
             ex: pick,
@@ -540,6 +598,7 @@ export class CoachEngine {
           }),
         )
       }
+      targets = [...new Set(chosenMuscles)]
     }
 
     const recs = sortLeastToMostImpactful(rawRecs)

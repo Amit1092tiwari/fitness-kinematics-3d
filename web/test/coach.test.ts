@@ -7,6 +7,7 @@ import {
   CoachEngine,
   computeExtraMuscleUpdates,
   createLedger,
+  describeCorrectProcess,
   estimateWeightKg,
   logCompletedSets,
   sanitizeCoachResponse,
@@ -232,6 +233,54 @@ describe('CoachEngine & ExercisePlayer Bridge', () => {
     expect(fatLoss.recommendations.some((r) => index.byId(r.exerciseId)!.set === 'r_cardio')).toBe(true)
     expect(fatLoss.recommendations.some((r) => r.exerciseId === 'machine-crunch')).toBe(true)
     expect(fatLoss.summary.toLowerCase()).toContain('spot fat')
+  })
+
+  it('prefers gym staples, preserves Core in back+core, scales unilateral/cable loads, and diversifies pain swaps', async () => {
+    const quads = await coach.ask(
+      { prompt: 'Improve Quads', sex: 'male', level: 'intermediate', clickedMuscle: 'Quads' },
+      createLedger(),
+    )
+    expect(quads.recommendations.some((r) => r.exerciseId === 'sissy-squat')).toBe(false)
+    expect(quads.recommendations.some((r) => /squat|leg-press/.test(r.exerciseId))).toBe(true)
+
+    const backAndCore = await coach.ask(
+      { prompt: 'I only have 25 minutes for back and core. Give me exercises and sets.', sex: 'male' },
+      createLedger(),
+    )
+    expect(backAndCore.recommendations.length).toBe(3)
+    expect(backAndCore.recommendations.some((r) => r.primaryMuscle === 'Core' || r.primaryMuscle === 'Obliques')).toBe(true)
+
+    const upperChest = await coach.ask(
+      { prompt: 'Build upper chest and side shoulders 3 days a week', sex: 'male' },
+      createLedger(),
+    )
+    expect(upperChest.recommendations.length).toBe(3)
+    expect(upperChest.recommendations.some((r) => r.exerciseId.includes('incline'))).toBe(true)
+
+    const chestStrength = await coach.ask(
+      { prompt: 'Improve Chest strength', sex: 'male', goal: 'strength', clickedMuscle: 'Chest' },
+      createLedger(),
+    )
+    expect(chestStrength.recommendations.some((r) => r.exerciseId === 'archer-push-up')).toBe(false)
+
+    const plateRaise = index.byId('plate-front-raise')!
+    expect(estimateWeightKg(index.inferEquipment(plateRaise), 'Front Delts', 'intermediate', 'male', 'moderate', false, plateRaise)).toContain('weight plate')
+
+    const singleLeg = index.byId('machine-45-degree-single-leg-press')!
+    const uniText = estimateWeightKg('machine', 'Quads', 'intermediate', 'male', 'most', false, singleLeg)
+    expect(uniText).not.toContain('62-96')
+
+    const extRot = index.byId('cable-external-rotation')!
+    const proc = describeCorrectProcess(extRot, 'cable', 'Rear Delts')
+    expect(proc[0].toLowerCase()).toContain('elbow flexion')
+    expect(proc[0].toLowerCase()).not.toContain('trunk motion')
+
+    const shoulderPain = await coach.ask(
+      { prompt: 'Shoulder hurts when overhead pressing, what can I train?', sex: 'male' },
+      createLedger(),
+    )
+    const uniqueSets = new Set(shoulderPain.recommendations.map((r) => r.exerciseId.split('-').pop()))
+    expect(uniqueSets.size).toBeGreaterThanOrEqual(2)
   })
 
   it('drives ExercisePlayer load, select, compare, and speed via applyCoachCommand', async () => {
