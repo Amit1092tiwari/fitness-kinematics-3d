@@ -71,7 +71,14 @@ A `tempo` mistake that has a path but no timing is the good form at double speed
 
 ## Rigs
 
-`<rig>.json` has the same `layout`, and the names of the `joints`.
+`<rig>.json` has the same `layout`, the names of the `joints`, plus schema metadata:
+
+| Field | Type | Content |
+| --- | --- | --- |
+| `version` | integer | rig metadata version (`1`) |
+| `height` | number | figure height in metres (`1.71` female, `1.82` male) |
+| `anchors` | object | joint centres (`shoulderL/R`, `elbowL/R`, `wristL/R`, `gripL/R`) |
+| `gripAxes` | object | `L` and `R` 3×3 hand rest-pose rotation matrices |
 
 | Array | Type | Content |
 | --- | --- | --- |

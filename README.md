@@ -10,8 +10,6 @@
 [![Release](https://img.shields.io/github/actions/workflow/status/Amit1092tiwari/fitness-kinematics-3d/release.yml?branch=main&label=release)](https://github.com/Amit1092tiwari/fitness-kinematics-3d/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1e5a48)](LICENSE)
 
-<img src="docs/images/demo.gif" alt="The web player: showing one muscle, the wrong and the correct form of the bench press, turning the body, changing to the female body, moving through the frames, and opening a squat, a leg press, a lat pulldown and a treadmill run from the list" width="840" />
-
 </div>
 
 Turn the body, slow it down, look at one muscle, or switch between the correct form and two or three common mistakes while it moves. There are no videos: every exercise is a small motion file, about 160 KB, drawn live.

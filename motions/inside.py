@@ -23,7 +23,7 @@ def deep(p, skin, nor):
 def parts(r):
     """The skin of each part, once per body."""
     if hasattr(r, 'inside'): return r.inside
-    from check import outward
+    from rig import outward
     if not hasattr(r, 'out'): outward(r)
     joint = r.weight.argmax(1); r.face = r.out.copy()       # which way the skin faces, in the axes of its joint: hands are stored in their own
     for i, n in enumerate(r.joints):

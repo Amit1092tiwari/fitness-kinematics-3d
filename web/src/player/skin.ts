@@ -61,23 +61,41 @@ function blend(a: ArrayLike<number>, i: number, b: ArrayLike<number>, j: number,
   }
 }
 
-function makeJoint(name: string, rig: string, torso: boolean): Joint {
+function makeJoint(name: string, header: RigHeader, rig: string, torso: boolean): Joint {
   const female = rig.endsWith('-female')
   const open = rig.includes('-palm-')
-  const height = female ? 1.71 : 1.82
-  const s = name.endsWith('L') ? -1 : 1
+  const height = header.height ?? (female ? 1.71 : 1.82)
+  const sideKey: 'L' | 'R' = name.endsWith('L') ? 'L' : 'R'
+  const s = sideKey === 'L' ? -1 : 1
   const at = (x: number, y: number, z: number) => new Vector3(s * x, y, z).multiplyScalar(height)
+  const anchor = (base: string, fallback: Vector3) => {
+    const p = header.anchors?.[base + sideKey]
+    return p ? new Vector3(...p) : fallback
+  }
   const joint: Joint = { name, pivot: null, rest: new Quaternion(), origin: new Vector3() }
-  if (name.startsWith('upper')) joint.pivot = female ? at(0.081, 0.795, -0.039) : at(0.106, 0.782, -0.029)
-  if (name.startsWith('fore')) joint.pivot = female ? at(0.132, 0.646, -0.035) : at(0.162, 0.641, -0.032)
+  if (name.startsWith('upper')) joint.pivot = anchor('shoulder', female ? at(0.081, 0.795, -0.039) : at(0.106, 0.782, -0.029))
+  if (name.startsWith('fore')) joint.pivot = anchor('elbow', female ? at(0.132, 0.646, -0.035) : at(0.162, 0.641, -0.032))
   if (name.startsWith('grip')) {
     // Hands are sculpted in their own axes, so they turn about their own origin.
-    const along = new Vector3(s * (open ? 0.38 : female ? 0.43 : 0.35), -1, open ? 0.12 : 0.1).normalize()
-    const side = new Vector3().crossVectors(along, new Vector3(0, 0, open ? -1 : 1)).normalize()
-    joint.rest.setFromRotationMatrix(new Matrix4().makeBasis(side, along, new Vector3().crossVectors(side, along)))
-    joint.origin
-      .copy(female ? at(0.184, 0.541, 0) : at(0.212, 0.52, -0.004))
-      .add(new Vector3(0, 0.09, open ? 0 : 0.015).applyQuaternion(joint.rest))
+    const axes = header.gripAxes?.[sideKey]
+    if (axes) {
+      const [r0, r1, r2] = axes
+      joint.rest.setFromRotationMatrix(
+        new Matrix4().set(r0[0], r0[1], r0[2], 0, r1[0], r1[1], r1[2], 0, r2[0], r2[1], r2[2], 0, 0, 0, 0, 1),
+      )
+    } else {
+      const along = new Vector3(s * (open ? 0.38 : female ? 0.43 : 0.35), -1, open ? 0.12 : 0.1).normalize()
+      const side = new Vector3().crossVectors(along, new Vector3(0, 0, open ? -1 : 1)).normalize()
+      joint.rest.setFromRotationMatrix(new Matrix4().makeBasis(side, along, new Vector3().crossVectors(side, along)))
+    }
+    const g = header.anchors?.['grip' + sideKey]
+    if (g) {
+      joint.origin.set(...g)
+    } else {
+      joint.origin
+        .copy(female ? at(0.184, 0.541, 0) : at(0.212, 0.52, -0.004))
+        .add(new Vector3(0, 0.09, open ? 0 : 0.015).applyQuaternion(joint.rest))
+    }
     joint.pivot = new Vector3()
   }
   if (torso && (name === 'spine' || name === 'pelvis')) joint.origin.y = 0.6 * height
@@ -128,7 +146,7 @@ export class Skin {
     const h = clip.header
     const names = rig.header.joints
     const n = names.length
-    this.joints = names.map((name) => makeJoint(name, h.rig, names.includes('spine')))
+    this.joints = names.map((name) => makeJoint(name, rig.header, h.rig, names.includes('spine')))
     this.propJoints = (h.propJoints ?? []).map((name) => {
       const index = names.indexOf(name)
       if (index < 0) throw new Error(`Unknown joint "${name}"`)

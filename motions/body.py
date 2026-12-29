@@ -78,7 +78,6 @@ class Body:
             if pose.get('swing', {}).get(k): pole = rot(unit(grip - sh), pose['swing'][k]) @ unit(pole)
             if hasattr(Q, 'bar'): Q = fast.follow(Q.bar, Q.rest, sh, grip, self.grip[k], self.upper, self.fore, pole, 12)
             elif callable(Q):  # a hand that follows the forearm in another way
-                q = self.p['gripR' + k] @ self.p['gripR' + k].T
                 axis = unit(grip - sh)
                 for _ in range(12):
                     q = Q(axis); wrist = grip - q @ self.grip[k]
@@ -96,12 +95,12 @@ class Body:
     def arm_at(self, k, sh, grip, Q, pole):
         """Elbow, bend of the wrist and turn of the forearm for one direction of the elbow, without the rest of the body."""
         q = Q; axis = unit(grip - sh); p = self.p
-        if hasattr(Q, 'bar'): Q = fast.follow(Q.bar, Q.rest, sh, grip, self.grip[k], self.upper, self.fore, pole, 8)
-        for _ in range(8 if callable(Q) else 1):
+        if hasattr(Q, 'bar'): Q = fast.follow(Q.bar, Q.rest, sh, grip, self.grip[k], self.upper, self.fore, pole, 12)
+        for _ in range(12 if callable(Q) else 1):
             q = Q(axis) if callable(Q) else Q; wrist = grip - q @ self.grip[k]; elbow, _s = two_bone(sh, wrist, self.upper, self.fore, pole); axis = unit(wrist - elbow)
         fa = p['wrist' + k] - p['elbow' + k]; a = unit(fa); side = cross(a, Z); local = turn(fa, Z, wrist - elbow, cross(cross(wrist - sh, -pole), wrist - elbow)).T @ q @ side
         local = local - a * (local @ a); side = unit(side); twist = np.degrees(np.arctan2(cross(side, local) @ a, side @ local)); twist = -twist if k == 'L' else twist
-        return elbow, float(np.degrees(np.arccos(np.clip(axis @ unit(q @ self.grip[k]), -1, 1)))), (twist + 60) % 360 - 60
+        return elbow, float(np.degrees(np.arccos(np.clip(axis @ unit(q @ self.grip[k]), -1, 1)))), (twist + 90) % 360 - 90
 
     def com(self, w, load=(), mass=0.):
         """Centre of mass, with extra loads [(share of body mass, point)]."""

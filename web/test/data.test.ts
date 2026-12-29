@@ -26,10 +26,51 @@ interface Exercise {
   id: string
   frames: number
   fps: number
-  muscles: { share: number }[]
+  muscles: { name: string; share: number }[]
   mistakes: { id: string; region: string }[]
 }
 const catalog: Exercise[] = json('catalog.json')
+
+it('gives every exercise unique muscles with primary share 1', () => {
+  const problems: string[] = []
+  for (const e of catalog) {
+    const names = e.muscles.map((m) => m.name)
+    if (!names.length) problems.push(`${e.id}: no muscles`)
+    if (new Set(names).size !== names.length) problems.push(`${e.id}: duplicate muscle`)
+    if (e.muscles.some((m) => !(m.share > 0 && m.share <= 1))) problems.push(`${e.id}: share out of range`)
+    if (Math.max(...e.muscles.map((m) => m.share)) !== 1) problems.push(`${e.id}: missing share 1`)
+  }
+  expect(problems).toEqual([])
+})
+
+it('has no unreferenced equipment files', () => {
+  const used = new Set<string>()
+  for (const e of catalog) {
+    for (const sex of ['male', 'female'] as const) {
+      const h = readClip(bytes(`clips/${e.id}-${sex}.bin`)).header
+      for (const name of [h.prop, h.stationary, ...(h.pieces ?? []).map((p) => p[0]), ...(h.rigid ?? [])]) {
+        if (name) used.add(name)
+      }
+    }
+  }
+  const unused = readdirSync(new URL('equipment/', data)).filter(
+    (f) => /\.(bin|json)$/.test(f) && !used.has(f.replace(/\.(bin|json)$/, '')),
+  )
+  expect(unused).toEqual([])
+})
+
+it('gives every rig versioned anchor and grip metadata', () => {
+  for (const name of readdirSync(new URL('rigs/', data)).filter((f) => f.endsWith('.json'))) {
+    const h = json(`rigs/${name}`) as RigHeader
+    expect(h.version).toBe(1)
+    expect(h.height).toBeGreaterThan(1)
+    expect(Object.keys(h.anchors ?? {}).sort()).toEqual([
+      'elbowL', 'elbowR', 'gripL', 'gripR', 'shoulderL', 'shoulderR', 'wristL', 'wristR',
+    ])
+    expect(h.gripAxes?.L).toHaveLength(3)
+    expect(h.gripAxes?.R).toHaveLength(3)
+  }
+})
 
 it('has one clip per exercise and body, and no others', () => {
   const expected = catalog.flatMap((e) => [`${e.id}-female.bin`, `${e.id}-male.bin`]).sort()

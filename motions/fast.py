@@ -22,7 +22,18 @@ def vec(x, y, z):
 
 @jit
 def unit(v):
-    n = math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); return vec(v[0] / n, v[1] / n, v[2] / n)
+    n = math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2])
+    return vec(0., 0., 0.) if n < 1e-12 else vec(v[0] / n, v[1] / n, v[2] / n)
+
+@jit
+def ortho(a, v):
+    e = dot(v, a)
+    p = vec(v[0] - a[0] * e, v[1] - a[1] * e, v[2] - a[2] * e)
+    if dot(p, p) < 1e-24:
+        alt = vec(1., 0., 0.) if abs(a[0]) < .9 else vec(0., 1., 0.)
+        e = dot(alt, a)
+        p = vec(alt[0] - a[0] * e, alt[1] - a[1] * e, alt[2] - a[2] * e)
+    return unit(p)
 
 @jit
 def cross(a, b): return vec(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
@@ -50,7 +61,7 @@ def rot(axis, deg):
 
 @jit
 def basis(axis, front):
-    a = unit(axis); e = dot(front, a); f = unit(vec(front[0] - a[0] * e, front[1] - a[1] * e, front[2] - a[2] * e)); c = cross(a, f); o = np.empty((3, 3))
+    a = unit(axis); f = ortho(a, front); c = cross(a, f); o = np.empty((3, 3))
     for i in range(3): o[i, 0] = a[i]; o[i, 1] = f[i]; o[i, 2] = c[i]
     return o
 
@@ -59,11 +70,11 @@ def turn(a0, f0, a1, f1): return times(basis(a1, f1), basis(a0, f0).T)
 
 @jit
 def two_bone(a, c, la, lb, pole):
-    d = vec(c[0] - a[0], c[1] - a[1], c[2] - a[2]); n = math.sqrt(dot(d, d)); reach = min(n, (la + lb) * .9995)
+    d = vec(c[0] - a[0], c[1] - a[1], c[2] - a[2]); n = max(1e-12, math.sqrt(dot(d, d))); reach = min(n, (la + lb) * .9995)
     d = vec(d[0] / n, d[1] / n, d[2] / n)
     x = (la * la - lb * lb + reach * reach) / (2 * reach)
-    r = math.sqrt(max(0., la * la - x * x)); e = dot(pole, d)
-    p = unit(vec(pole[0] - d[0] * e, pole[1] - d[1] * e, pole[2] - d[2] * e))
+    r = math.sqrt(max(0., la * la - x * x))
+    p = ortho(d, pole)
     return vec(a[0] + d[0] * x + p[0] * r, a[1] + d[1] * x + p[1] * r, a[2] + d[2] * x + p[2] * r), n - reach
 
 @jit
@@ -78,7 +89,7 @@ def leg(hip, ankle, pole, thigh, shin, rest_thigh, rest_shin):
 @jit
 def around(bar, rest, axis):
     """The turn of a hand that holds a bar and follows this forearm."""
-    e = dot(axis, bar); a = unit(vec(axis[0] - bar[0] * e, axis[1] - bar[1] * e, axis[2] - bar[2] * e)); c = cross(a, bar); o = np.empty((3, 3))
+    a = ortho(bar, axis); c = cross(a, bar); o = np.empty((3, 3))
     for i in range(3):
         for j in range(3): o[i, j] = a[i] * rest[0, j] + bar[i] * rest[1, j] + c[i] * rest[2, j]
     return o
@@ -108,7 +119,7 @@ def arm(sh, grip, Q, pole, upper, fore, hand, ua, fa, left):
         u = unit(vec(wrist[0] - elbow[0], wrist[1] - elbow[1], wrist[2] - elbow[2])); wrist = vec(elbow[0] + u[0] * fore, elbow[1] + u[1] * fore, elbow[2] + u[2] * fore); end = vec(wrist[0] + g[0], wrist[1] + g[1], wrist[2] + g[2])
     hinge = cross(vec(wrist[0] - sh[0], wrist[1] - sh[1], wrist[2] - sh[2]), vec(-pole[0], -pole[1], -pole[2])); a = vec(elbow[0] - sh[0], elbow[1] - sh[1], elbow[2] - sh[2]); b = vec(wrist[0] - elbow[0], wrist[1] - elbow[1], wrist[2] - elbow[2])
     U = turn(ua, front, a, cross(hinge, a)); F0 = turn(fa, front, b, cross(hinge, b)); sign = -1. if left else 1.
-    twist = (sign * turned(fa, F0, Q) + 60) % 360 - 60; F = np.empty((3, 3, 3)); share = (.12, .5, .85)
+    twist = (sign * turned(fa, F0, Q) + 90) % 360 - 90; F = np.empty((3, 3, 3)); share = (.12, .5, .85)
     for i in range(3): F[i] = times(F0, rot(fa, sign * twist * share[i]))
     return elbow, wrist, end, s, U, F, twist
 
