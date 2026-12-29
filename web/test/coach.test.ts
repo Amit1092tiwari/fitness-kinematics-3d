@@ -59,55 +59,69 @@ describe('CoachEngine & ExercisePlayer Bridge', () => {
   const coach = new CoachEngine(index)
 
   it.each([
+    'Recommend Chest exercises with sets, kg weight, and impact duration',
     'Build upper chest and side shoulders 3 days a week, how many sets and when will I see impact?',
     'My biceps and rear delts feel fresh after 4 weeks. Update with extra sets.',
     'Squats hurt my lower back. Recommend machine quad alternatives.',
     'I only have 25 minutes for back and core. Give me exercises and sets.',
-  ])('returns only verified catalog exercises and mistakes for: %s', async (prompt) => {
+  ])('orders ways least-to-most with structured limits, kg weight, and precautions for: %s', async (prompt) => {
     const res = await coach.ask({ prompt, sex: 'female', level: 'intermediate' }, createLedger())
     expect(res.recommendations.length).toBeGreaterThan(0)
-    expect(res.impactWindow.visibleHypertrophy).toContain('weeks')
-    for (const rec of res.recommendations) {
+    expect(res.waysOrdered.length).toBe(res.recommendations.length)
+    const order = { least: 1, moderate: 2, most: 3 }
+    let prevTier = 0
+    for (const [i, rec] of res.recommendations.entries()) {
+      expect(rec.impactRank).toBe(i + 1)
+      expect(order[rec.impactTier]).toBeGreaterThanOrEqual(prevTier)
+      prevTier = order[rec.impactTier]
       const entry = index.byId(rec.exerciseId)
       expect(entry).toBeDefined()
+      expect(rec.exerciseLink).toBe(`#${rec.exerciseId}/female`)
+      expect(rec.limitation.length).toBeGreaterThan(10)
+      expect(rec.weightKg).toContain('kg')
+      expect(rec.expectedDuration).toContain('weeks')
+      expect(rec.visibleImpactAfter).toContain('weeks')
+      expect(rec.painPrecaution.length).toBeGreaterThan(15)
       if (rec.playerCommand.compareMistakeId) {
         expect(entry!.mistakes.some((m) => m.id === rec.playerCommand.compareMistakeId)).toBe(true)
       }
     }
   })
 
+  it('produces least, moderate, and most tiers for single-muscle queries', async () => {
+    const res = await coach.ask({ prompt: 'Train Quads', sex: 'male', level: 'beginner' }, createLedger('beginner'))
+    expect(res.recommendations.map((r) => r.impactTier)).toEqual(['least', 'moderate', 'most'])
+  })
+
   it('sanitizes hallucinated remote AI IDs before reaching the player', () => {
+    const fakeRec = (id: string, sel?: string, mist?: string) => ({
+      impactRank: 1,
+      impactTier: 'most' as const,
+      way: 'Custom',
+      exerciseId: id,
+      exerciseName: id,
+      exerciseLink: `#${id}/male`,
+      primaryMuscle: 'Chest',
+      limitation: 'Limit',
+      sets: 3,
+      reps: '10',
+      weightKg: '30 kg',
+      restSeconds: 90,
+      expectedDuration: '8 min / 6 weeks',
+      visibleImpactAfter: '6-10 weeks',
+      painPrecaution: 'Stop if sharp pain',
+      rationale: 'test',
+      playerCommand: { exerciseId: id, sex: 'male' as const, selectMuscleName: sel, compareMistakeId: mist },
+    })
     const cleaned = sanitizeCoachResponse(
       {
         summary: 'Test',
+        waysOrdered: [],
         impactWindow: { neuralAndForm: '2w', visibleHypertrophy: '8w', note: 'n' },
         muscleLedgerDelta: [],
         recommendations: [
-          {
-            exerciseId: 'nonexistent-magic-lift',
-            exerciseName: 'Fake',
-            primaryMuscle: 'Chest',
-            sets: 3,
-            reps: '10',
-            restSeconds: 90,
-            rationale: 'fake',
-            playerCommand: { exerciseId: 'nonexistent-magic-lift', sex: 'male' },
-          },
-          {
-            exerciseId: 'barbell-bench-press',
-            exerciseName: 'Bench',
-            primaryMuscle: 'Chest',
-            sets: 3,
-            reps: '10',
-            restSeconds: 90,
-            rationale: 'real',
-            playerCommand: {
-              exerciseId: 'barbell-bench-press',
-              sex: 'male',
-              selectMuscleName: 'FakeMuscle',
-              compareMistakeId: 'fake-mistake',
-            },
-          },
+          fakeRec('nonexistent-magic-lift'),
+          fakeRec('barbell-bench-press', 'FakeMuscle', 'fake-mistake'),
         ],
         disclaimer: '',
       },

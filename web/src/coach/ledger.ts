@@ -1,5 +1,10 @@
 import type { Sex } from '../player'
 import { CANONICAL_MUSCLES, type CatalogIndex } from './catalog'
+import {
+  buildStructuredRecommendation,
+  classifyEquipmentImpact,
+  sortLeastToMostImpactful,
+} from './prescription'
 import type {
   CatalogExercise,
   CoachRecommendation,
@@ -122,24 +127,21 @@ export function computeExtraMuscleUpdates(
       updatedWeeklySets: entry.weeklyTarget + bonus,
       reason: `Added +${bonus} extra isolation sets for ${entry.muscle} via ${pick.name}`,
     })
-    const mistake = pick.mistakes[0]
-    recommendations.push({
-      exerciseId: pick.id,
-      exerciseName: pick.name,
-      primaryMuscle: entry.muscle,
-      sets: bonus + 1,
-      reps: '12-15',
-      restSeconds: 75,
-      rationale: `Low systemic fatigue isolation targeting ${entry.muscle} (share 1.0) for extra volume without overtaxing recovery.`,
-      playerCommand: {
-        exerciseId: pick.id,
+    const eq = index.inferEquipment(pick)
+    recommendations.push(
+      buildStructuredRecommendation({
+        ex: pick,
+        eq,
+        tier: classifyEquipmentImpact(eq),
+        primaryMuscle: entry.muscle,
+        sets: bonus + 1,
+        reps: '12-15',
+        restSeconds: 75,
+        rationale: `Low systemic fatigue isolation targeting ${entry.muscle} (share 1.0) for extra volume without overtaxing recovery.`,
         sex,
-        selectMuscleName: entry.muscle,
-        compareMistakeId: mistake?.id,
-        showWrong: true,
-        speed: mistake ? 0.5 : 1,
-      },
-    })
+        level,
+      }),
+    )
   }
 
   const nextLedger = ledger.map((entry) => {
@@ -155,5 +157,10 @@ export function computeExtraMuscleUpdates(
     }
   })
 
-  return { ledger: nextLedger, deltas, recommendations, deloadTriggered }
+  return {
+    ledger: nextLedger,
+    deltas,
+    recommendations: sortLeastToMostImpactful(recommendations),
+    deloadTriggered,
+  }
 }

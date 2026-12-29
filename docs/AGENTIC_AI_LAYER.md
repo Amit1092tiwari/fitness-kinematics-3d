@@ -85,29 +85,46 @@ After logged sessions or weekly check-ins, the **Muscle Adaptation Ledger** upda
 
 ### Structured Output Contract (Agent → Web UI)
 
+Every response begins with an ordered `waysOrdered` ladder (`least` → `moderate` → `most` impactful), and each recommendation carries its limitation, 3D exercise deep link (`#id/sex`), sets, kg weight guidance, expected duration, visible-impact window, and pain precaution:
+
 ```json
 {
-  "summary": "3-day balanced upper/lower focus with +2 extra Lateral Raise sets for Side Delts.",
+  "summary": "Ways ordered least to most impactful for Side Delts.",
+  "waysOrdered": [
+    "1. [LEAST] Band Lateral Raise (3×12-20 @ 0 kg (bodyweight / light band tension))",
+    "2. [MODERATE] Dumbbell Lateral Raise (4×10-15 @ 2 × 4-6 kg (each hand))"
+  ],
   "impactWindow": {
-    "neuralAndForm": "1-3 weeks",
-    "visibleHypertrophy": "6-10 weeks (assuming progressive overload, adequate protein, and sleep)"
+    "neuralAndForm": "2-4 weeks (neural efficiency & bar/load control)",
+    "visibleHypertrophy": "6-10 weeks for visible hypertrophy (with progressive overload, adequate protein, and sleep)"
   },
   "muscleLedgerDelta": [
-    { "muscle": "Side Delts", "previousWeeklySets": 6, "updatedWeeklySets": 8, "reason": "Extra isolation volume added (+2 sets); low recovery cost" },
-    { "muscle": "Chest", "previousWeeklySets": 10, "updatedWeeklySets": 10, "reason": "On target via bench & incline press" }
+    { "muscle": "Side Delts", "previousWeeklySets": 6, "updatedWeeklySets": 8, "reason": "Extra isolation volume added (+2 sets)" }
   ],
   "recommendations": [
     {
+      "impactRank": 2,
+      "impactTier": "moderate",
+      "way": "Moderate impact (Dumbbell) — stabilized Side Delts tension",
       "exerciseId": "dumbbell-lateral-raise",
+      "exerciseName": "Dumbbell Lateral Raise",
+      "exerciseLink": "#dumbbell-lateral-raise/male",
+      "primaryMuscle": "Side Delts",
+      "limitation": "Requires free-weight stabilization and balanced left-right control across the full range of motion.",
       "sets": 4,
-      "reps": "12-15",
+      "reps": "10-15",
+      "weightKg": "2 × 4-8 kg (each hand)",
       "restSeconds": 75,
+      "expectedDuration": "~8 min/session across 6-10 weeks (consistent progression)",
+      "visibleImpactAfter": "Noticeable strength/fullness in 3-5 weeks; visible 6-10 weeks with steady overload & protein.",
+      "painPrecaution": "Stop if sharp/radiating lumbar pain occurs; reduce load 20-30%... Not medical advice—stop immediately and consult a clinician if sharp or persistent pain continues.",
       "playerCommand": {
-        "action": "load",
-        "id": "dumbbell-lateral-raise",
+        "exerciseId": "dumbbell-lateral-raise",
         "sex": "male",
         "selectMuscleName": "Side Delts",
-        "compareMistakeId": "high"
+        "compareMistakeId": "high",
+        "showWrong": false,
+        "speed": 1
       }
     }
   ]
