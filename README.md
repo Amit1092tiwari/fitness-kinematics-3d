@@ -111,6 +111,22 @@ flowchart LR
    - [`ci.yml`](.github/workflows/ci.yml) runs `npm run check` (`eslint`, `vitest` playback verification across all 1,360 clips, `tsc --noEmit`, `vite build web`), Python syntax checks, and `motions/files.py`.
    - [`release.yml`](.github/workflows/release.yml) computes SemVer tags via [`tools/release/version.mjs`](tools/release/version.mjs) on merges to `main`, creates GitHub Releases, and deploys `web/dist` to GitHub Pages.
 
+## Documentation
+
+| Layer | Document | Purpose |
+|---|---|---|
+| Product & Governance | [`docs/PRODUCT_REQUIREMENTS.md`](docs/PRODUCT_REQUIREMENTS.md) | Scope, personas, functional/non-functional criteria, roadmap |
+| System Architecture | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | End-to-end design, data flow, coordinate conventions, ADRs |
+| Biomechanics & Catalog | [`docs/BIOMECHANICS_AND_CATALOG.md`](docs/BIOMECHANICS_AND_CATALOG.md) | Set taxonomy, 22 muscle regions, mistakes, collision rules |
+| Data Format Contract | [`docs/FORMAT.md`](docs/FORMAT.md) | `catalog.json`, `TTF1` binary layout, `<rig>.json` schema |
+| Web Player SDK | [`docs/WEB_PLAYER_API.md`](docs/WEB_PLAYER_API.md) | `ExercisePlayer`, `Library`, `Skin`, `paint`, `sheet.html` API |
+| Motion Pipeline | [`motions/README.md`](motions/README.md) | Python solver, validation, and build CLI commands |
+| Equipment & Versioning | [`tools/README.md`](tools/README.md) | `gym3d` exporter and SemVer release bump tooling |
+| Testing & QA | [`docs/TESTING.md`](docs/TESTING.md) | Automated checks, 1,360-clip suite, browser verification |
+| CI/CD & Hosting | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Workflows, releases, GitHub Pages, CDN headers |
+| Security & Provenance | [`SECURITY.md`](SECURITY.md) / [`PROVENANCE.md`](PROVENANCE.md) | Threat posture, vulnerability reporting, asset origins |
+| Release History | [`CHANGELOG.md`](CHANGELOG.md) | Version history and notable updates |
+
 ## How it works
 
 ```
