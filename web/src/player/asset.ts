@@ -18,6 +18,7 @@ export interface Header {
 }
 
 export interface ClipHeader extends Header {
+  version?: number
   rig: string
   rigHash: string
   fps: number
@@ -43,6 +44,10 @@ export interface ClipHeader extends Header {
 }
 
 export interface RigHeader extends Header {
+  version?: number
+  height?: number
+  anchors?: Record<string, Vec3>
+  gripAxes?: Record<'L' | 'R', [Vec3, Vec3, Vec3]>
   joints: string[]
 }
 
@@ -126,10 +131,16 @@ async function get(url: string, signal?: AbortSignal) {
 
 /** Fetches clips, and keeps the rigs and equipment that many clips share. */
 export class Library {
+  private static readonly MAX_EQUIPMENT = 128
   private readonly shared = new Map<string, Promise<Asset>>()
   private readonly rigHashes = new Map<string, Promise<string | null>>()
 
   constructor(readonly base: string) {}
+
+  clear() {
+    this.shared.clear()
+    this.rigHashes.clear()
+  }
 
   async clip(id: string, sex: Sex, signal?: AbortSignal) {
     return readClip(await (await get(`${this.base}/clips/${safeName(id)}-${sex}.bin`, signal)).arrayBuffer())
@@ -165,12 +176,21 @@ export class Library {
     const path = `${this.base}/${folder}/${name}`
     let asset = this.shared.get(path)
     if (!asset) {
+      if (folder === 'equipment') {
+        const prefix = `${this.base}/equipment/`
+        const cached = [...this.shared.keys()].filter((k) => k.startsWith(prefix))
+        if (cached.length >= Library.MAX_EQUIPMENT) this.shared.delete(cached[0])
+      }
       asset = Promise.all([
         get(`${path}.json`).then((r) => r.json() as Promise<Header>),
         get(`${path}.bin`).then((r) => r.arrayBuffer()),
       ]).then(([header, bytes]) => new Asset(header, bytes))
       // A failed download may be tried again.
       asset.catch(() => this.shared.delete(path))
+      this.shared.set(path, asset)
+    } else if (folder === 'equipment') {
+      // Refresh LRU insertion order on hit.
+      this.shared.delete(path)
       this.shared.set(path, asset)
     }
     return asset

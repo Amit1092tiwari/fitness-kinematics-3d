@@ -12,7 +12,7 @@ import json, struct, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from gym import cloud, matrix, part
-from rig import Rig, ROOT
+from rig import Rig, ROOT, outward
 RIGS = {}
 
 def read(path):
@@ -21,14 +21,6 @@ def read(path):
 
 PADS = (0x3A4048, 0x2B2F36, 0x46617F, 0x3A516B, 0x6F93B8, 0x4A5560)
 def soft(c): return np.isin(c, PADS)
-
-def outward(r):
-    """Which way the skin faces at every point, without the small creases between muscles."""
-    if not hasattr(r, 'out'):
-        q, t = r.rest, r.tri; f = np.cross(q[t[:, 1]] - q[t[:, 0]], q[t[:, 2]] - q[t[:, 0]]); m = np.zeros_like(q); [np.add.at(m, t[:, c], f) for c in range(3)]; own = r.weight.argmax(1); out = m.copy()
-        for o in np.unique(own): k = np.nonzero(own == o)[0]; out[k] = np.concatenate([(((q[k[x:x + 800], None] - q[k][None]) ** 2).sum(2) < .022 ** 2) @ m[k] for x in range(0, len(k), 800)])
-        r.out = out / np.maximum(np.linalg.norm(out, axis=1), 1e-12)[:, None]
-    return r.out
 
 def equipment(h, a, M, J, key='good'):
     """For every frame: the points of all equipment, how soft it is there, and what it is."""

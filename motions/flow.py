@@ -99,6 +99,9 @@ def blend(A, B, t):
     if t >= 1: return B
     R = B @ A.T; w = np.arccos(np.clip((np.trace(R) - 1) / 2, -1, 1))
     if w < 1e-5: return B
+    if w > np.pi - 1e-5:
+        M = R + np.eye(3); j = int(np.argmax(np.linalg.norm(M, axis=0)))
+        return rot(unit(M[:, j]), 180. * t) @ A
     return rot(unit(V(R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1])), np.degrees(w) * t) @ A
 
 def probe(meshes, step=.035, most=260, near=None):
@@ -183,7 +186,7 @@ class Flow:
         for sd, k in SIDES:
             if self.leg[k] == 'plant':
                 F = Yw @ yaw(sd * g('fo', k)) @ pitch(g('fp', k)); x = sd * g('fw', k) * b.h
-                key = (k, round(float(g('fo', k)), 2), round(float(g('fp', k)), 2), round(float(p['turn']), 2), g('fp', k) >= 0); c = b.__dict__.setdefault('stands', {})
+                key = (k, round(float(g('fo', k)), 2), round(float(g('fp', k)), 2), round(float(p['turn']), 2), g('fp', k) >= 0, bool(self.g.get('ball'))); c = b.__dict__.setdefault('stands', {})
                 if key not in c:
                     a = b.stand(k, F, 0, 0)
                     if self.g.get('ball'): a = V(0, -(F @ (V(0, 0, b.ball[2]) - b.p['ankle' + k] * V(0, 1, 1)))[1], 0)      # on the edge of a step
