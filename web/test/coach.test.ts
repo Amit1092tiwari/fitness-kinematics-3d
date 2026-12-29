@@ -78,6 +78,7 @@ describe('CoachEngine & ExercisePlayer Bridge', () => {
       expect(entry).toBeDefined()
       expect(rec.exerciseLink).toBe(`#${rec.exerciseId}/female`)
       expect(rec.limitation.length).toBeGreaterThan(10)
+      expect(rec.correctProcess.length).toBeGreaterThanOrEqual(3)
       expect(rec.weightKg).toContain('kg')
       expect(rec.expectedDuration).toContain('weeks')
       expect(rec.visibleImpactAfter).toContain('weeks')
@@ -103,6 +104,7 @@ describe('CoachEngine & ExercisePlayer Bridge', () => {
       exerciseLink: `#${id}/male`,
       primaryMuscle: 'Chest',
       limitation: 'Limit',
+      correctProcess: ['Step 1', 'Step 2', 'Step 3'],
       sets: 3,
       reps: '10',
       weightKg: '30 kg',

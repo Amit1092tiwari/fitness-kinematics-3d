@@ -130,6 +130,50 @@ export function describeDurationAndVisibility(
   }
 }
 
+const SET_SETUP_CUES: Record<string, string> = {
+  a_squat: 'Set feet shoulder-width with weight over mid-foot, brace your trunk, and stack ribs over pelvis before bending knees.',
+  b_lunge: 'Take a controlled split stance, keep front heel grounded, and hold torso steady over your center of mass.',
+  c_legs: 'Align your knee/hip axis with the pad or machine pivot and keep hips planted against the seat throughout.',
+  d_hinge: 'Soften knees slightly, pack lats down, and maintain a neutral spine before hinging the hips straight back.',
+  e_glutes: 'Keep pelvis neutral without overarching the lower back; focus tension directly through the target hip/calf joint.',
+  f_bench: 'Plant feet flat, retract and depress shoulder blades onto the bench, and stack wrists directly over forearms.',
+  g_push: 'Keep hands shoulder-width, brace glutes and core into one straight plank line, and lock shoulders down away from ears.',
+  h_press: 'Brace core and glutes tight with neutral ribs and stacked wrists before pressing overhead or forward.',
+  i_raise: 'Set shoulder blades down slightly and keep a soft elbow bend without rocking the torso.',
+  j_arms: 'Pin upper arms steadily at your sides or on the pad so only the elbow joint initiates the rep.',
+  k_rows: 'Brace torso and depress shoulders first, then pull elbows smoothly back toward hips rather than shrugging.',
+  l_pulls: 'Sit tall with chest open and shoulders pulled away from ears before driving elbows down.',
+  m_core: 'Rib-to-pelvis brace first (posterior pelvic tilt on floor moves) so lumbar spine never takes over.',
+  n_power: 'Start with a flat back and explosive hip-knee triple extension before catching cleanly under control.',
+  p_straps: 'Lean into tight straps with a rigid plank torso—keep tension continuous with zero slack at top or bottom.',
+  q_mobility: 'Move smoothly to a gentle stretch without bouncing and breathe slowly through the end range.',
+  r_cardio: 'Maintain tall posture, relaxed shoulders, and rhythmic cadence without hunching on handles.',
+  s_machines: 'Adjust posture tightly against back/thigh pads and keep movement aligned with the fixed cam/rail path.',
+}
+
+export function describeCorrectProcess(
+  ex: CatalogExercise,
+  eq: EquipmentKind,
+  primaryMuscle: string,
+): string[] {
+  const eqSetup =
+    eq === 'bodyweight' || eq === 'band' || eq === 'suspension'
+      ? `Set stable footing/anchor tension using ${eq} resistance.`
+      : `Hold ${eq} grips evenly with neutral, stacked wrists.`
+  const patternCue = SET_SETUP_CUES[ex.set] ?? 'Set neutral posture and engage core stability before starting the rep.'
+  const step1 = `Setup: ${patternCue} ${eqSetup}`
+  const step2 = `Controlled Phase: Lower or initiate smoothly over 2-3 seconds while feeling tension build across ${primaryMuscle}.`
+  const step3 = `Drive & Peak: Execute the working phase smoothly (1-2s) to full pain-free range without momentum or torso swing.`
+  const cues = ex.mistakes
+    .filter((m) => m.id !== 'tempo')
+    .slice(0, 2)
+    .map((m) => m.label)
+  const step4 = cues.length
+    ? `Form Check (3D 0.5x): Avoid "${cues.join('" and "')}"; reset posture cleanly between reps.`
+    : `Form Check (3D 0.5x): Keep controlled tempo and stop short of fatigue-induced form breakdown.`
+  return [step1, step2, step3, step4]
+}
+
 export function buildStructuredRecommendation(args: {
   ex: CatalogExercise
   eq: EquipmentKind
@@ -155,6 +199,7 @@ export function buildStructuredRecommendation(args: {
     exerciseLink: `#${ex.id}/${sex}`,
     primaryMuscle,
     limitation: describeLimitation(eq, tier),
+    correctProcess: describeCorrectProcess(ex, eq, primaryMuscle),
     sets,
     reps,
     weightKg: estimateWeightKg(eq, primaryMuscle, level, sex, tier),

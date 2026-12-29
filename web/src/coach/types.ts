@@ -48,6 +48,7 @@ export interface CoachRecommendation {
   exerciseLink: string
   primaryMuscle: string
   limitation: string
+  correctProcess: string[]
   sets: number
   reps: string
   weightKg: string
