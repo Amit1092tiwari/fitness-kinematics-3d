@@ -381,6 +381,21 @@ function renderBodyParts() {
         coachPrompt.value = `Improve ${part}: suggest ways, correct process, sets, kg weight, and 3D URL`
         void askCoach(coachPrompt.value, part)
       })
+      if (catalogIndex) {
+        const resCount = catalogIndex.findExercises({
+          muscle: part,
+          minShare: 1,
+          excludeMobility: true,
+          limit: 5,
+        }).length
+        if (resCount === 0) {
+          b.classList.add('coach-part-sparse')
+          b.title = `${part}: mobility & isometric control drills only`
+        } else if (resCount <= 3) {
+          b.classList.add('coach-part-sparse')
+          b.title = `${part}: ${resCount} primary resistance clips + mobility drills`
+        }
+      }
       b.setAttribute('aria-pressed', String(selectedPart === part))
       return b
     }),
@@ -440,7 +455,23 @@ time.oninput = () => {
   press()
 }
 $<HTMLSelectElement>('speed').onchange = (e) => (player.speed = Number((e.target as HTMLSelectElement).value))
-search.oninput = filter.onchange = list
+search.oninput = list
+filter.onchange = () => {
+  list()
+  if (filter.value) {
+    selectedPart = filter.value
+    coachClicked.textContent = `Ask Coach about "${filter.value}"`
+    coachClicked.dataset.muscle = filter.value
+    coachClicked.hidden = false
+  } else if (!muscle) {
+    selectedPart = ''
+    coachClicked.hidden = true
+    delete coachClicked.dataset.muscle
+  }
+  for (const el of coachParts.children) {
+    el.setAttribute('aria-pressed', String(el.textContent === selectedPart))
+  }
+}
 for (const b of document.querySelectorAll<HTMLElement>('[data-sex]')) {
   b.onclick = () => (location.hash = `${current?.id}/${b.dataset.sex}`)
 }

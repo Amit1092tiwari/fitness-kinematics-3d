@@ -26,30 +26,33 @@ export const CANONICAL_MUSCLES = [
 ] as const
 
 const MUSCLE_ALIASES: [RegExp, string[]][] = [
-  [/\b(upper\s*chest|chest|pecs?|pectorals?)\b/i, ['Chest']],
+  [/\b(upper\s*chest|chest|pecs?|pectorals?|serratus)\b/i, ['Chest']],
   [/\b(side\s*(delts?|shoulders?)|lateral\s*(delts?|shoulders?))\b/i, ['Side Delts']],
-  [/\b(rear\s*(delts?|shoulders?)|posterior\s*delts?)\b/i, ['Rear Delts']],
+  [/\b(rear\s*(delts?|shoulders?)|posterior\s*delts?|rotator\s*cuffs?)\b/i, ['Rear Delts']],
   [/\b(front\s*(delts?|shoulders?)|anterior\s*delts?)\b/i, ['Front Delts']],
   [/\b(shoulders?|delts?)\b/i, ['Side Delts', 'Front Delts', 'Rear Delts']],
   [/\b(lats?|latissimus)\b/i, ['Lats']],
   [/\b(upper\s*back|mid\s*back|rhomboids?|rows?)\b/i, ['Upper Back', 'Lats']],
-  [/\b(lower\s*back|erectors?|lumbar)\b/i, ['Lower Back']],
+  [/\b(lower\s*back|erector\s*spinae|erectors?|lumbar)\b/i, ['Lower Back']],
   [/\bback\b/i, ['Lats', 'Upper Back', 'Rear Delts']],
   [/\btraps?\b/i, ['Traps']],
+  [/\bbrachialis\b/i, ['Biceps', 'Forearms']],
   [/\bbiceps?\b/i, ['Biceps']],
   [/\btriceps?\b/i, ['Triceps']],
-  [/\bforearms?|grip\b/i, ['Forearms']],
-  [/\barms?\b/i, ['Biceps', 'Triceps']],
+  [/\b(forearms?|grip|wrists?)\b/i, ['Forearms']],
+  [/\b(arms?|elbows?)\b/i, ['Biceps', 'Triceps']],
   [/\bquads?|quadriceps?|thighs?\b/i, ['Quads']],
   [/\bhamstrings?|hams?\b/i, ['Hamstrings']],
   [/\bhip\s*flexors?\b/i, ['Hip Flexors']],
   [/\bglutes?|butt|hips?\b/i, ['Glutes']],
-  [/\badductors?|inner\s*thighs?\b/i, ['Adductors']],
+  [/\b(adductors?|inner\s*thighs?|groin)\b/i, ['Adductors']],
   [/\babductors?|outer\s*hips?\b/i, ['Abductors']],
-  [/\btibialis|shins?\b/i, ['Tibialis']],
-  [/\bcalves?|calf|soleus|gastroc\b/i, ['Calves']],
+  [/\b(tibialis|shins?)\b/i, ['Tibialis']],
+  [/\b(calves?|calf|soleus|gastroc(?:nemius)?)\b/i, ['Calves']],
+  [/\bankles?\b/i, ['Calves', 'Tibialis']],
+  [/\bknees?\b/i, ['Quads', 'Hamstrings']],
   [/\blegs?|lower\s*body\b/i, ['Quads', 'Hamstrings', 'Glutes']],
-  [/\b(abs?|core|abdominals?|stomach)\b/i, ['Core', 'Obliques']],
+  [/\b(abs?|core|abdominals?|stomach|belly|tummy)\b/i, ['Core', 'Obliques']],
   [/\bobliques?\b/i, ['Obliques']],
   [/\bneck\b/i, ['Neck']],
 ]
@@ -164,6 +167,7 @@ export class CatalogIndex {
       }
       if (filter.preferIsolation) score += Math.max(0, 6 - count) * 0.8
       if (eq === 'barbell' || eq === 'dumbbell' || eq === 'cable' || eq === 'machine') score += 0.5
+      if (/(-test$|\bthomas-test\b)/.test(ex.id)) score -= 6
       if (!filter.onlyMobility && (mob || ex.set === 'r_cardio')) score -= 4
       scored.push({ ex, share, score })
     }

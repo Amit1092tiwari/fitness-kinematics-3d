@@ -79,36 +79,44 @@ function doseForGoal(
 
 function inferPainExclusions(prompt: string): {
   excludeMuscles: string[]
+  omitTargetMuscles: string[]
   excludeSets: string[]
   fallbackTarget?: string
   painSummary: string
 } {
   const excludeMuscles: string[] = []
+  const omitTargetMuscles: string[] = []
   const excludeSets: string[] = []
   let fallbackTarget: string | undefined
   const notes: string[] = []
 
   if (/\b(lower\s*back|lumbar|spine|back\s*(hurt|pain|ache))\b/i.test(prompt)) {
     excludeMuscles.push('Lower Back')
+    omitTargetMuscles.push('Lower Back')
     excludeSets.push('d_hinge', 'a_squat')
     fallbackTarget ??= 'Quads'
     notes.push('lower-back stress excluded')
   }
   if (/\b(shoulder|rotator|imping)\b/i.test(prompt)) {
+    omitTargetMuscles.push('Front Delts', 'Side Delts', 'Rear Delts')
     excludeSets.push('h_press')
     fallbackTarget ??= /\b(bench|chest|pec|push)\b/i.test(prompt) ? 'Chest' : 'Upper Back'
     notes.push('overhead/unstable shoulder torque reduced')
   }
   if (/\bknee/i.test(prompt)) {
+    excludeMuscles.push('Quads')
+    omitTargetMuscles.push('Quads', 'Hamstrings')
     excludeSets.push('a_squat', 'b_lunge')
     fallbackTarget ??= 'Glutes'
     notes.push('high-flexion knee load reduced')
   }
   if (/\b(wrist|elbow)\b/i.test(prompt)) {
+    omitTargetMuscles.push('Forearms', 'Biceps', 'Triceps')
     notes.push('guided machine/cable joint path')
   }
   return {
     excludeMuscles,
+    omitTargetMuscles,
     excludeSets,
     fallbackTarget,
     painSummary: notes.join('; ') || 'stabilized joint-friendly paths',
@@ -289,11 +297,15 @@ export class CoachEngine {
     const isShort = /\b(20|25|30)\s*min|quick|short|time\b/i.test(prompt)
     const wantsExtra = /\b(extra|update|lagging|behind|more\s*volume|grow\s*more|add\s*sets?)\b/i.test(prompt)
     const wantsJointSafe = /\b(hurt|pain|ache|injur|pinch|joint|spine|lower\s*back\s*pain|machine\s*alt)/i.test(prompt)
+    const wantsFatLoss =
+      /\b(fat\s*loss|burn\s*(fat|stomach|belly)|lose\s*(weight|fat|belly|stomach)|belly\s*fat|stomach\s*fat|slim|weight\s*loss|cardio\s*and\s*abs)\b/i.test(
+        prompt,
+      )
 
     let targets = query.clickedMuscle ? [query.clickedMuscle] : this.index.resolveMuscles(prompt)
     if (wantsJointSafe) {
       const pain = inferPainExclusions(prompt)
-      const cleaned = targets.filter((m) => !pain.excludeMuscles.includes(m))
+      const cleaned = targets.filter((m) => !pain.omitTargetMuscles.includes(m))
       const focus = cleaned[0] ?? pain.fallbackTarget ?? 'Quads'
       const machines = this.index.findExercises({
         muscle: focus,
@@ -351,6 +363,84 @@ export class CoachEngine {
       if (cur?.muscles[0]) targets = [cur.muscles[0].name]
     }
     if (!targets.length) targets = ['Chest', 'Side Delts']
+
+    if (wantsFatLoss) {
+      const incline = this.index.byId('incline-treadmill-walk') ?? this.index.findExercises({ sets: ['r_cardio'], limit: 1 })[0]
+      const run =
+        this.index.byId('treadmill-run') ??
+        this.index.byId('steady-state-rowing-machine') ??
+        this.index.findExercises({ sets: ['r_cardio'], limit: 2 })[1]
+      const coreMachine =
+        this.index.byId('machine-crunch') ??
+        this.index.byId('kneeling-cable-crunch') ??
+        this.index.findExercises({ muscle: 'Core', minShare: 1, equipment: ['machine', 'cable'], limit: 1 })[0]
+      const rawRecs: CoachRecommendation[] = []
+      if (incline) {
+        rawRecs.push(
+          buildStructuredRecommendation({
+            ex: incline,
+            eq: this.index.inferEquipment(incline),
+            tier: 'least',
+            primaryMuscle: incline.muscles[0]?.name ?? 'Calves',
+            sets: 1,
+            reps: '20-30 min',
+            restSeconds: 60,
+            rationale: 'Low-impact steady cardio increases daily calorie expenditure safely with minimal joint fatigue.',
+            sex: query.sex,
+            level,
+            baseUrl: query.baseUrl,
+          }),
+        )
+      }
+      if (run) {
+        rawRecs.push(
+          buildStructuredRecommendation({
+            ex: run,
+            eq: this.index.inferEquipment(run),
+            tier: 'moderate',
+            primaryMuscle: run.muscles[0]?.name ?? 'Quads',
+            sets: 1,
+            reps: '15-25 min',
+            restSeconds: 60,
+            rationale: 'Higher-output treadmill/erg conditioning accelerates overall calorie burn (supports waist fat loss with diet).',
+            sex: query.sex,
+            level,
+            baseUrl: query.baseUrl,
+          }),
+        )
+      }
+      if (coreMachine) {
+        rawRecs.push(
+          buildStructuredRecommendation({
+            ex: coreMachine,
+            eq: this.index.inferEquipment(coreMachine),
+            tier: 'most',
+            primaryMuscle: 'Core',
+            sets: 4,
+            reps: '12-15',
+            restSeconds: 60,
+            rationale: 'Direct progressive ab resistance builds Core thickness and definition (spot fat loss from cardio alone does not build abs).',
+            sex: query.sex,
+            level,
+            baseUrl: query.baseUrl,
+          }),
+        )
+      }
+      const recs = sortLeastToMostImpactful(rawRecs)
+      return {
+        summary:
+          'Fat-loss + stomach plan: cardio drives whole-body calorie burn while Core machine resistance strengthens abs (spot fat reduction is not possible).',
+        waysOrdered: formatWaysOrdered(recs),
+        impactWindow: {
+          neuralAndForm: '1-2 weeks (cardio rhythm & core bracing)',
+          visibleHypertrophy: '4-10 weeks for waist fat reduction & abdominal definition (requires calorie deficit + consistent cardio/Core work)',
+          note: 'Use Treadmill / Rowing for overall energy burn and Machine Crunch / Cable Crunch for loaded Core hypertrophy.',
+        },
+        muscleLedgerDelta: [],
+        recommendations: recs,
+        disclaimer: DISCLAIMER,
+      }
+    }
 
     if (wantsExtra) {
       const extra = computeExtraMuscleUpdates(ledger, this.index, targets, query.sex, level, query.baseUrl)
