@@ -57,6 +57,42 @@ const MUSCLE_ALIASES: [RegExp, string[]][] = [
   [/\bneck\b/i, ['Neck']],
 ]
 
+const FOUNDATIONAL_STAPLES = new Set([
+  'bodyweight-squat',
+  'barbell-squat',
+  'dumbbell-goblet-squat',
+  'machine-leg-press',
+  'barbell-deadlift',
+  'barbell-romanian-deadlift',
+  'barbell-hip-thrust',
+  'push-up',
+  'barbell-bench-press',
+  'dumbbell-bench-press',
+  'barbell-incline-bench-press',
+  'dumbbell-incline-bench-press',
+  'machine-chest-press',
+  'barbell-overhead-press',
+  'seated-dumbbell-shoulder-press',
+  'dumbbell-shoulder-press',
+  'dumbbell-lateral-raise',
+  'cable-bar-face-pull',
+  'barbell-bent-over-row',
+  'lat-pulldown',
+  'pull-ups',
+  'machine-seated-cable-row',
+  'barbell-curl',
+  'ez-bar-curl',
+  'dumbbell-bicep-curl',
+  'barbell-skullcrusher',
+  'close-grip-barbell-bench-press',
+  'cable-bar-pushdown',
+  'standing-calf-raise',
+  'machine-crunch',
+  'kneeling-cable-crunch',
+  'front-plank-on-elbows',
+  'hanging-leg-raise',
+])
+
 export interface ExerciseFilter {
   muscle?: string
   minShare?: number
@@ -69,6 +105,7 @@ export interface ExerciseFilter {
   preferCompound?: boolean
   preferStrength?: boolean
   preferIsolation?: boolean
+  preferKeywords?: string[]
   limit?: number
 }
 
@@ -93,6 +130,7 @@ export class CatalogIndex {
   }
 
   inferEquipment(ex: CatalogExercise): EquipmentKind {
+    if (ex.id.startsWith('plate-')) return 'barbell'
     if (ex.equipment) return ex.equipment
     const id = ex.id
     if (id.includes('smith-machine')) return 'smith'
@@ -125,7 +163,8 @@ export class CatalogIndex {
       id.includes('barbell') ||
       id.includes('ez-bar') ||
       id.includes('trap-bar') ||
-      /\b(landmine|meadows|t-bar|behind-the-neck-press|z-press|bradford-press|jm-press|floor-press|yates-row|spider-curl|plate-)\b/.test(
+      id.startsWith('plate-') ||
+      /\b(landmine|meadows|t-bar|behind-the-neck-press|z-press|bradford-press|jm-press|floor-press|yates-row|spider-curl)\b/.test(
         id,
       )
     ) {
@@ -141,6 +180,7 @@ export class CatalogIndex {
     const setFilter = filter.sets ? new Set(filter.sets) : null
     const excludeSet = filter.excludeSets ? new Set(filter.excludeSets) : null
     const excludeMuscles = new Set(filter.excludeMuscles ?? [])
+    const kwList = filter.preferKeywords ?? []
 
     const scored: { ex: CatalogExercise; share: number; score: number }[] = []
     for (const ex of this.all) {
@@ -161,9 +201,16 @@ export class CatalogIndex {
       }
       const count = ex.muscles.length
       let score = share * 10 + (ex.mistakes.length > 0 ? 1 : 0)
+      if (FOUNDATIONAL_STAPLES.has(ex.id)) score += 3.5
+      if (kwList.some((kw) => ex.id.includes(kw))) score += 4.0
+      if (/^(backpack|towel)-/.test(ex.id)) score -= 4.0
+      if (/\b(sissy-squat|archer-push-up|anti-gravity-press|press-sit-up|dumbbell-close-grip-push-up)\b/.test(ex.id)) {
+        score -= 3.0
+      }
+      if (/\b(single-arm|single-leg|alternating|b-stance)\b/.test(ex.id)) score -= 0.8
       if (filter.preferCompound) score += Math.min(4, count) * 0.6
       if (filter.preferStrength && (eq === 'barbell' || eq === 'machine' || eq === 'smith' || eq === 'dumbbell')) {
-        score += 1.2 + Math.min(3, count) * 0.4
+        score += 1.5 + Math.min(3, count) * 0.4
       }
       if (filter.preferIsolation) score += Math.max(0, 6 - count) * 0.8
       if (eq === 'barbell' || eq === 'dumbbell' || eq === 'cable' || eq === 'machine') score += 0.5
@@ -176,14 +223,22 @@ export class CatalogIndex {
     return scored.slice(0, limit).map((s) => s.ex)
   }
 
-  resolveMuscles(prompt: string): string[] {
-    const out: string[] = []
-    const seen = new Set<string>()
+  resolveMuscleGroups(prompt: string): string[][] {
+    const groups: string[][] = []
     let remaining = prompt
     for (const [pattern, muscles] of MUSCLE_ALIASES) {
       if (!pattern.test(remaining)) continue
       remaining = remaining.replace(new RegExp(pattern.source, 'gi'), ' ')
-      for (const m of muscles) {
+      groups.push(muscles)
+    }
+    return groups
+  }
+
+  resolveMuscles(prompt: string): string[] {
+    const out: string[] = []
+    const seen = new Set<string>()
+    for (const group of this.resolveMuscleGroups(prompt)) {
+      for (const m of group) {
         if (!seen.has(m)) {
           seen.add(m)
           out.push(m)

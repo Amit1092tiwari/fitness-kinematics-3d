@@ -59,10 +59,19 @@ export function estimateWeightKg(
   if (ex?.set === 'r_cardio') return '0 kg (cardio pace / incline / resistance)'
   const sexScale = sex === 'female' ? 0.65 : 1.0
   const lvl = LEVEL_SCALE[level]
-  const factor = sexScale * lvl * (tier === 'least' ? 0.75 : tier === 'most' ? 1.1 : 1.0)
+  const id = ex?.id ?? ''
+  const uniScale = /\b(single-arm|single-leg|one-arm|one-leg|b-stance|split-squat|bulgarian|lunge|step-up)\b/.test(id)
+    ? 0.55
+    : 1.0
+  const factor = sexScale * lvl * uniScale * (tier === 'least' ? 0.75 : tier === 'most' ? 1.1 : 1.0)
   const round2 = (n: number) => Math.max(2, Math.round(n / 2) * 2)
 
-  if (eq === 'bodyweight' && /\bweighted\b/i.test(ex?.id ?? '')) {
+  if (/^plate-/i.test(id)) {
+    const lo = round2(10 * sexScale * lvl * 0.6)
+    const hi = Math.max(lo + 5, round2(15 * sexScale * lvl))
+    return `${lo}-${hi} kg weight plate`
+  }
+  if (eq === 'bodyweight' && /\bweighted\b/i.test(id)) {
     const lo = round2(8 * sexScale * lvl)
     const hi = Math.max(lo + 4, round2(18 * sexScale * lvl))
     return `+${lo}-${hi} kg added belt / plate`
@@ -71,10 +80,12 @@ export function estimateWeightKg(
     return isMobility ? '0 kg (mobility / isometric hold)' : '0 kg (bodyweight / light band tension)'
   }
 
-  const heavyLower = ex ? /\b(squat|deadlift|leg-press|hack-squat|hip-thrust|pendulum-squat|belt-squat)\b/.test(ex.id) : false
+  const heavyLower = /\b(squat|deadlift|rack-pull|good-morning|leg-press|hack-squat|hip-thrust|pendulum-squat|belt-squat)\b/.test(id)
+  const lightCable =
+    eq === 'cable' && /\b(lateral-raise|external-rotation|face-pull|rear-delt|reverse-fly|tricep-kickback)\b/.test(id)
 
   if (eq === 'dumbbell') {
-    const base = SMALL_MUSCLES.has(primaryMuscle) ? 6 : LOWER_LARGE.has(primaryMuscle) ? 14 : 10
+    const base = SMALL_MUSCLES.has(primaryMuscle) ? 6 : LOWER_LARGE.has(primaryMuscle) ? 14 : 12
     const lo = round2(base * factor * 0.8)
     const hi = Math.max(lo + 2, round2(base * factor * 1.25))
     return `2 × ${lo}-${hi} kg (each hand)`
@@ -86,14 +97,14 @@ export function estimateWeightKg(
     return `${lo}-${hi} kg kettlebell`
   }
   if (eq === 'barbell' || eq === 'smith') {
-    const base = SMALL_MUSCLES.has(primaryMuscle) ? 18 : heavyLower ? 60 : LOWER_LARGE.has(primaryMuscle) ? 50 : 35
+    const base = SMALL_MUSCLES.has(primaryMuscle) ? 20 : heavyLower ? 60 : LOWER_LARGE.has(primaryMuscle) ? 50 : 40
     const lo = round2(Math.max(10, base * factor * 0.8))
     const hi = Math.max(lo + 5, round2(base * factor * 1.25))
     return `${lo}-${hi} kg total (bar + plates)`
   }
-  const base = SMALL_MUSCLES.has(primaryMuscle) ? 15 : heavyLower ? 70 : LOWER_LARGE.has(primaryMuscle) ? 50 : 30
+  const base = lightCable ? 7 : SMALL_MUSCLES.has(primaryMuscle) ? 15 : heavyLower ? 70 : LOWER_LARGE.has(primaryMuscle) ? 50 : 32
   const lo = round2(base * factor * 0.8)
-  const hi = Math.max(lo + 5, round2(base * factor * 1.25))
+  const hi = Math.max(lo + 2, round2(base * factor * 1.25))
   return `${lo}-${hi} kg stack / plates`
 }
 
@@ -222,10 +233,14 @@ export function describeCorrectProcess(
         ? `Set stable footing/anchor tension using ${eq} control.`
         : `Hold ${eq} grips evenly with neutral, stacked wrists.`
   let patternCue = SET_SETUP_CUES[ex.set] ?? 'Set neutral posture and engage core stability before starting the rep.'
-  if (/\b(tibialis|calf|soleus)\b/i.test(ex.id)) {
+  if (/\b(external|internal)-rotation\b/i.test(ex.id)) {
+    patternCue = 'Pin upper arm softly to your side at ~90° elbow flexion and rotate strictly through the shoulder joint.'
+  } else if (/\b(tibialis|calf|soleus)\b/i.test(ex.id)) {
     patternCue = 'Stabilize torso and knees cleanly so ankle plantar/dorsiflexion travels through full range.'
-  } else if (/\b(hanging|parallel-bar|dip-bar|captains-chair|pallof|wood-chopper|rotation)\b/i.test(ex.id)) {
+  } else if (/\b(hanging|parallel-bar|dip-bar|captains-chair|pallof|wood-chopper|torso-rotation)\b/i.test(ex.id)) {
     patternCue = 'Set shoulder girdle down cleanly and brace ribs over pelvis before initiating controlled trunk motion.'
+  } else if (ex.set === 'f_bench' && (eq === 'band' || eq === 'cable') && !ex.id.includes('bench')) {
+    patternCue = 'Stand in a staggered athletic stance with ribs down and soft elbows before sweeping through full arc.'
   }
   const step1 = `Setup: ${patternCue} ${eqSetup}`
   const step2 = isCardio

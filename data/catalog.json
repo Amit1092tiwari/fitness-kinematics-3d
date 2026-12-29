@@ -13091,7 +13091,7 @@
   "frames": 96,
   "fps": 30,
   "set": "i_raise",
-  "equipment": "bodyweight",
+  "equipment": "barbell",
   "movementPattern": "isolation",
   "isMobility": false
  },

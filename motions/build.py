@@ -225,7 +225,7 @@ def _infer_equipment(ex, header):
     if any(k in id_ for k in ('cable', 'pulldown', 'pushdown', 'pallof', 'bayesian')) or any(k in pieces for k in ('cable-column', 'lat-pulldown')): return 'cable'
     if 'kettlebell' in id_: return 'kettlebell'
     if 'dumbbell' in id_ or re.search(r'\b(wall-ball|medicine-ball)\b', id_): return 'dumbbell'
-    if any(k in id_ for k in ('barbell', 'ez-bar', 'trap-bar')) or re.search(r'\b(landmine|meadows|t-bar)\b', id_): return 'barbell'
+    if any(k in id_ for k in ('barbell', 'ez-bar', 'trap-bar')) or id_.startswith('plate-') or re.search(r'\b(landmine|meadows|t-bar)\b', id_): return 'barbell'
     return 'bodyweight'
 
 def _infer_pattern(ex):
