@@ -21,8 +21,8 @@ const catalog: CatalogExercise[] = JSON.parse(
 const index = new CatalogIndex(catalog)
 
 describe('CatalogIndex & MuscleLedger', () => {
-  it('indexes all 681 exercises and resolves muscle aliases', () => {
-    expect(index.all.length).toBe(681)
+  it('indexes all 682 exercises and resolves muscle aliases', () => {
+    expect(index.all.length).toBe(682)
     expect(index.byId('ez-bar-curl')?.equipment).toBe('barbell')
     expect(CANONICAL_MUSCLES.length).toBe(22)
     expect(index.resolveMuscles('upper chest and side shoulders')).toEqual(['Chest', 'Side Delts'])
@@ -288,6 +288,7 @@ describe('CoachEngine & ExercisePlayer Bridge', () => {
 
   it('assigns age-group eligibility and adapts recommendations for Youth and Senior age groups', async () => {
     expect(index.recommendedAgeGroups(index.byId('ez-bar-curl')!)).toEqual(['youth', 'adult', 'midlife', 'senior'])
+    expect(index.recommendedAgeGroups(index.byId('dynamic-clapping-warm-up')!)).toEqual(['youth', 'adult', 'midlife', 'senior'])
     expect(index.recommendedAgeGroups(index.byId('sissy-squat')!)).toEqual(['adult'])
     expect(index.recommendedAgeGroups(index.byId('behind-the-neck-press')!)).toEqual(['adult'])
 

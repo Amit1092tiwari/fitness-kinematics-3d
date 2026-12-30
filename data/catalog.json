@@ -28137,6 +28137,59 @@
   "isMobility": true
  },
  {
+  "id": "dynamic-clapping-warm-up",
+  "name": "Dynamic Clapping Warm-Up",
+  "muscles": [
+   {
+    "name": "Front Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.8
+   },
+   {
+    "name": "Chest",
+    "share": 0.7
+   },
+   {
+    "name": "Core",
+    "share": 0.5
+   },
+   {
+    "name": "Hip Flexors",
+    "share": 0.5
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "slouch",
+    "label": "Upper back slouches",
+    "region": "back"
+   },
+   {
+    "id": "half",
+    "label": "Arms stay too narrow on claps",
+    "region": "shoulders"
+   },
+   {
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
+   }
+  ],
+  "frames": 228,
+  "fps": 30,
+  "set": "q_mobility",
+  "equipment": "bodyweight",
+  "movementPattern": "mobility",
+  "isMobility": true
+ },
+ {
   "id": "treadmill-run",
   "name": "Treadmill Run",
   "muscles": [

@@ -82,3 +82,14 @@ def tw_(fp, L=.17):
     a = {'fzR': L, 'fzL': -L, 'drop': .012, 'fp': fp, 'twist': -3}; b = {'fzR': .0, 'fzL': .0, 'fyL': .07, 'fp': fp, 'drop': .004}; h = [a, b]; return h + [mirror(k) for k in h]
 T_, H_ = [{**k, 'drop': k['drop'] - .032} for k in tw_(30)], [{**k, 'drop': k['drop'] - .004, 'lean': 3} for k in tw_(-20)]
 ex('Heel and Toe Walks', 'ca ti.9', T_ + T_ + H_ + H_, 6.4, None, {'fw': .045, 'fo': 6, 'kn': (.08, 0, 1), **OUT, 'u': (.45, -1, .05)}, flow=True, root='high', rig='palm', camera=(1, .14, .6))
+# --- multi-way clapping body warm-up (wide chest opener -> chest clap -> overhead clap -> alternating under-thigh claps)
+CW_ = {'fw': .065, 'fo': 6, 'kn': (.08, .05, 1), 'th': (0, 1, 0), 'el': (.4, -.6, -.5), 'drop': .006}
+c_open = dict(h=(.46, -.04, .08), th=(0, 1, 0), el=(0, -.3, -1), lean=-2, bend=-4)
+c_chest = dict(h=(-.16, -.05, .40), th=(-.35, .90, -.25), el=(.35, -.85, -.4), lean=2, bend=2)
+c_up_open = dict(h=(.44, .12, .08), th=(-.75, .45, .48), el=(.15, -.95, -.2), lean=-1, bend=-2)
+c_over = dict(h=(-.15, .45, .04), th=(0, 0, 1), el=(.85, -.3, -.2), lean=-2, bend=-4)
+c_prep_r = dict(h=(.38, -.14, .14), th=(0, .75, .65), el=(.3, -.5, -.8), lean=2, bend=0, fzR=.0, fyR=.14, fpR=32, knR=(.1, .6, 1))
+c_under_r = dict(h=(-.14, -.44, .24), th=(0, .6, .8), el=(.4, -.9, -.4), lean=10, bend=4, fzR=.18, fyR=.48, fpR=20, knR=(.1, .7, 1))
+c_settle_r = dict(h=(.38, -.14, .14), th=(0, .85, .5), el=(.3, -.5, -.8), lean=2, bend=0, fzR=.0, fyR=.12, fpR=30, knR=(.1, .6, 1))
+c_mid = dict(h=(.42, -.12, .12), th=(0, .9, .4), el=(.3, -.5, -.8), lean=0, bend=0)
+ex('Dynamic Clapping Warm-Up', 'fd sd.8 ch.7 co.5 hf.5 ub.4', [c_open, c_chest, c_up_open, c_over, c_up_open, c_prep_r, c_under_r, c_settle_r, c_mid, mirror(c_prep_r), mirror(c_under_r), mirror(c_settle_r)], 7.6, None, CW_, flow=True, root='high', arm='ik', rig='palm', camera=(.55, .18, 1))
