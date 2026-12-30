@@ -6,6 +6,7 @@ import {
   sortLeastToMostImpactful,
 } from './prescription'
 import type {
+  AgeGroup,
   CatalogExercise,
   CoachRecommendation,
   MuscleLedgerDelta,
@@ -82,6 +83,7 @@ export function computeExtraMuscleUpdates(
   sex: Sex,
   level: TrainingLevel = 'intermediate',
   baseUrl?: string,
+  ageGroup: AgeGroup = 'adult',
 ): {
   ledger: MuscleLedgerEntry[]
   deltas: MuscleLedgerDelta[]
@@ -117,6 +119,7 @@ export function computeExtraMuscleUpdates(
       minShare: 1,
       excludeMobility: true,
       preferIsolation: true,
+      ageGroup,
       limit: 3,
     })
     const pick =
@@ -141,12 +144,14 @@ export function computeExtraMuscleUpdates(
         primaryMuscle: entry.muscle,
         sets: bonus + 1,
         reps: isMob ? '30-45s hold / 8 slow' : '12-15',
-        restSeconds: 75,
+        restSeconds: ageGroup === 'senior' ? 90 : 75,
         rationale: `Low systemic fatigue isolation targeting ${entry.muscle} (share 1.0) for extra volume without overtaxing recovery.`,
         sex,
         level,
         baseUrl,
         isMobility: isMob,
+        ageGroup,
+        recommendedAgeGroups: index.recommendedAgeGroups(pick),
       }),
     )
   }

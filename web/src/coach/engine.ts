@@ -2,11 +2,13 @@ import type { Sex } from '../player'
 import type { CatalogIndex } from './catalog'
 import { computeExtraMuscleUpdates, WEEKLY_TARGETS } from './ledger'
 import {
+  AGE_LABELS,
   buildStructuredRecommendation,
   classifyEquipmentImpact,
   sortLeastToMostImpactful,
 } from './prescription'
 import type {
+  AgeGroup,
   CatalogExercise,
   CoachCommand,
   CoachQuery,
@@ -52,30 +54,33 @@ function doseForGoal(
   isShort: boolean,
   baseSets: number,
   cfg: { reps: string; restSeconds: number },
+  ageGroup: AgeGroup = 'adult',
 ): { sets: number; reps: string; restSeconds: number } {
+  const ageRestBonus = ageGroup === 'senior' ? 30 : ageGroup === 'midlife' ? 15 : 0
+  const maxSets = ageGroup === 'senior' || ageGroup === 'youth' ? 3 : 5
   if (isMob || goal === 'mobility') {
     return { sets: 2, reps: '30-45s hold / 8 slow', restSeconds: 45 }
   }
   if (goal === 'strength') {
     const isUnweighted = eq === 'bodyweight' || eq === 'band' || eq === 'suspension'
-    const sets = tier === 'most' ? Math.max(3, baseSets) : Math.max(2, baseSets - 1)
+    const sets = Math.min(maxSets, tier === 'most' ? Math.max(3, baseSets) : Math.max(2, baseSets - 1))
     return {
       sets,
-      reps: isUnweighted ? '6-10' : muscleCount >= 3 || tier === 'most' ? '4-6' : '6-8',
-      restSeconds: isShort ? 90 : isUnweighted ? 90 : tier === 'most' ? 150 : 120,
+      reps: isUnweighted ? '6-10' : ageGroup === 'senior' || ageGroup === 'youth' ? '6-8' : muscleCount >= 3 || tier === 'most' ? '4-6' : '6-8',
+      restSeconds: (isShort ? 90 : isUnweighted ? 90 : tier === 'most' ? 150 : 120) + ageRestBonus,
     }
   }
   if (goal === 'conditioning') {
     return {
-      sets: Math.max(2, baseSets - 1),
+      sets: Math.min(maxSets, Math.max(2, baseSets - 1)),
       reps: '15-20',
-      restSeconds: 45,
+      restSeconds: 45 + Math.round(ageRestBonus / 2),
     }
   }
   return {
-    sets: tier === 'least' ? Math.max(2, baseSets - 1) : baseSets,
-    reps: tier === 'least' ? '12-20' : muscleCount <= 3 ? '10-15' : cfg.reps,
-    restSeconds: tier === 'least' ? 60 : isShort ? 65 : cfg.restSeconds,
+    sets: Math.min(maxSets, tier === 'least' ? Math.max(2, baseSets - 1) : baseSets),
+    reps: tier === 'least' ? '12-20' : ageGroup === 'senior' || ageGroup === 'youth' ? '10-15' : muscleCount <= 3 ? '10-15' : cfg.reps,
+    restSeconds: (tier === 'least' ? 60 : isShort ? 65 : cfg.restSeconds) + ageRestBonus,
   }
 }
 
@@ -210,6 +215,7 @@ export function sanitizeCoachResponse(
       level,
       preferMistakeId: mistake?.id,
       baseUrl,
+      recommendedAgeGroups: index.recommendedAgeGroups(entry),
     })
     const validCmd: CoachCommand = {
       ...built.playerCommand,
@@ -291,6 +297,7 @@ export class CoachEngine {
     goal: TrainingGoal,
     isShort: boolean,
     preferKeywords: string[] = [],
+    ageGroup: AgeGroup = 'adult',
   ) {
     const excludeMobility = goal !== 'mobility'
     const equip =
@@ -309,6 +316,7 @@ export class CoachEngine {
       preferStrength: goal === 'strength',
       preferIsolation: tier === 'least' && goal !== 'strength',
       preferKeywords,
+      ageGroup,
       limit: 12,
     })
     return candidates.find((c) => !pickedIds.has(c.id))
@@ -316,6 +324,7 @@ export class CoachEngine {
 
   planLocally(query: CoachQuery, ledger: readonly MuscleLedgerEntry[]): CoachResponse {
     const level = query.level ?? 'intermediate'
+    const ageGroup: AgeGroup = query.ageGroup ?? 'adult'
     const goal = detectGoal(query)
     const cfg = WEEKLY_TARGETS[level]
     const prompt = query.prompt.trim()
@@ -346,6 +355,7 @@ export class CoachEngine {
           equipment: ['machine', 'cable', 'smith'],
           excludeMuscles: pain.excludeMuscles,
           excludeSets: pain.excludeSets,
+          ageGroup,
           limit: 12,
         })
         for (const item of pool) {
@@ -365,6 +375,7 @@ export class CoachEngine {
           equipment: ['machine', 'cable', 'smith', 'band'],
           excludeMuscles: pain.excludeMuscles,
           excludeSets: pain.excludeSets,
+          ageGroup,
           limit: 12,
         })
         for (const item of extraPool) {
@@ -378,7 +389,7 @@ export class CoachEngine {
         const eq = this.index.inferEquipment(m)
         const actualTier = classifyEquipmentImpact(eq, m)
         const primaryM = m.muscles.find((x) => candidatePools.includes(x.name))?.name ?? focus
-        const dose = doseForGoal(goal, actualTier, this.index.isMobility(m), eq, m.muscles.length, isShort, 3, cfg)
+        const dose = doseForGoal(goal, actualTier, this.index.isMobility(m), eq, m.muscles.length, isShort, 3, cfg, ageGroup)
         return buildStructuredRecommendation({
           ex: m,
           eq,
@@ -393,6 +404,8 @@ export class CoachEngine {
           preferMistakeId: pickBestMistake(m, primaryM),
           baseUrl: query.baseUrl,
           isMobility: this.index.isMobility(m),
+          ageGroup,
+          recommendedAgeGroups: this.index.recommendedAgeGroups(m),
         })
       })
       const recs = sortLeastToMostImpactful(rawRecs)
@@ -415,13 +428,15 @@ export class CoachEngine {
     if (wantsFatLoss) {
       const incline = this.index.byId('incline-treadmill-walk') ?? this.index.findExercises({ sets: ['r_cardio'], limit: 1 })[0]
       const run =
-        this.index.byId('treadmill-run') ??
-        this.index.byId('steady-state-rowing-machine') ??
-        this.index.findExercises({ sets: ['r_cardio'], limit: 2 })[1]
+        ageGroup === 'senior'
+          ? (this.index.byId('steady-state-rowing-machine') ?? this.index.byId('cycling-intervals') ?? incline)
+          : (this.index.byId('treadmill-run') ??
+              this.index.byId('steady-state-rowing-machine') ??
+              this.index.findExercises({ sets: ['r_cardio'], limit: 2 })[1])
       const coreMachine =
         this.index.byId('machine-crunch') ??
         this.index.byId('kneeling-cable-crunch') ??
-        this.index.findExercises({ muscle: 'Core', minShare: 1, equipment: ['machine', 'cable'], limit: 1 })[0]
+        this.index.findExercises({ muscle: 'Core', minShare: 1, equipment: ['machine', 'cable'], ageGroup, limit: 1 })[0]
       const rawRecs: CoachRecommendation[] = []
       if (incline) {
         rawRecs.push(
@@ -431,16 +446,18 @@ export class CoachEngine {
             tier: 'least',
             primaryMuscle: incline.muscles[0]?.name ?? 'Calves',
             sets: 1,
-            reps: '20-30 min',
+            reps: ageGroup === 'senior' ? '15-25 min' : '20-30 min',
             restSeconds: 60,
             rationale: 'Low-impact steady cardio increases daily calorie expenditure safely with minimal joint fatigue.',
             sex: query.sex,
             level,
             baseUrl: query.baseUrl,
+            ageGroup,
+            recommendedAgeGroups: this.index.recommendedAgeGroups(incline),
           }),
         )
       }
-      if (run) {
+      if (run && run.id !== incline?.id) {
         rawRecs.push(
           buildStructuredRecommendation({
             ex: run,
@@ -448,12 +465,17 @@ export class CoachEngine {
             tier: 'moderate',
             primaryMuscle: run.muscles[0]?.name ?? 'Quads',
             sets: 1,
-            reps: '15-25 min',
+            reps: ageGroup === 'senior' ? '12-20 min' : '15-25 min',
             restSeconds: 60,
-            rationale: 'Higher-output treadmill/erg conditioning accelerates overall calorie burn (supports waist fat loss with diet).',
+            rationale:
+              ageGroup === 'senior'
+                ? 'Joint-friendly rhythmic conditioning boosts overall calorie burn without running impact.'
+                : 'Higher-output treadmill/erg conditioning accelerates overall calorie burn (supports waist fat loss with diet).',
             sex: query.sex,
             level,
             baseUrl: query.baseUrl,
+            ageGroup,
+            recommendedAgeGroups: this.index.recommendedAgeGroups(run),
           }),
         )
       }
@@ -464,13 +486,15 @@ export class CoachEngine {
             eq: this.index.inferEquipment(coreMachine),
             tier: 'most',
             primaryMuscle: 'Core',
-            sets: 4,
+            sets: ageGroup === 'senior' || ageGroup === 'youth' ? 3 : 4,
             reps: '12-15',
-            restSeconds: 60,
+            restSeconds: ageGroup === 'senior' ? 75 : 60,
             rationale: 'Direct progressive ab resistance builds Core thickness and definition (spot fat loss from cardio alone does not build abs).',
             sex: query.sex,
             level,
             baseUrl: query.baseUrl,
+            ageGroup,
+            recommendedAgeGroups: this.index.recommendedAgeGroups(coreMachine),
           }),
         )
       }
@@ -491,7 +515,7 @@ export class CoachEngine {
     }
 
     if (wantsExtra) {
-      const extra = computeExtraMuscleUpdates(ledger, this.index, targets, query.sex, level, query.baseUrl)
+      const extra = computeExtraMuscleUpdates(ledger, this.index, targets, query.sex, level, query.baseUrl, ageGroup)
       const recs = extra.recommendations
       const summary = extra.deloadTriggered
         ? `High fatigue detected on ${targets.join(', ')}. Deloaded weekly set targets by ~40% before adding extra work.`
@@ -514,9 +538,15 @@ export class CoachEngine {
       const muscle = targets[0]
       for (const wantedTier of ['least', 'moderate', 'most'] as const) {
         const pick =
-          this.pickForTier(muscle, wantedTier, pickedIds, goal, isShort, kw) ??
+          this.pickForTier(muscle, wantedTier, pickedIds, goal, isShort, kw, ageGroup) ??
+          this.index
+            .findExercises({ muscle, minShare: 1, excludeMobility: goal !== 'mobility', preferKeywords: kw, ageGroup, limit: 12 })
+            .find((c) => !pickedIds.has(c.id)) ??
           this.index
             .findExercises({ muscle, minShare: 1, excludeMobility: goal !== 'mobility', preferKeywords: kw, limit: 12 })
+            .find((c) => !pickedIds.has(c.id)) ??
+          this.index
+            .findExercises({ muscle, minShare: 1, ageGroup, limit: 12 })
             .find((c) => !pickedIds.has(c.id)) ??
           this.index
             .findExercises({ muscle, minShare: 1, limit: 12 })
@@ -529,7 +559,7 @@ export class CoachEngine {
         const eq = this.index.inferEquipment(pick)
         const mob = this.index.isMobility(pick)
         const actualTier = mob ? 'least' : classifyEquipmentImpact(eq, pick)
-        const dose = doseForGoal(goal, actualTier, mob, eq, pick.muscles.length, isShort, perExerciseSets, cfg)
+        const dose = doseForGoal(goal, actualTier, mob, eq, pick.muscles.length, isShort, perExerciseSets, cfg, ageGroup)
         const share = pick.muscles.find((m) => m.name === muscle)?.share ?? 1
         rawRecs.push(
           buildStructuredRecommendation({
@@ -546,6 +576,8 @@ export class CoachEngine {
             preferMistakeId: pickBestMistake(pick, muscle),
             baseUrl: query.baseUrl,
             isMobility: mob,
+            ageGroup,
+            recommendedAgeGroups: this.index.recommendedAgeGroups(pick),
           }),
         )
       }
@@ -564,7 +596,10 @@ export class CoachEngine {
       for (const [i, muscle] of chosenMuscles.entries()) {
         const wantedTier = tierSlots[i % tierSlots.length]
         const pick =
-          this.pickForTier(muscle, wantedTier, pickedIds, goal, isShort, kw) ??
+          this.pickForTier(muscle, wantedTier, pickedIds, goal, isShort, kw, ageGroup) ??
+          this.index
+            .findExercises({ muscle, minShare: 1, excludeMobility: goal !== 'mobility', preferKeywords: kw, ageGroup, limit: 12 })
+            .find((c) => !pickedIds.has(c.id)) ??
           this.index
             .findExercises({ muscle, minShare: 1, excludeMobility: goal !== 'mobility', preferKeywords: kw, limit: 12 })
             .find((c) => !pickedIds.has(c.id)) ??
@@ -579,7 +614,7 @@ export class CoachEngine {
         const eq = this.index.inferEquipment(pick)
         const mob = this.index.isMobility(pick)
         const actualTier = mob ? 'least' : classifyEquipmentImpact(eq, pick)
-        const dose = doseForGoal(goal, actualTier, mob, eq, pick.muscles.length, isShort, perExerciseSets, cfg)
+        const dose = doseForGoal(goal, actualTier, mob, eq, pick.muscles.length, isShort, perExerciseSets, cfg, ageGroup)
         rawRecs.push(
           buildStructuredRecommendation({
             ex: pick,
@@ -595,6 +630,8 @@ export class CoachEngine {
             preferMistakeId: pickBestMistake(pick, muscle),
             baseUrl: query.baseUrl,
             isMobility: mob,
+            ageGroup,
+            recommendedAgeGroups: this.index.recommendedAgeGroups(pick),
           }),
         )
       }
@@ -608,10 +645,10 @@ export class CoachEngine {
       Math.min(cfg.target, perExerciseSets * (isShort ? 2 : 3)),
     )
     const summary = isShort
-      ? `25-minute ${goal} plan ordered least to most impactful for ${targets.slice(0, 3).join(' & ')} (${recs.length} lifts, 45-65s rest).`
+      ? `25-minute ${goal} plan ordered least to most impactful for ${targets.slice(0, 3).join(' & ')} (${AGE_LABELS[ageGroup]}, ${recs.length} lifts).`
       : allMobility
-        ? `Mobility & control drills ordered for ${targets.slice(0, 3).join(' & ')} (only mobility/isometric clips available for this target).`
-        : `Ways ordered least to most impactful for ${targets.slice(0, 3).join(' & ')} (${goal}, ${level}, ~${cfg.target} sets/week goal).`
+        ? `Mobility & control drills ordered for ${targets.slice(0, 3).join(' & ')} (${AGE_LABELS[ageGroup]}).`
+        : `Ways ordered least to most impactful for ${targets.slice(0, 3).join(' & ')} (${AGE_LABELS[ageGroup]}, ${goal}, ${level}).`
 
     return {
       summary,

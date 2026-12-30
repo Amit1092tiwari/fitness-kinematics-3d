@@ -1,4 +1,4 @@
-import type { CatalogExercise, EquipmentKind } from './types'
+import type { AgeGroup, CatalogExercise, EquipmentKind } from './types'
 
 export const CANONICAL_MUSCLES = [
   'Quads',
@@ -106,6 +106,7 @@ export interface ExerciseFilter {
   preferStrength?: boolean
   preferIsolation?: boolean
   preferKeywords?: string[]
+  ageGroup?: AgeGroup
   limit?: number
 }
 
@@ -127,6 +128,32 @@ export class CatalogIndex {
       ex.set === 'q_mobility' ||
       /-(stretch|mobility|circles|rock|test|sweeps)$|\b(pass-throughs|dislocates|thomas-test)\b/.test(ex.id)
     )
+  }
+
+  recommendedAgeGroups(ex: CatalogExercise): AgeGroup[] {
+    if (ex.recommendedAgeGroups?.length) return ex.recommendedAgeGroups
+    const id = ex.id
+    const eq = this.inferEquipment(ex)
+    const highImpact =
+      ex.set === 'n_power' ||
+      /\b(sissy-squat|behind-the-neck-press|dragon-flag|v-up|archer-push-up|barbell-spinal-jefferson-curl|handstand|muscle-up|depth-jump|box-jump|burpee|toes-to-bar|pistol-squat)\b/.test(
+        id,
+      )
+    if (highImpact) {
+      return /\b(depth-jump|sissy-squat|behind-the-neck-press|dragon-flag|muscle-up|barbell-spinal-jefferson-curl)\b/.test(id)
+        ? ['adult']
+        : ['adult', 'midlife']
+    }
+    const heavyBarbellAxial =
+      eq === 'barbell' &&
+      /\b(squat|deadlift|good-morning|rack-pull|bent-over-row|pendlay-row|yates-row|overhead-press|military-press|thruster|hip-thrust)\b/.test(
+        id,
+      )
+    if (heavyBarbellAxial) return ['youth', 'adult', 'midlife']
+    if (/\b(running|run|sprint|jump|hop|bound)\b/.test(id) && ex.set === 'r_cardio') {
+      return ['youth', 'adult', 'midlife']
+    }
+    return ['youth', 'adult', 'midlife', 'senior']
   }
 
   inferEquipment(ex: CatalogExercise): EquipmentKind {
@@ -192,6 +219,8 @@ export class CatalogIndex {
       const eq = this.inferEquipment(ex)
       if (equipSet && !equipSet.has(eq)) continue
       if (excludeMuscles.size && ex.muscles.some((m) => excludeMuscles.has(m.name) && m.share >= 0.4)) continue
+      const allowedAges = this.recommendedAgeGroups(ex)
+      if (filter.ageGroup && !allowedAges.includes(filter.ageGroup)) continue
 
       let share = 1
       if (filter.muscle) {
@@ -208,6 +237,14 @@ export class CatalogIndex {
         score -= 3.0
       }
       if (/\b(single-arm|single-leg|alternating|b-stance)\b/.test(ex.id)) score -= 0.8
+      if (filter.ageGroup === 'senior') {
+        if (eq === 'machine' || eq === 'cable' || eq === 'band' || eq === 'dumbbell' || mob) score += 2.5
+        if (eq === 'barbell') score -= 2.0
+      } else if (filter.ageGroup === 'midlife') {
+        if (eq === 'machine' || eq === 'cable' || eq === 'dumbbell') score += 1.0
+      } else if (filter.ageGroup === 'youth') {
+        if (eq === 'bodyweight' || eq === 'band' || eq === 'dumbbell' || eq === 'cable' || eq === 'machine') score += 1.5
+      }
       if (filter.preferCompound) score += Math.min(4, count) * 0.6
       if (filter.preferStrength && (eq === 'barbell' || eq === 'machine' || eq === 'smith' || eq === 'dumbbell')) {
         score += 1.5 + Math.min(3, count) * 0.4

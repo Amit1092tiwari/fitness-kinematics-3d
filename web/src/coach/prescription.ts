@@ -1,5 +1,6 @@
 import type { Sex } from '../player'
 import type {
+  AgeGroup,
   CatalogExercise,
   CoachRecommendation,
   EquipmentKind,
@@ -15,6 +16,42 @@ const LEVEL_SCALE: Record<TrainingLevel, number> = {
   beginner: 0.65,
   intermediate: 1.0,
   advanced: 1.35,
+}
+
+const AGE_SCALE: Record<AgeGroup, number> = {
+  youth: 0.75,
+  adult: 1.0,
+  midlife: 0.85,
+  senior: 0.65,
+}
+
+export const AGE_LABELS: Record<AgeGroup, string> = {
+  youth: 'Youth (13–17)',
+  adult: 'Adult (18–49)',
+  midlife: 'Midlife (50–64)',
+  senior: 'Senior (65+)',
+}
+
+export function formatAgeGroups(groups: readonly AgeGroup[]): string {
+  return groups.map((g) => AGE_LABELS[g]).join(' · ')
+}
+
+export function describeAgeGuidance(ageGroup: AgeGroup, eq: EquipmentKind, isMobility = false): string {
+  if (isMobility) {
+    return `${AGE_LABELS[ageGroup]}: Ease gently into end range without bouncing and breathe steadily.`
+  }
+  if (ageGroup === 'youth') {
+    return 'Youth (13–17): Prioritize clean posture at 0.5× speed and submaximal reps; avoid 1RM testing during growth.'
+  }
+  if (ageGroup === 'midlife') {
+    return 'Midlife (50–64): Include a 5-min joint warm-up, control a 2–3s lowering phase, and use smooth non-ballistic reps.'
+  }
+  if (ageGroup === 'senior') {
+    return eq === 'machine' || eq === 'cable' || eq === 'band'
+      ? 'Senior (65+): Guided stability focus—breathe smoothly (avoid breath-holding), start light, and clear new loads with a clinician.'
+      : 'Senior (65+): Maintain solid balance support, steady breathing (no Valsalva), and controlled range of motion.'
+  }
+  return 'Adult (18–49): Standard progressive overload (add 1–2 reps or 2.5 kg once top of rep range feels clean).'
 }
 
 export function classifyEquipmentImpact(eq: EquipmentKind, ex?: CatalogExercise): ImpactTier {
@@ -55,25 +92,27 @@ export function estimateWeightKg(
   tier: ImpactTier,
   isMobility = false,
   ex?: CatalogExercise,
+  ageGroup: AgeGroup = 'adult',
 ): string {
   if (ex?.set === 'r_cardio') return '0 kg (cardio pace / incline / resistance)'
   const sexScale = sex === 'female' ? 0.65 : 1.0
   const lvl = LEVEL_SCALE[level]
+  const ageScale = AGE_SCALE[ageGroup]
   const id = ex?.id ?? ''
   const uniScale = /\b(single-arm|single-leg|one-arm|one-leg|b-stance|split-squat|bulgarian|lunge|step-up)\b/.test(id)
     ? 0.55
     : 1.0
-  const factor = sexScale * lvl * uniScale * (tier === 'least' ? 0.75 : tier === 'most' ? 1.1 : 1.0)
+  const factor = sexScale * lvl * ageScale * uniScale * (tier === 'least' ? 0.75 : tier === 'most' ? 1.1 : 1.0)
   const round2 = (n: number) => Math.max(2, Math.round(n / 2) * 2)
 
   if (/^plate-/i.test(id)) {
-    const lo = round2(10 * sexScale * lvl * 0.6)
-    const hi = Math.max(lo + 5, round2(15 * sexScale * lvl))
+    const lo = round2(10 * sexScale * lvl * ageScale * 0.6)
+    const hi = Math.max(lo + 5, round2(15 * sexScale * lvl * ageScale))
     return `${lo}-${hi} kg weight plate`
   }
   if (eq === 'bodyweight' && /\bweighted\b/i.test(id)) {
-    const lo = round2(8 * sexScale * lvl)
-    const hi = Math.max(lo + 4, round2(18 * sexScale * lvl))
+    const lo = round2(8 * sexScale * lvl * ageScale)
+    const hi = Math.max(lo + 4, round2(18 * sexScale * lvl * ageScale))
     return `+${lo}-${hi} kg added belt / plate`
   }
   if (isMobility || eq === 'bodyweight' || eq === 'suspension' || eq === 'band') {
@@ -287,8 +326,11 @@ export function buildStructuredRecommendation(args: {
   preferMistakeId?: string
   baseUrl?: string
   isMobility?: boolean
+  ageGroup?: AgeGroup
+  recommendedAgeGroups?: AgeGroup[]
 }): CoachRecommendation {
   const { ex, eq, tier, primaryMuscle, sets, reps, restSeconds, rationale, sex, level, preferMistakeId, baseUrl } = args
+  const ageGroup: AgeGroup = args.ageGroup ?? 'adult'
   const isMob = Boolean(args.isMobility ?? ex.isMobility ?? ex.set === 'q_mobility')
   const isCardio = ex.set === 'r_cardio'
   const mistake = (preferMistakeId ? ex.mistakes.find((m) => m.id === preferMistakeId) : undefined) ?? ex.mistakes[0]
@@ -311,11 +353,13 @@ export function buildStructuredRecommendation(args: {
     correctProcess: describeCorrectProcess(ex, eq, primaryMuscle, isMob),
     sets,
     reps,
-    weightKg: estimateWeightKg(eq, primaryMuscle, level, sex, tier, isMob, ex),
+    weightKg: estimateWeightKg(eq, primaryMuscle, level, sex, tier, isMob, ex, ageGroup),
     restSeconds,
     expectedDuration: timing.expectedDuration,
     visibleImpactAfter: timing.visibleImpactAfter,
     painPrecaution: describePainPrecaution(ex, primaryMuscle),
+    recommendedAgeGroups: args.recommendedAgeGroups ?? ex.recommendedAgeGroups ?? ['youth', 'adult', 'midlife', 'senior'],
+    ageGuidance: describeAgeGuidance(ageGroup, eq, isMob),
     rationale,
     playerCommand: {
       exerciseId: ex.id,

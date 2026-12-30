@@ -5,8 +5,10 @@ import {
   CoachEngine,
   computeExtraMuscleUpdates,
   createLedger,
+  formatAgeGroups,
   logCompletedSets,
   WEEKLY_TARGETS,
+  type AgeGroup,
   type CatalogExercise,
   type CoachCommand,
   type CoachResponse,
@@ -30,6 +32,7 @@ const coachDrawer = $('coach')
 const coachToggle = $<HTMLButtonElement>('coach-toggle')
 const coachParts = $('coach-parts')
 const coachPrompt = $<HTMLInputElement>('coach-prompt')
+const coachAge = $<HTMLSelectElement>('coach-age')
 const coachLevel = $<HTMLSelectElement>('coach-level')
 const coachGoal = $<HTMLSelectElement>('coach-goal')
 const coachRpe = $<HTMLSelectElement>('coach-rpe')
@@ -125,6 +128,9 @@ async function open() {
   $('forms').hidden = !next.mistakes.length
   document.title = `${next.name} · Fitness Kinematics 3D`
   $('name').textContent = next.name
+  $('ages').textContent = catalogIndex
+    ? `Recommended ages: ${formatAgeGroups(catalogIndex.recommendedAgeGroups(next))}`
+    : ''
   $('muscles').replaceChildren(...next.muscles.map((m, i) => chip(m.name, () => pickMuscle(muscle === i + 1 ? 0 : i + 1))))
   $('mistakes').replaceChildren(...next.mistakes.map((m) => chip(m.label, () => (mistake?.id === m.id && wrong ? show(null, false) : show(m, true)))))
   time.max = String(next.frames - 1)
@@ -329,6 +335,8 @@ function renderCoachResponse(res: CoachResponse) {
       wayEl,
       link,
       coachRow('Sets & Weight', `${rec.sets} sets × ${rec.reps} @ ${rec.weightKg} · Rest ${rec.restSeconds}s`),
+      coachRow('Recommended Ages', formatAgeGroups(rec.recommendedAgeGroups)),
+      coachRow('Age Guidance', rec.ageGuidance),
       processTitle,
       processList,
       coachRow('Expected Duration', rec.expectedDuration),
@@ -362,6 +370,7 @@ async function askCoach(promptText: string, clickedMuscle?: string) {
       prompt: promptText,
       sex,
       level: coachLevel.value as TrainingLevel,
+      ageGroup: coachAge.value as AgeGroup,
       goal: coachGoal.value as TrainingGoal,
       clickedMuscle,
       currentExerciseId: current?.id,
@@ -534,7 +543,15 @@ coachClicked.onclick = () => {
 }
 $('coach-extra').onclick = () => {
   if (!catalogIndex) return
-  const out = computeExtraMuscleUpdates(ledger, catalogIndex, [], sex, coachLevel.value as TrainingLevel, location.href)
+  const out = computeExtraMuscleUpdates(
+    ledger,
+    catalogIndex,
+    [],
+    sex,
+    coachLevel.value as TrainingLevel,
+    location.href,
+    coachAge.value as AgeGroup,
+  )
   ledger = out.ledger
   saveLedger()
   renderLedger()

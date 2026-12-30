@@ -124,6 +124,8 @@ describe('CoachEngine & ExercisePlayer Bridge', () => {
       expectedDuration: '8 min / 6 weeks',
       visibleImpactAfter: '6-10 weeks',
       painPrecaution: 'Stop if sharp pain',
+      recommendedAgeGroups: ['adult' as const],
+      ageGuidance: 'Adult (18–49): Standard progressive overload.',
       rationale: 'test',
       playerCommand: { exerciseId: id, sex: 'male' as const, selectMuscleName: sel, compareMistakeId: mist },
     })
@@ -282,6 +284,35 @@ describe('CoachEngine & ExercisePlayer Bridge', () => {
     )
     const uniqueSets = new Set(shoulderPain.recommendations.map((r) => r.exerciseId.split('-').pop()))
     expect(uniqueSets.size).toBeGreaterThanOrEqual(2)
+  })
+
+  it('assigns age-group eligibility and adapts recommendations for Youth and Senior age groups', async () => {
+    expect(index.recommendedAgeGroups(index.byId('ez-bar-curl')!)).toEqual(['youth', 'adult', 'midlife', 'senior'])
+    expect(index.recommendedAgeGroups(index.byId('sissy-squat')!)).toEqual(['adult'])
+    expect(index.recommendedAgeGroups(index.byId('behind-the-neck-press')!)).toEqual(['adult'])
+
+    const seniorQuads = await coach.ask(
+      { prompt: 'Improve Quads', sex: 'female', level: 'beginner', ageGroup: 'senior', clickedMuscle: 'Quads' },
+      createLedger('beginner'),
+    )
+    expect(seniorQuads.recommendations.length).toBeGreaterThanOrEqual(2)
+    expect(seniorQuads.recommendations.every((r) => r.recommendedAgeGroups.includes('senior'))).toBe(true)
+    expect(seniorQuads.recommendations.every((r) => r.sets <= 3)).toBe(true)
+    expect(seniorQuads.recommendations[0].ageGuidance).toContain('Senior (65+)')
+
+    const seniorFatLoss = await coach.ask(
+      { prompt: 'Burn stomach fat', sex: 'male', ageGroup: 'senior' },
+      createLedger(),
+    )
+    expect(seniorFatLoss.recommendations.some((r) => r.exerciseId === 'treadmill-run')).toBe(false)
+    expect(seniorFatLoss.recommendations.some((r) => r.exerciseId === 'incline-treadmill-walk')).toBe(true)
+
+    const youthChest = await coach.ask(
+      { prompt: 'Improve Chest', sex: 'male', level: 'beginner', ageGroup: 'youth', clickedMuscle: 'Chest' },
+      createLedger('beginner'),
+    )
+    expect(youthChest.recommendations.every((r) => r.recommendedAgeGroups.includes('youth'))).toBe(true)
+    expect(youthChest.recommendations[0].ageGuidance).toContain('Youth (13–17)')
   })
 
   it('drives ExercisePlayer load, select, compare, and speed via applyCoachCommand', async () => {
