@@ -21,8 +21,9 @@ const catalog: CatalogExercise[] = JSON.parse(
 const index = new CatalogIndex(catalog)
 
 describe('CatalogIndex & MuscleLedger', () => {
-  it('indexes all 680 exercises and resolves muscle aliases', () => {
-    expect(index.all.length).toBe(680)
+  it('indexes all 681 exercises and resolves muscle aliases', () => {
+    expect(index.all.length).toBe(681)
+    expect(index.byId('ez-bar-curl')?.equipment).toBe('barbell')
     expect(CANONICAL_MUSCLES.length).toBe(22)
     expect(index.resolveMuscles('upper chest and side shoulders')).toEqual(['Chest', 'Side Delts'])
     const chest = index.findExercises({ muscle: 'Chest', minShare: 1, limit: 5 })

@@ -10,7 +10,7 @@ from body import Body, unit
 from flow import Flow, probe
 from gear import Gear, BAND, DARK, PAD
 from gym import surface, matrix, part, spread
-import lib, mistakes, muscles
+import lib, mistakes, muscles, shapes
 from inside import SHARES, excess, inside
 
 FPS, DATA = 30, ROOT / 'data'
@@ -186,14 +186,21 @@ def ground(gear):
         R = matrix(at[3:]); out.append(surface(name)[::3] @ R.T + at[:3])
     return out
 
+def held_mesh(name):
+    try:
+        return lib.HELD[name]()
+    except FileNotFoundError:
+        if (DATA / 'equipment' / f'{name}.json').exists(): return shapes.load(name)
+        raise
+
 SHAPES = {}
 def shapes_of(name):
-    if name not in SHAPES: SHAPES[name] = lib.HELD[name]().v
+    if name not in SHAPES: SHAPES[name] = held_mesh(name).v
     return SHAPES[name]
 
 def touch(name):
     """What of a held thing may meet the body: points about 3 cm apart."""
-    if name not in TOUCH: m = lib.HELD[name](); v, _, i, _, _ = m.merged(); TOUCH[name] = probe([(v, i)], .03, 300 if np.ptp(v[:, 0]) < 1 else 420, .62)
+    if name not in TOUCH: m = held_mesh(name); v, _, i, _, _ = m.merged(); TOUCH[name] = probe([(v, i)], .03, 300 if np.ptp(v[:, 0]) < 1 else 420, .62)
     return TOUCH[name]
 TOUCH = {}
 
@@ -238,8 +245,12 @@ def main():
     want = sys.argv[1:]; pick = [i for i, e in enumerate(lib.ALL) if not want or e['id'] in want or 'set:' + e['set'] in want]
     ids = [e['id'] for e in lib.ALL]; twice = {i for i in ids if ids.count(i) > 1}
     if twice: print('TWICE', twice)
-    for name in {lib.ALL[i]['prop'] for i in pick} - {None}: lib.HELD[name]().save(DATA / 'equipment', name)
-    jobs = [(i, s) for i in pick for s in os.environ.get('SEX', 'male female').split()]; quiet = True
+    for name in {lib.ALL[i]['prop'] for i in pick} - {None}:
+        try:
+            lib.HELD[name]().save(DATA / 'equipment', name)
+        except FileNotFoundError:
+            if not (DATA / 'equipment' / f'{name}.json').exists(): raise
+    jobs = [(i, s) for i in pick for s in os.environ.get('SEX', 'male female').split()]; quiet = len(pick) > 10
     with ProcessPoolExecutor(9) as pool:
         for line in pool.map(build, jobs, chunksize=1):
             if not quiet or line.startswith('FAIL') or any(w in line for w in ('REACH', 'WRIST', 'KNEE', 'ELBOW', 'TWIST', 'FLOOR', 'JERK', 'PARTS', 'SAME', 'MISS', 'INTO')): print(line)
