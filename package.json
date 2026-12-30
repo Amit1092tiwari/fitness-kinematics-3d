@@ -2,7 +2,7 @@
   "name": "fitness-kinematics-3d",
   "private": true,
   "license": "MIT",
-  "description": "681 exercises in 3D, with a live web player.",
+  "description": "682 exercises in 3D, with a live web player.",
   "type": "module",
   "types": "./web/src/player/index.ts",
   "exports": {

@@ -321,4 +321,5 @@ def mobility(e, has):
     if has('wrist'): return [slouch(26, .8), half('Not far enough', 'wrists', .45), TEMPO]
     if has('half-kneeling', 'groin', 'frog', 'switches'): return [slouch(26 if not has('switches') else 13, .8), half('Not far enough', 'hips', .45), TEMPO]
     if has('spiderman', 'worlds', 'mermaid', 'thoracic'): return [slouch(26, .8), half('Not far enough', 'torso', .45), TEMPO]
+    if has('clapping'): return [slouch(22, .8), half('Arms stay too narrow on claps', 'shoulders', .48), TEMPO]
     return [half('Not far enough', 'torso', .45), TEMPO]
