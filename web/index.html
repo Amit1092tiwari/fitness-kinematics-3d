@@ -27,6 +27,7 @@
       <div id="top">
         <div>
           <h2 id="name"></h2>
+          <p id="ages" class="age-badge"></p>
           <div id="muscles" class="chips" role="group" aria-label="Working muscles"></div>
         </div>
         <div id="top-actions">
@@ -68,6 +69,12 @@
         <button id="coach-close" type="button" aria-label="Close AI Coach">×</button>
       </header>
       <div class="coach-controls">
+        <select id="coach-age" aria-label="Age group">
+          <option value="youth">Youth (13–17)</option>
+          <option value="adult" selected>Adult (18–49)</option>
+          <option value="midlife">Midlife (50–64)</option>
+          <option value="senior">Senior (65+)</option>
+        </select>
         <select id="coach-level" aria-label="Training level">
           <option value="beginner">Beginner (6–10 sets/wk)</option>
           <option value="intermediate" selected>Intermediate (10–16 sets/wk)</option>

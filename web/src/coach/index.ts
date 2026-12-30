@@ -9,18 +9,22 @@ export {
   WEEKLY_TARGETS,
 } from './ledger'
 export {
+  AGE_LABELS,
   buildStructuredRecommendation,
   classifyEquipmentImpact,
+  describeAgeGuidance,
   describeCorrectProcess,
   describeDurationAndVisibility,
   describeLimitation,
   describePainPrecaution,
   estimateWeightKg,
+  formatAgeGroups,
   resolveExerciseUrl,
   sortLeastToMostImpactful,
   wayTitle,
 } from './prescription'
 export type {
+  AgeGroup,
   CatalogExercise,
   CatalogMuscle,
   CoachCommand,

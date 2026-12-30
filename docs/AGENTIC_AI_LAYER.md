@@ -43,6 +43,7 @@ flowchart TB
 
 ### A. Inputs & User Profile Context
 - **Goal**: `hypertrophy` | `strength` | `endurance` | `mobility` | `conditioning`
+- **Age Group**: `youth` (`13–17`) | `adult` (`18–49`, default) | `midlife` (`50–64`) | `senior` (`65+`) — scales load (`0.65×`–`1.0×`), caps sets (`<= 3` for youth/senior), adds recovery rest (`+15–30s`), and excludes high-impact plyos or heavy spinal axial lifts for `senior` / `youth`.
 - **Target Body Part / Focus**: Mapped to the **22 canonical surface muscles** in `docs/BIOMECHANICS_AND_CATALOG.md` (`Chest`, `Lats`, `Upper Back`, `Traps`, `Lower Back`, `Front Delts`, `Side Delts`, `Rear Delts`, `Biceps`, `Triceps`, `Forearms`, `Quads`, `Hamstrings`, `Glutes`, `Adductors`, `Abductors`, `Calves`, `Tibialis`, `Hip Flexors`, `Core`, `Obliques`, `Neck`)
 - **Experience Level**: `beginner` | `intermediate` | `advanced`
 - **Environment & Schedule**: Days/week, minutes/session, equipment available, joint sensitivities

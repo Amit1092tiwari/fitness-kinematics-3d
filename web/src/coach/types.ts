@@ -1,6 +1,7 @@
 import type { Mistake, Sex } from '../player'
 
 export type TrainingLevel = 'beginner' | 'intermediate' | 'advanced'
+export type AgeGroup = 'youth' | 'adult' | 'midlife' | 'senior'
 export type TrainingGoal = 'hypertrophy' | 'strength' | 'mobility' | 'conditioning'
 export type ImpactTier = 'least' | 'moderate' | 'most'
 
@@ -44,6 +45,7 @@ export interface CatalogExercise {
   equipment?: EquipmentKind
   movementPattern?: MovementPattern
   isMobility?: boolean
+  recommendedAgeGroups?: AgeGroup[]
   muscles: CatalogMuscle[]
   mistakes: (Mistake & { label: string })[]
 }
@@ -75,6 +77,8 @@ export interface CoachRecommendation {
   expectedDuration: string
   visibleImpactAfter: string
   painPrecaution: string
+  recommendedAgeGroups: AgeGroup[]
+  ageGuidance: string
   rationale: string
   playerCommand: CoachCommand
 }
@@ -112,6 +116,7 @@ export interface CoachQuery {
   prompt: string
   sex: Sex
   level?: TrainingLevel
+  ageGroup?: AgeGroup
   goal?: TrainingGoal
   clickedMuscle?: string
   currentExerciseId?: string
