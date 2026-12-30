@@ -16,7 +16,7 @@ flowchart TB
   end
 
   subgraph L3["L3: Motion Solver & Biomechanics (motions/)"]
-    Sets["motions/sets/*.py + lib.py\n(680 specs, 17 movement modules)"] --> Solver["flow.py + body.py + fast.py\n(2-bone IK, Winter CoM, DP twist)"]
+    Sets["motions/sets/*.py + lib.py\n(681 specs, 17 movement modules)"] --> Solver["flow.py + body.py + fast.py\n(2-bone IK, Winter CoM, DP twist)"]
     Mistakes["mistakes.py + inside.py\n(form errors & SHARES backoff)"] --> Solver
     Export --> GymPy["motions/gym/*.info.json\n+ gear.py + gym.py + shapes.py"]
     Solver --> Build["motions/build.py"]
@@ -27,7 +27,7 @@ flowchart TB
 
   subgraph L4["L4: Shared Binary Asset Layer (data/)"]
     Build --> Catalog["data/catalog.json"]
-    Build --> Clips["data/clips/<id>-{male,female}.bin\n(1,360 TTF1 clips)"]
+    Build --> Clips["data/clips/<id>-{male,female}.bin\n(1,362 TTF1 clips)"]
     Build --> Equip["data/equipment/\n(held props, gym-*, set-<sha256>, gym3d-LICENSE.txt)"]
     Rigs["data/rigs/body-*-{male,female}.{json,bin}"]
     Skins["data/skins/{male,female}.jpg"]
@@ -95,6 +95,6 @@ flowchart TB
 | **Motion Representation** | Procedural IK key-pose compiler -> `15 Hz` `TTF1` matrices (`30 fps` interpolated) | ~160 KB avg clip vs multi-MB video/mocap; enables live mistake blending (`0.6s` cross-fade) and camera re-framing, at the cost of slightly mechanical explosive transitions. |
 | **Skinning Location** | CPU skinning in TypeScript (`Skin`) uploading `position`/`normal`/`paint` buffers | Allows exact vertex positions on CPU for triangle-level raycast muscle picking (`pick`), geodesic spot painting (`paintSpot`), and direct unit testing in Node (`vitest`) without WebGL context mocking. |
 | **Perspective vs Ortho Camera** | `6°` narrow-FOV perspective camera | Eliminates wide-angle foreshortening when judging joint angles (knees/back/bar path) while remaining compatible with standard Three.js `OrbitControls` distance zooming. |
-| **Asset Deduplication** | Content-addressed `set-<sha256[:12]>` equipment + 8 shared rigs | Avoids duplicating static machine meshes across 680 exercises and both sexes; requires `motions/files.py clean` after builds to prune stale `set-*` orphans. |
+| **Asset Deduplication** | Content-addressed `set-<sha256[:12]>` equipment + 8 shared rigs | Avoids duplicating static machine meshes across 681 exercises and both sexes; requires `motions/files.py clean` after builds to prune stale `set-*` orphans. |
 | **Rig Geometry Metadata** | Serialized `version`, `height`, `anchors`, and `gripAxes` in `data/rigs/*.json` (with fallback) | Single source of truth consumed by both `motions/rig.py` and `web/src/player/skin.ts` without changing `<rig>.bin` (`rigHash`). |
 | **Platform Scope** | Web-only runtime (`v2.1.0+`) | Eliminated 3-way native maintenance drift across SwiftUI/RealityKit and Android/GLSL ES 3 while preserving core asset format stability. |

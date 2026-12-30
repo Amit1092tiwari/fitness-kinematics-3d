@@ -8,10 +8,10 @@
 
 ## 1. Product Vision & Scope
 
-Fitness Kinematics 3D provides a lightweight, interactive 3D exercise reference library and embeddable Web player (`ExercisePlayer`). Rather than hosting gigabytes of pre-rendered video or motion capture, all **680 exercises** (male and female bodies, **1,360 clips**) are procedurally solved offline from biomechanical key poses and packed into compact `TTF1` binary clips (~160 KB average) rendered live in the browser.
+Fitness Kinematics 3D provides a lightweight, interactive 3D exercise reference library and embeddable Web player (`ExercisePlayer`). Rather than hosting gigabytes of pre-rendered video or motion capture, all **681 exercises** (male and female bodies, **1,362 clips**) are procedurally solved offline from biomechanical key poses and packed into compact `TTF1` binary clips (~160 KB average) rendered live in the browser.
 
 ### In Scope
-- Interactive 3D library covering 680 exercises across free weights, machines, cables, bands, suspension straps, bodyweight, Olympic lifts, mobility, and cardio.
+- Interactive 3D library covering 681 exercises across free weights, machines, cables, bands, suspension straps, bodyweight, Olympic lifts, mobility, and cardio.
 - Dual anatomical bodies (`male` and `female`) across 8 shared rig variants (`body-{grip,overhead,palm,palm-flat}-{male,female}`).
 - Live WebGL viewport (`ExercisePlayer`) with orbit controls, playback speed control (`0.25x`–`2x`), frame scrubbing, individual muscle isolation/picking, and side-by-side mistake comparison.
 - Embeddable TypeScript/Three.js player module (`web/src/player`) with zero server-side runtime dependencies.
@@ -40,7 +40,7 @@ Fitness Kinematics 3D provides a lightweight, interactive 3D exercise reference 
 
 | ID | Requirement | Acceptance Criteria (Verified in Code) |
 |---|---|---|
-| **FR-1** | **Exercise Discovery** | Filter 680 exercises by text query and muscle dropdown from `data/catalog.json`; update hash routing (`#<id>/<sex>`) and browser title (`web/src/main.ts`). |
+| **FR-1** | **Exercise Discovery** | Filter 681 exercises by text query and muscle dropdown from `data/catalog.json`; update hash routing (`#<id>/<sex>`) and browser title (`web/src/main.ts`). |
 | **FR-2** | **Dual-Body Playback** | Every catalog entry has matching `<id>-male.bin` and `<id>-female.bin` `TTF1` clips (`web/test/data.test.ts`), interpolable from `15 Hz` keys to `30 fps` (`web/src/player/skin.ts`). |
 | **FR-3** | **Low-Distortion Camera** | Use a `6°` vertical FOV (`FOV = 6`) to minimize perspective foreshortening; auto-reframe wide stations using clip `bounds` while orbiting (`web/src/player/index.ts`). |
 | **FR-4** | **Mistake Comparison & Guides** | `compare(mistake, wrong)` smoothly blends (`0.6s`) between `'good'` and mistake pose tracks, pans to `guides[mistake.id]`, pulses spot highlights (`paintSpot`), and fades occluding bar/pad parts to `0.2` opacity. |

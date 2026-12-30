@@ -21,7 +21,7 @@ flowchart TB
     State --> Updater["Muscle Extra Updation\n(+/- sets, swaps, deload triggers)"]
   end
 
-  Catalog["L4: data/catalog.json\n(680 exercises, 22 muscles, share weights)"] --> Retriever
+  Catalog["L4: data/catalog.json\n(681 exercises, 22 muscles, share weights)"] --> Retriever
   Retriever --> Agent
   Planner --> Action["Validated Plan + 3D Player Commands"]
   Updater --> Action

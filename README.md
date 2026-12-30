@@ -2,7 +2,7 @@
 
 # Fitness Kinematics 3D
 
-680 exercises in 3D, on male and female anatomical bodies, with a live WebGL player.
+681 exercises in 3D, on male and female anatomical bodies, with a live WebGL player.
 
 **[Try it in your browser](https://amit1092tiwari.github.io/fitness-kinematics-3d/)**
 
@@ -15,7 +15,7 @@
 
 There are no videos or motion capture: every movement is procedurally solved as code into a compact binary clip (`~160 KB` average) and drawn live in the browser.
 
-- **680 exercises × 2 bodies (`1,360` clips)**: Free weights, machines, cables, bands, suspension straps, Olympic lifts, mobility, and cardio across `8` shared rigs.
+- **681 exercises × 2 bodies (`1,362` clips)**: Free weights, machines, cables, bands, suspension straps, Olympic lifts, mobility, and cardio across `8` shared rigs.
 - **Zero-foreshortening framing**: `6°` vertical FOV camera with `OrbitControls` and automatic `bounds` re-framing around wide machines.
 - **Muscle isolation & 3D picking**: Highlights weighted target muscles (`share`), isolates any muscle via chip or direct mesh click, and scrubs frame-by-frame (`0.25×`–`2×`).
 - **Mistake comparison**: Smoothly cross-fades between correct form and common coaching mistakes, pans to unoccluded guides, pulses affected joints, and fades obstructing bars or straps.
@@ -58,7 +58,7 @@ player.seek(0)                                         // jump to a specific fra
 ```mermaid
 flowchart LR
   subgraph Compile["Offline Pipeline (Python & gym3d)"]
-    Sets["motions/sets/*.py\n(680 exercise specs)"] --> Flow["flow.py + body.py + fast.py\n(IK, CoM balance, Numba)"]
+    Sets["motions/sets/*.py\n(681 exercise specs)"] --> Flow["flow.py + body.py + fast.py\n(IK, CoM balance, Numba)"]
     Mistakes["mistakes.py + inside.py\n(form errors & self-collision backoff)"] --> Flow
     Gym3D["tools/gym3d/export.mjs\n(gym3d machine meshes)"] --> Gear["gear.py + shapes.py + gym.py\n(cables, bands, benches, rigs)"]
     Flow --> Build["motions/build.py\n(TTF1 packer + SHA-256 dedupe)"]
@@ -67,8 +67,8 @@ flowchart LR
   end
 
   subgraph Data["Shared Asset Layer (data/)"]
-    Build --> Catalog["data/catalog.json\n(680 exercises metadata)"]
-    Build --> Clips["data/clips/*.bin\n(1,360 TTF1 clips, ~160 KB avg)"]
+    Build --> Catalog["data/catalog.json\n(681 exercises metadata)"]
+    Build --> Clips["data/clips/*.bin\n(1,362 TTF1 clips, ~160 KB avg)"]
     Build --> Equip["data/equipment/\n(shared props & set-* meshes)"]
     Rigs["data/rigs/ & data/skins/\n(male/female skeletons & textures)"]
   end
@@ -128,7 +128,7 @@ Originally created by Cihat ([@cihataykas on X](https://x.com/cihataykas)); see 
 <details>
 <summary>Türkçe özet</summary>
 
-Erkek ve kadın modelde 680 egzersiz, canlı web oynatıcısıyla. Modeli döndürebilir, yavaşlatabilir, tek bir kası gösterebilir, doğru form ile sık yapılan hata arasında geçebilirsin. Video yoktur; her hareket canlı çizilir.
+Erkek ve kadın modelde 681 egzersiz, canlı web oynatıcısıyla. Modeli döndürebilir, yavaşlatabilir, tek bir kası gösterebilir, doğru form ile sık yapılan hata arasında geçebilirsin. Video yoktur; her hareket canlı çizilir.
 
 </details>
 

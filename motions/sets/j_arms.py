@@ -9,7 +9,7 @@ BI, HM = 'bi fa.5', 'bi fa.8'
 def c(u0=(.10, -1, .02), u1=(.10, -1, .14), e0=(.05, 0, -1), e1=(-.08, 0, -1), eb=(9, 130), tw=(0, 4)): return [dict(u=u0, el=e0, eb=eb[0], tw=tw[0]), dict(u=u1, el=e1, eb=eb[1], tw=tw[1])]
 def curl(name, m=BI, keys=None, base=SW, prop='bar-light', held=None, sec=3.2, times=REP, **kw): ex(name, m, keys or c(), sec, times, base, prop=prop, held=held, **{'rig': 'grip', **kw})
 U = (.03, -1, .02), (.03, -1, .13)
-curl('Barbell Curl', keys=c(*U, (0, 0, -1), (0, 0, -1), tw=(2, 2))); curl('Close-Grip Barbell Curl', keys=c(*U, (.24, 0, -1), (.24, 0, -1), tw=(2, 2))); curl('Wide-Grip Barbell Curl', keys=c(*U, (-.32, 0, -1), (-.32, 0, -1), tw=(2, 2))); curl('Reverse Grip Barbell Curl', 'fa bi.7', c(*U, (0, 0, -1), (0, 0, -1), tw=(176, 176), eb=(9, 122)))
+curl('Barbell Curl', keys=c(*U, (0, 0, -1), (0, 0, -1), tw=(2, 2))); curl('EZ-Bar Curl', keys=c(*U, (.08, 0, -1), (.08, 0, -1), tw=(14, 14)), prop='ez'); curl('Close-Grip Barbell Curl', keys=c(*U, (.24, 0, -1), (.24, 0, -1), tw=(2, 2))); curl('Wide-Grip Barbell Curl', keys=c(*U, (-.32, 0, -1), (-.32, 0, -1), tw=(2, 2))); curl('Reverse Grip Barbell Curl', 'fa bi.7', c(*U, (0, 0, -1), (0, 0, -1), tw=(176, 176), eb=(9, 122)))
 curl('Barbell Drag Curl', keys=c((.06, -1, .0), (.10, -1, -.80), (0, 0, -1), (0, .2, -1), (14, 118), (2, 2)))
 two_ = dict(held='LR', prop='dumbbell'); HAM = dict(keys=c(tw=(88, 88)))
 ex('Dumbbell Curl', BI, [dict(u=(.16, -1, .0), eb=10, tw=70), dict(u=(.13, -1, .14), el=(-.16, 0, -1), eb=132, tw=4)], 3.4, base=dict(el=(.06, 0, -1)), **two_)

@@ -5,7 +5,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -50,7 +50,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -99,7 +99,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -148,7 +148,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -197,7 +197,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -246,7 +246,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -295,7 +295,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -340,7 +340,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -389,7 +389,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -442,7 +442,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -487,7 +487,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -536,7 +536,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -585,7 +585,7 @@
   "muscles": [
    {
     "name": "Adductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -630,7 +630,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -675,7 +675,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -720,7 +720,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -765,7 +765,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -810,7 +810,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -855,7 +855,7 @@
   "muscles": [
    {
     "name": "Adductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -900,7 +900,7 @@
   "muscles": [
    {
     "name": "Adductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -945,7 +945,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -998,7 +998,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1047,7 +1047,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1100,7 +1100,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1145,7 +1145,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1194,7 +1194,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1239,7 +1239,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1284,7 +1284,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Calves",
@@ -1325,7 +1325,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1370,7 +1370,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1419,7 +1419,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1468,7 +1468,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1521,7 +1521,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1574,7 +1574,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1627,7 +1627,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1676,7 +1676,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1725,7 +1725,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1774,7 +1774,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1827,7 +1827,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1880,7 +1880,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -1929,7 +1929,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -1974,7 +1974,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -2019,7 +2019,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2068,7 +2068,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2117,7 +2117,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2170,7 +2170,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2223,7 +2223,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2280,7 +2280,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2329,7 +2329,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2382,7 +2382,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2431,7 +2431,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2480,7 +2480,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2529,7 +2529,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2578,7 +2578,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2631,7 +2631,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2684,7 +2684,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2737,7 +2737,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2786,7 +2786,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2835,7 +2835,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2884,7 +2884,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2933,7 +2933,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -2986,7 +2986,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -3039,7 +3039,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -3096,7 +3096,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -3141,7 +3141,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -3186,7 +3186,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -3231,7 +3231,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -3276,7 +3276,7 @@
   "muscles": [
    {
     "name": "Adductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -3321,7 +3321,7 @@
   "muscles": [
    {
     "name": "Adductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -3366,7 +3366,7 @@
   "muscles": [
    {
     "name": "Adductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -3411,7 +3411,7 @@
   "muscles": [
    {
     "name": "Adductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -3456,7 +3456,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -3496,7 +3496,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -3536,7 +3536,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -3576,7 +3576,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -3616,7 +3616,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -3644,7 +3644,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -3685,7 +3685,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -3726,7 +3726,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -3767,7 +3767,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -3808,7 +3808,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -3849,7 +3849,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -3882,7 +3882,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -3915,7 +3915,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Calves",
@@ -3952,7 +3952,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Calves",
@@ -3993,7 +3993,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Calves",
@@ -4030,7 +4030,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Calves",
@@ -4071,7 +4071,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Calves",
@@ -4112,7 +4112,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Calves",
@@ -4153,7 +4153,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -4193,7 +4193,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -4233,7 +4233,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -4273,7 +4273,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -4330,7 +4330,7 @@
   "muscles": [
    {
     "name": "Lower Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -4383,7 +4383,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -4436,7 +4436,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -4493,7 +4493,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Adductors",
@@ -4546,7 +4546,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -4599,7 +4599,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -4652,7 +4652,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -4705,7 +4705,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -4758,7 +4758,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -4803,7 +4803,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -4856,7 +4856,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -4909,7 +4909,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -4962,7 +4962,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -5019,7 +5019,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -5072,7 +5072,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -5129,7 +5129,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -5182,7 +5182,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -5239,7 +5239,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -5296,7 +5296,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -5353,7 +5353,7 @@
   "muscles": [
    {
     "name": "Lower Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -5398,7 +5398,7 @@
   "muscles": [
    {
     "name": "Lower Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -5443,7 +5443,7 @@
   "muscles": [
    {
     "name": "Lower Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -5488,7 +5488,7 @@
   "muscles": [
    {
     "name": "Lower Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -5533,7 +5533,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -5578,7 +5578,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -5623,7 +5623,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -5668,7 +5668,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -5721,7 +5721,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -5762,7 +5762,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -5807,7 +5807,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Adductors",
@@ -5856,7 +5856,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -5909,7 +5909,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -5962,7 +5962,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Traps",
@@ -6011,7 +6011,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Traps",
@@ -6060,7 +6060,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Traps",
@@ -6109,7 +6109,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -6154,7 +6154,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -6199,7 +6199,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -6240,7 +6240,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -6281,7 +6281,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -6334,7 +6334,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -6379,7 +6379,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -6424,7 +6424,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -6473,7 +6473,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Abductors",
@@ -6514,7 +6514,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -6559,7 +6559,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -6604,7 +6604,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -6649,7 +6649,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -6690,7 +6690,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -6731,7 +6731,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -6776,7 +6776,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -6813,7 +6813,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -6854,7 +6854,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -6895,7 +6895,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -6940,7 +6940,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -6985,7 +6985,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -7030,7 +7030,7 @@
   "muscles": [
    {
     "name": "Lower Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -7071,7 +7071,7 @@
   "muscles": [
    {
     "name": "Lower Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -7112,7 +7112,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -7153,7 +7153,7 @@
   "muscles": [
    {
     "name": "Lower Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -7194,7 +7194,7 @@
   "muscles": [
    {
     "name": "Lower Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -7235,7 +7235,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -7276,7 +7276,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -7312,7 +7312,7 @@
   "muscles": [
    {
     "name": "Lower Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -7361,7 +7361,7 @@
   "muscles": [
    {
     "name": "Lower Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -7410,7 +7410,7 @@
   "muscles": [
    {
     "name": "Abductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -7447,7 +7447,7 @@
   "muscles": [
    {
     "name": "Abductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -7484,7 +7484,7 @@
   "muscles": [
    {
     "name": "Abductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -7521,7 +7521,7 @@
   "muscles": [
    {
     "name": "Abductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -7558,7 +7558,7 @@
   "muscles": [
    {
     "name": "Abductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -7595,7 +7595,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -7632,7 +7632,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -7669,7 +7669,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -7706,7 +7706,7 @@
   "muscles": [
    {
     "name": "Abductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -7743,7 +7743,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -7780,7 +7780,7 @@
   "muscles": [
    {
     "name": "Abductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -7821,7 +7821,7 @@
   "muscles": [
    {
     "name": "Abductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -7858,7 +7858,7 @@
   "muscles": [
    {
     "name": "Adductors",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -7891,7 +7891,7 @@
   "muscles": [
    {
     "name": "Adductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -7932,7 +7932,7 @@
   "muscles": [
    {
     "name": "Abductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -7973,7 +7973,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -8006,7 +8006,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -8039,7 +8039,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -8072,7 +8072,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -8105,7 +8105,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -8138,7 +8138,7 @@
   "muscles": [
    {
     "name": "Traps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -8175,7 +8175,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -8208,7 +8208,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -8241,7 +8241,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -8274,7 +8274,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -8307,7 +8307,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -8340,7 +8340,7 @@
   "muscles": [
    {
     "name": "Tibialis",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -8368,7 +8368,7 @@
   "muscles": [
    {
     "name": "Tibialis",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -8396,7 +8396,7 @@
   "muscles": [
    {
     "name": "Tibialis",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -8424,7 +8424,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -8465,7 +8465,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -8506,7 +8506,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -8547,7 +8547,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -8588,7 +8588,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -8624,7 +8624,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -8660,7 +8660,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -8696,7 +8696,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -8737,7 +8737,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -8778,7 +8778,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -8814,7 +8814,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -8850,7 +8850,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -8891,7 +8891,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -8927,7 +8927,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -8968,7 +8968,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -9004,7 +9004,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -9040,7 +9040,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -9081,7 +9081,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -9117,7 +9117,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -9153,7 +9153,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -9198,7 +9198,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -9239,7 +9239,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -9275,7 +9275,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -9311,7 +9311,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -9352,7 +9352,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -9388,7 +9388,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -9424,7 +9424,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -9460,7 +9460,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -9501,7 +9501,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -9542,7 +9542,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -9578,7 +9578,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -9614,7 +9614,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -9655,7 +9655,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -9696,7 +9696,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -9737,7 +9737,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -9778,7 +9778,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -9811,7 +9811,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -9844,7 +9844,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -9877,7 +9877,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -9905,7 +9905,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -9942,7 +9942,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -9987,7 +9987,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -10032,7 +10032,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -10077,7 +10077,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -10122,7 +10122,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -10167,7 +10167,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -10212,7 +10212,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -10253,7 +10253,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -10294,7 +10294,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -10339,7 +10339,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -10384,7 +10384,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -10429,7 +10429,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -10474,7 +10474,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Biceps",
@@ -10519,7 +10519,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -10564,7 +10564,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -10609,7 +10609,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -10654,7 +10654,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -10699,7 +10699,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -10743,7 +10743,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -10784,7 +10784,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -10824,7 +10824,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -10865,7 +10865,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -10906,7 +10906,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -10947,7 +10947,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -10988,7 +10988,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -11029,7 +11029,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -11074,7 +11074,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -11115,7 +11115,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -11152,7 +11152,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -11193,7 +11193,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -11230,7 +11230,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -11267,7 +11267,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -11304,7 +11304,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -11345,7 +11345,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -11386,7 +11386,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -11431,7 +11431,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -11476,7 +11476,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -11521,7 +11521,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -11570,7 +11570,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -11615,7 +11615,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -11660,7 +11660,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -11705,7 +11705,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -11750,7 +11750,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -11795,7 +11795,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -11840,7 +11840,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -11889,7 +11889,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -11938,7 +11938,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -11983,7 +11983,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -12028,7 +12028,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -12073,7 +12073,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -12122,7 +12122,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -12167,7 +12167,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -12216,7 +12216,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -12265,7 +12265,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -12310,7 +12310,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -12355,7 +12355,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -12400,7 +12400,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -12445,7 +12445,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -12486,7 +12486,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -12527,7 +12527,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -12568,7 +12568,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -12609,7 +12609,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -12650,7 +12650,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -12691,7 +12691,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -12732,7 +12732,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -12773,7 +12773,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -12814,7 +12814,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -12855,7 +12855,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -12896,7 +12896,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -12937,7 +12937,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -12978,7 +12978,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -13019,7 +13019,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -13060,7 +13060,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -13101,7 +13101,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -13142,7 +13142,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -13183,7 +13183,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -13224,7 +13224,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -13269,7 +13269,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -13314,7 +13314,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -13359,7 +13359,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -13404,7 +13404,7 @@
   "muscles": [
    {
     "name": "Traps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Rear Delts",
@@ -13445,7 +13445,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Rear Delts",
@@ -13490,7 +13490,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Traps",
@@ -13535,7 +13535,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Traps",
@@ -13580,7 +13580,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Traps",
@@ -13625,7 +13625,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Traps",
@@ -13670,7 +13670,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Traps",
@@ -13715,7 +13715,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Traps",
@@ -13760,7 +13760,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -13809,7 +13809,7 @@
   "muscles": [
    {
     "name": "Traps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -13850,7 +13850,7 @@
   "muscles": [
    {
     "name": "Traps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -13891,7 +13891,7 @@
   "muscles": [
    {
     "name": "Traps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -13932,7 +13932,7 @@
   "muscles": [
    {
     "name": "Traps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -13973,7 +13973,7 @@
   "muscles": [
    {
     "name": "Traps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -14014,7 +14014,7 @@
   "muscles": [
    {
     "name": "Traps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -14055,7 +14055,7 @@
   "muscles": [
    {
     "name": "Traps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -14096,7 +14096,7 @@
   "muscles": [
    {
     "name": "Traps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -14137,7 +14137,7 @@
   "muscles": [
    {
     "name": "Traps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -14178,7 +14178,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -14215,7 +14215,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -14252,7 +14252,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -14293,7 +14293,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -14342,7 +14342,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -14391,7 +14391,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -14436,7 +14436,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -14481,7 +14481,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -14530,7 +14530,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -14575,7 +14575,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Rear Delts",
@@ -14620,7 +14620,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Rear Delts",
@@ -14665,7 +14665,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -14710,7 +14710,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Traps",
@@ -14742,7 +14742,44 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
+   },
+   {
+    "name": "Forearms",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "swing",
+    "label": "Body swings to help",
+    "region": "back"
+   },
+   {
+    "id": "drift",
+    "label": "Elbows drift forward",
+    "region": "elbows"
+   },
+   {
+    "id": "wrists",
+    "label": "Wrists bend back",
+    "region": "wrists"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "j_arms",
+  "equipment": "barbell",
+  "movementPattern": "isolation",
+  "isMobility": false
+ },
+ {
+  "id": "ez-bar-curl",
+  "name": "EZ-Bar Curl",
+  "muscles": [
+   {
+    "name": "Biceps",
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -14779,7 +14816,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -14816,7 +14853,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -14853,7 +14890,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Biceps",
@@ -14890,7 +14927,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -14927,7 +14964,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -14964,7 +15001,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15001,7 +15038,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15038,7 +15075,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15075,7 +15112,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15112,7 +15149,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15149,7 +15186,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15186,7 +15223,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15223,7 +15260,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15260,7 +15297,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15297,7 +15334,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15334,7 +15371,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15371,7 +15408,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15408,7 +15445,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Biceps",
@@ -15445,7 +15482,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15482,7 +15519,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15519,7 +15556,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15556,7 +15593,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15593,7 +15630,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15630,7 +15667,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15667,7 +15704,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15704,7 +15741,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Biceps",
@@ -15741,7 +15778,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15778,7 +15815,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15815,7 +15852,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15852,7 +15889,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15889,7 +15926,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15926,7 +15963,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -15963,7 +16000,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -16000,7 +16037,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -16037,7 +16074,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -16074,7 +16111,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -16111,7 +16148,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -16144,7 +16181,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -16177,7 +16214,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -16210,7 +16247,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -16243,7 +16280,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -16276,7 +16313,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -16309,7 +16346,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -16342,7 +16379,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Rear Delts",
@@ -16379,7 +16416,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Rear Delts",
@@ -16416,7 +16453,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Rear Delts",
@@ -16453,7 +16490,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -16486,7 +16523,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -16519,7 +16556,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -16552,7 +16589,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -16585,7 +16622,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -16618,7 +16655,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -16651,7 +16688,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -16684,7 +16721,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -16717,7 +16754,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -16754,7 +16791,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -16807,7 +16844,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Rear Delts",
@@ -16860,7 +16897,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -16909,7 +16946,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -16958,7 +16995,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -17007,7 +17044,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -17060,7 +17097,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -17113,7 +17150,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -17166,7 +17203,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -17219,7 +17256,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -17272,7 +17309,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -17325,7 +17362,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -17382,7 +17419,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -17435,7 +17472,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -17488,7 +17525,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -17541,7 +17578,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -17594,7 +17631,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -17647,7 +17684,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Rear Delts",
@@ -17696,7 +17733,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -17749,7 +17786,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -17802,7 +17839,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -17847,7 +17884,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -17900,7 +17937,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -17953,7 +17990,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -18002,7 +18039,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -18051,7 +18088,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -18100,7 +18137,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -18149,7 +18186,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -18202,7 +18239,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -18255,7 +18292,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Rear Delts",
@@ -18304,7 +18341,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -18357,7 +18394,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -18410,7 +18447,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -18463,7 +18500,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -18508,7 +18545,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -18561,7 +18598,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -18614,7 +18651,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -18659,7 +18696,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -18704,7 +18741,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -18749,7 +18786,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -18794,7 +18831,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -18847,7 +18884,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -18900,7 +18937,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -18953,7 +18990,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -18998,7 +19035,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -19043,7 +19080,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -19088,7 +19125,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -19133,7 +19170,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -19178,7 +19215,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -19223,7 +19260,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -19276,7 +19313,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -19329,7 +19366,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Biceps",
@@ -19378,7 +19415,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Biceps",
@@ -19423,7 +19460,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -19476,7 +19513,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -19529,7 +19566,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -19586,7 +19623,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -19639,7 +19676,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -19700,7 +19737,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -19740,7 +19777,7 @@
    },
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -19772,7 +19809,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -19808,7 +19845,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -19861,7 +19898,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -19914,7 +19951,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -19963,7 +20000,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Biceps",
@@ -20008,7 +20045,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Biceps",
@@ -20053,7 +20090,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -20098,7 +20135,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -20151,7 +20188,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -20204,7 +20241,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -20257,7 +20294,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -20302,7 +20339,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -20347,7 +20384,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -20396,7 +20433,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -20445,7 +20482,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Obliques",
@@ -20482,7 +20519,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -20523,7 +20560,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -20564,7 +20601,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -20617,7 +20654,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -20658,7 +20695,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -20699,7 +20736,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -20736,7 +20773,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -20773,7 +20810,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Obliques",
@@ -20814,7 +20851,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -20855,7 +20892,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -20896,7 +20933,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -20937,7 +20974,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -20978,7 +21015,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Obliques",
@@ -21015,7 +21052,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -21056,7 +21093,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Obliques",
@@ -21093,7 +21130,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -21134,7 +21171,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Obliques",
@@ -21166,7 +21203,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Obliques",
@@ -21203,7 +21240,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -21235,7 +21272,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -21280,7 +21317,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -21329,7 +21366,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -21374,7 +21411,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -21423,7 +21460,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -21468,7 +21505,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -21513,7 +21550,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -21557,7 +21594,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -21602,7 +21639,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -21651,7 +21688,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -21696,7 +21733,7 @@
   "muscles": [
    {
     "name": "Adductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Obliques",
@@ -21741,7 +21778,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -21777,7 +21814,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -21813,7 +21850,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -21853,7 +21890,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -21894,11 +21931,11 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -21939,7 +21976,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -21979,7 +22016,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -22016,7 +22053,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -22061,7 +22098,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -22106,7 +22143,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -22151,7 +22188,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -22196,7 +22233,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -22237,7 +22274,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -22278,7 +22315,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -22314,7 +22351,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -22350,7 +22387,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -22411,7 +22448,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -22472,7 +22509,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -22533,7 +22570,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -22602,7 +22639,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -22671,7 +22708,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -22728,7 +22765,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -22785,7 +22822,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -22850,7 +22887,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -22915,7 +22952,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -22980,7 +23017,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -23045,7 +23082,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -23102,7 +23139,7 @@
   "muscles": [
    {
     "name": "Traps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -23159,7 +23196,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -23216,7 +23253,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -23273,7 +23310,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -23330,7 +23367,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -23387,7 +23424,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -23436,7 +23473,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -23493,7 +23530,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -23554,7 +23591,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -23606,7 +23643,7 @@
   "muscles": [
    {
     "name": "Side Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -23658,7 +23695,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -23707,7 +23744,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -23756,7 +23793,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -23809,7 +23846,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -23853,7 +23890,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -23902,7 +23939,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -23951,7 +23988,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -23988,7 +24025,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -24041,7 +24078,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -24090,7 +24127,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -24139,7 +24176,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -24184,7 +24221,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -24233,7 +24270,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -24282,7 +24319,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -24327,7 +24364,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Abductors",
@@ -24372,7 +24409,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Abductors",
@@ -24425,7 +24462,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -24478,7 +24515,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -24527,7 +24564,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -24568,7 +24605,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Biceps",
@@ -24609,7 +24646,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -24654,7 +24691,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -24699,7 +24736,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -24744,7 +24781,7 @@
   "muscles": [
    {
     "name": "Traps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -24793,7 +24830,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -24838,7 +24875,7 @@
   "muscles": [
    {
     "name": "Rear Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -24883,7 +24920,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -24936,7 +24973,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -24977,7 +25014,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -25034,7 +25071,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -25083,7 +25120,7 @@
   "muscles": [
    {
     "name": "Biceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Forearms",
@@ -25128,7 +25165,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -25169,7 +25206,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -25222,7 +25259,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -25258,7 +25295,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -25303,7 +25340,7 @@
   "muscles": [
    {
     "name": "Adductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -25348,7 +25385,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -25389,7 +25426,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -25434,7 +25471,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -25474,7 +25511,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Abductors",
@@ -25519,7 +25556,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -25559,7 +25596,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -25604,7 +25641,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -25645,7 +25682,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -25686,7 +25723,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -25735,7 +25772,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -25780,7 +25817,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -25821,7 +25858,7 @@
   "muscles": [
    {
     "name": "Triceps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -25862,7 +25899,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -25907,7 +25944,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -25956,7 +25993,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -25992,7 +26029,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -26037,7 +26074,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -26082,7 +26119,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -26123,7 +26160,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -26164,7 +26201,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -26213,7 +26250,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -26254,7 +26291,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -26299,7 +26336,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -26348,7 +26385,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -26388,7 +26425,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -26424,7 +26461,7 @@
   "muscles": [
    {
     "name": "Hamstrings",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Calves",
@@ -26456,7 +26493,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -26501,7 +26538,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -26546,7 +26583,7 @@
   "muscles": [
    {
     "name": "Hip Flexors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -26578,7 +26615,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -26618,7 +26655,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -26666,7 +26703,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Abductors",
@@ -26711,7 +26748,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -26752,7 +26789,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -26784,7 +26821,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -26825,7 +26862,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -26861,7 +26898,7 @@
   "muscles": [
    {
     "name": "Hip Flexors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -26893,7 +26930,7 @@
   "muscles": [
    {
     "name": "Lower Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -26934,7 +26971,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -26975,7 +27012,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lower Back",
@@ -27011,7 +27048,7 @@
   "muscles": [
    {
     "name": "Obliques",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -27052,7 +27089,7 @@
   "muscles": [
    {
     "name": "Adductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -27093,7 +27130,7 @@
   "muscles": [
    {
     "name": "Lower Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -27129,7 +27166,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -27161,7 +27198,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -27193,7 +27230,7 @@
   "muscles": [
    {
     "name": "Core",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hip Flexors",
@@ -27229,7 +27266,7 @@
   "muscles": [
    {
     "name": "Hip Flexors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -27270,7 +27307,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Tibialis",
@@ -27302,7 +27339,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Tibialis",
@@ -27334,7 +27371,7 @@
   "muscles": [
    {
     "name": "Adductors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -27371,7 +27408,7 @@
   "muscles": [
    {
     "name": "Hip Flexors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -27407,7 +27444,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Calves",
@@ -27447,7 +27484,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -27487,7 +27524,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -27523,7 +27560,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -27564,7 +27601,7 @@
   "muscles": [
    {
     "name": "Hip Flexors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Adductors",
@@ -27605,11 +27642,11 @@
  },
  {
   "id": "worlds-greatest-stretch",
-  "name": "World’s Greatest Stretch",
+  "name": "World\u2019s Greatest Stretch",
   "muscles": [
    {
     "name": "Hip Flexors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Adductors",
@@ -27662,7 +27699,7 @@
   "muscles": [
    {
     "name": "Tibialis",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Calves",
@@ -27699,7 +27736,7 @@
   "muscles": [
    {
     "name": "Neck",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -27736,7 +27773,7 @@
   "muscles": [
    {
     "name": "Neck",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Traps",
@@ -27773,7 +27810,7 @@
   "muscles": [
    {
     "name": "Lower Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Core",
@@ -27814,7 +27851,7 @@
   "muscles": [
    {
     "name": "Traps",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -27851,7 +27888,7 @@
   "muscles": [
    {
     "name": "Upper Back",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Chest",
@@ -27892,7 +27929,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -27925,7 +27962,7 @@
   "muscles": [
    {
     "name": "Forearms",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -27958,7 +27995,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Abductors",
@@ -27999,7 +28036,7 @@
   "muscles": [
    {
     "name": "Neck",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -28032,7 +28069,7 @@
   "muscles": [
    {
     "name": "Neck",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Traps",
@@ -28073,7 +28110,7 @@
   "muscles": [
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Tibialis",
@@ -28105,7 +28142,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -28166,7 +28203,7 @@
    },
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -28194,7 +28231,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -28243,7 +28280,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -28292,7 +28329,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -28341,7 +28378,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -28390,11 +28427,11 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -28402,7 +28439,7 @@
    },
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    }
   ],
   "mistakes": [
@@ -28435,7 +28472,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -28488,7 +28525,7 @@
   "muscles": [
    {
     "name": "Hip Flexors",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -28532,7 +28569,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Hamstrings",
@@ -28584,7 +28621,7 @@
    },
    {
     "name": "Calves",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -28616,7 +28653,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Calves",
@@ -28660,7 +28697,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -28704,7 +28741,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -28753,7 +28790,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -28802,7 +28839,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -28851,7 +28888,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -28900,7 +28937,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -28949,7 +28986,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -28998,7 +29035,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -29059,7 +29096,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -29112,7 +29149,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -29161,7 +29198,7 @@
   "muscles": [
    {
     "name": "Glutes",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Quads",
@@ -29206,7 +29243,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -29254,7 +29291,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -29310,7 +29347,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -29366,7 +29403,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Upper Back",
@@ -29422,7 +29459,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -29470,7 +29507,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -29527,7 +29564,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -29580,7 +29617,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -29628,7 +29665,7 @@
   "muscles": [
    {
     "name": "Front Delts",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Side Delts",
@@ -29676,7 +29713,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -29728,7 +29765,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
@@ -29780,7 +29817,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Triceps",
@@ -29824,7 +29861,7 @@
   "muscles": [
    {
     "name": "Quads",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Glutes",
@@ -29872,7 +29909,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Rear Delts",
@@ -29920,7 +29957,7 @@
   "muscles": [
    {
     "name": "Chest",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Lats",
@@ -29972,7 +30009,7 @@
   "muscles": [
    {
     "name": "Lats",
-    "share": 1
+    "share": 1.0
    },
    {
     "name": "Front Delts",
